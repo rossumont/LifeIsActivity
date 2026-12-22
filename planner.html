@@ -249,12 +249,89 @@
   .subs .item .body{flex:1 1 140px; min-width:140px;}
   .subs .item .acts{flex:1 0 100%; padding-left:36px; justify-content:flex-start;}
   .subs .item .acts .ebtn{padding:2px 6px;}
-  .todo-time{font-weight:700; color:var(--btn); font-size:.85rem; min-width:46px; display:inline-block;}
+  .todo-time{font-weight:700; color:var(--btn); font-size:.85rem; min-width:46px; display:inline-block; margin-right:6px;}
   .item.ap{background:#F3F8EE; border-radius:12px; padding-left:8px; border-bottom:0; margin:4px 0;}
   .item.ap .ic{width:32px; text-align:center; font-size:1.2rem;}
   .switch{display:flex; align-items:center; gap:10px; cursor:pointer; font-size:.9rem;}
   .switch input{width:22px; height:22px; accent-color:var(--btn);}
   .credit{text-align:center; color:var(--soft); font-size:.75rem; margin-top:20px;}
+  /* project daily timetable */
+  .ptt{width:100%; border-collapse:collapse; margin-top:8px;}
+  .ptt th{font-size:.8rem; color:var(--soft); text-align:left; padding:6px 6px; border-bottom:2px solid var(--line);}
+  .ptt td{padding:8px 6px; border-bottom:1px dashed var(--line); vertical-align:top;}
+  .ptt td.tm{white-space:nowrap; font-weight:700; width:1%;}
+  .ptt td.ck{width:1%;}
+  .ptt tr.slot td.wh{cursor:pointer;}
+  .ptt tr.dhead td{background:#FFF7E3; font-weight:700; padding:6px; border-bottom:1px solid var(--line);}
+  .ptt tr.dhead.today td{background:#E8F3E8;}
+  .pd-days{max-height:240px; overflow:auto; border:1px solid var(--line); border-radius:12px; padding:6px 10px;}
+  .pd-days label{display:flex; gap:8px; align-items:center; padding:4px 0;}
+  /* project plan tab */
+  .dot-t{background:#6FA3C9;}
+  .pstrip{display:flex; flex-wrap:wrap; gap:4px; margin-top:10px;}
+  .pstrip button{width:34px; height:34px; border-radius:9px; border:1px solid var(--line); background:#F1EEE6; font-size:.75rem; font-weight:700; color:var(--ink); cursor:pointer; padding:0;}
+  .pstrip button.part{background:#FBE7B5;} .pstrip button.full{background:#CFE6C9;} .pstrip button.todo{background:#FFFEFA;}
+  .pstrip button.today{outline:2px solid var(--btn); outline-offset:1px;}
+  .pday{scroll-margin-top:12px;}
+  .pday.today{border:2px solid var(--btn);}
+  .pa-row{display:grid; grid-template-columns:92px 92px 1fr auto; gap:6px; margin-top:8px; align-items:center;}
+  @media (max-width:520px){ .pa-row{grid-template-columns:1fr 1fr; } .pa-row .w{grid-column:1 / -1;} .pa-row .btn{grid-column:1 / -1;} }
+  .statg{display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin-top:6px;}
+  .statg div{background:#FFF7E3; border-radius:12px; padding:8px 10px;} .statg b{display:block; font-size:1.3rem;}
+  .sumt td.dt{background:#FFF7E3; min-width:92px; cursor:pointer; border-right:1px solid var(--line);}
+  .sumt tr.dfirst td{border-top:2px solid var(--line);}
+  .sumt tr.today td.dt{background:#E8F3E8;}
+  .sumt tr[id]{scroll-margin-top:12px;}
+  .sumt tr.alt td{background:#EEF4FA;}
+  .sumt tr.alt td.dt{background:#DCE9F5;}
+  .sumt tr.today td.dt{background:#D6EBD2;}
+  .tcost{white-space:nowrap; text-align:right; font-weight:600;}
+  .sumt tr.dtot td{font-size:.8rem; color:var(--soft); text-align:right; padding:3px 6px;}
+  .sumt td.dt{min-width:74px; max-width:96px;}
+  @media (max-width:520px){ .sumt td, .sumt th{padding:6px 4px;} .sumt td.tm{font-size:.82rem;} .sumt td.wh{font-size:.92rem;} }
+  /* pastel theme per tab */
+  body, header{transition:background-color .25s;}
+  body.tab-time{--bg:#F1EEF8; --card:#FCFBFF; --line:#E0DAF0; --empty:#E9E4F5; --accent:#B9A8E0; --accent-soft:#E6DEF7; --btn:#7A65B0;}
+  body.tab-work{--bg:#FBF0E6; --card:#FFFBF7; --line:#F0DCC9; --empty:#F7E6D6; --accent:#EDB58C; --accent-soft:#F9E1CF; --btn:#B9724A;}
+  body.tab-plan{--bg:#EAF2F9; --card:#FAFDFF; --line:#D3E2EF; --empty:#DDEAF5; --accent:#94BEDF; --accent-soft:#D9E9F6; --btn:#4F7FA8;}
+  body.tab-trip{--bg:#FBECEF; --card:#FFFAFB; --line:#F0D5DB; --empty:#F6E0E5; --accent:#EBA8B6; --accent-soft:#F8DDE3; --btn:#B45E72;}
+  body.tab-inbox{--bg:#FAF6E0; --card:#FFFEF7; --line:#ECE3BD; --empty:#F4EDCB; --accent:#E3CC6E; --accent-soft:#F6EDC4; --btn:#9A8124;}
+  body.tab-appts{--bg:#E8F5F2; --card:#FAFFFE; --line:#CFE6E0; --empty:#DAEFEA; --accent:#8FCBBE; --accent-soft:#D5EEE8; --btn:#3F8E7E;}
+  body.tab-settings, body.tab-help{--bg:#F1F1EE; --card:#FDFDFB; --line:#E0E0DA; --empty:#E8E8E3; --accent:#B8B8AE; --accent-soft:#E4E4DE; --btn:#6B6E66;}
+  .slot-note{white-space:pre-wrap; word-break:break-word; margin-top:2px;}
+  /* big calendar */
+  .bigcal .cal{gap:5px;}
+  .bigcal .cal button{min-height:68px; overflow:hidden; min-width:0;}
+  .bigcal .cal button > span:first-child{font-weight:700;}
+  .cal .evs{display:none; flex-direction:column; gap:2px; width:100%; min-width:0;}
+  .cal .ev{display:block; font-size:.7rem; line-height:1.25; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border-left:3px solid #ccc; padding:1px 3px; border-radius:3px; background:rgba(255,255,255,.7); width:100%;}
+  .cal .ev b{font-weight:700;}
+  .ev-a{border-color:#6FA57B !important;} .ev-d{border-color:#E6A275 !important;} .ev-p{border-color:#8FB1DC !important;} .ev-c{border-color:#B49BD8 !important;} .ev-j{border-color:#D48FB0 !important;} .ev-t{border-color:#6FA3C9 !important;}
+  .cal .ev.more{border:0; color:var(--soft); background:none;}
+  @media (min-width:600px){ .bigcal .cal button{min-height:112px;} .cal .evs{display:flex;} .bigcal .cal .dots{display:none;} }
+  .calfull{position:fixed; inset:0; z-index:400; margin:0; border-radius:0; overflow:auto; padding:calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));}
+  .calfull .cal{grid-auto-rows:auto;}
+  .calfull .cal button{min-height:calc((100dvh - 190px) / 6);}
+  @media (max-width:599px){ .calfull .cal .evs{display:flex;} .calfull .cal .dots{display:none;} .calfull .cal .ev{font-size:.6rem; padding:0 2px;} .calfull .cal .ev b{display:none;} }
+  .starb{border:0; background:none; padding:0 4px 0 0; font-size:1rem; cursor:pointer; color:#C9A227; line-height:1;}
+  .starb:not(.on){opacity:.55;}
+  /* year calendar */
+  .ygrid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+  @media (min-width:600px){ .ygrid{grid-template-columns:repeat(3,1fr);} }
+  @media (min-width:1000px){ .ygrid{grid-template-columns:repeat(4,1fr);} }
+  .ym{border:1px solid var(--line); border-radius:12px; padding:6px; background:#FFFEFA;}
+  .ymt{border:0; background:none; font-weight:700; color:var(--btn); cursor:pointer; padding:2px 4px; font-size:.9rem;}
+  .yg{display:grid; grid-template-columns:repeat(7,1fr); gap:2px; text-align:center;}
+  .yg b{font-size:.6rem; color:var(--soft); font-weight:600;}
+  .yd{border:0; background:none; font-size:.68rem; padding:3px 0; border-radius:6px; cursor:pointer; color:var(--ink); position:relative; min-width:0;}
+  .yd.h1{background:var(--accent-soft);} .yd.h2{background:var(--accent); color:#fff;} .yd.h3{background:var(--btn); color:#fff; font-weight:700;}
+  .yd.today{outline:2px solid var(--late-ink); outline-offset:-1px;}
+  .yd.pr::after{content:''; position:absolute; left:2px; right:2px; bottom:1px; height:2px; border-radius:2px; background:var(--pc,#E8C86A);}
+  .ylg{width:12px !important; height:12px !important; border-radius:3px !important;} .ylg.h1{background:var(--accent-soft);} .ylg.h2{background:var(--accent);} .ylg.h3{background:var(--btn);}
+  .calfull .yd{font-size:.8rem; padding:6px 0;}
+  .gsteps li{margin-bottom:10px; line-height:1.55;}
+  .menu{display:inline-block; background:var(--empty); border:1px solid var(--line); border-radius:6px; padding:0 6px; font-weight:600; white-space:normal; overflow-wrap:anywhere;}
+  .codebox{width:100%; height:90px; margin-top:8px; font-family:ui-monospace,Menlo,monospace; font-size:.7rem; border:1px solid var(--line); border-radius:10px; padding:8px; background:#FAFAF7; color:var(--soft);}
 </style>
 </head>
 <body class="lang-en">
@@ -272,11 +349,12 @@
 <input type="file" id="file-in" accept=".csv,text/csv,text/plain" style="display:none">
 <input type="file" id="num-in" accept=".csv,text/csv,text/plain" style="display:none">
 
-<script type="text/plain" id="gs-code">// LifeIsActivity — Google Sheet sync (paste all of this into Apps Script, then Save and Deploy as Web app)
-var DATA = '_data';
+<script type="text/plain" id="gs-code">// LifeIsActivity (Planner) — Google Sheet sync v2 (paste all of this into Apps Script, then Save and Deploy as Web app)
+// Each person uses their OWN Sheet and their OWN link. The hidden sheet "_data" holds the real data — do not edit it.
+var DATA = '_data', VER = 2, CH = 45000;   // CH: a Google Sheet cell holds max 50,000 characters, so long records are split
 
 function doGet(e) {
-  return out_({ ok: true, app: 'LifeIsActivity', sheetUrl: SpreadsheetApp.getActiveSpreadsheet().getUrl() });
+  return out_({ ok: true, app: 'LifeIsActivity', ver: VER, sheetUrl: SpreadsheetApp.getActiveSpreadsheet().getUrl() });
 }
 
 function doPost(e) {
@@ -290,8 +368,8 @@ function doPost(e) {
       sh = ss.insertSheet(DATA);
       sh.getRange(1, 1, 1, 5).setValues([['uid', 'kind', 'upd', 'del', 'json']]);
     }
-    var last = sh.getLastRow();
-    var rows = last > 1 ? sh.getRange(2, 1, last - 1, 5).getDisplayValues() : [];
+    var last = sh.getLastRow(), lastC = Math.max(5, sh.getLastColumn());
+    var rows = last > 1 ? sh.getRange(2, 1, last - 1, lastC).getDisplayValues().map(function (x) { return [x[0], x[1], x[2], x[3], x.slice(4).join('')]; }) : [];
     var map = {};
     for (var i = 0; i < rows.length; i++) map[rows[i][0]] = i;
     var recs = req.records || [];
@@ -303,9 +381,15 @@ function doPost(e) {
       else if (Number(row[2]) > Number(rows[map[r.uid]][2])) rows[map[r.uid]] = row;
     }
     if (rows.length) {
-      var rg = sh.getRange(2, 1, rows.length, 5);
+      var parts = rows.map(function (x) { var p = [], t = x[4] || ''; for (var k = 0; k < t.length; k += CH) p.push(t.slice(k, k + CH)); if (!p.length) p.push(''); return p; });
+      var w = 4 + Math.max.apply(null, parts.map(function (p) { return p.length; }));
+      w = Math.max(w, lastC);
+      var out = rows.map(function (x, i) { var r = [x[0], x[1], x[2], x[3]].concat(parts[i]); while (r.length < w) r.push(''); return r; });
+      var head = ['uid', 'kind', 'upd', 'del', 'json']; while (head.length < w) head.push('json' + (head.length - 3));
+      sh.getRange(1, 1, 1, w).setValues([head]);
+      var rg = sh.getRange(2, 1, out.length, w);
       rg.setNumberFormat('@');
-      rg.setValues(rows);
+      rg.setValues(out);
     }
     views_(ss, rows);
     try { sh.hideSheet(); } catch (err) {}
@@ -314,7 +398,7 @@ function doPost(e) {
       if (x[4]) { try { d = JSON.parse(x[4]); } catch (err) {} }
       return { uid: x[0], kind: x[1], upd: Number(x[2]) || 0, del: x[3] === '1', data: d };
     });
-    return out_({ ok: true, records: outRecs, sheetUrl: ss.getUrl() });
+    return out_({ ok: true, ver: VER, records: outRecs, sheetUrl: ss.getUrl() });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
   } finally {
@@ -359,6 +443,8 @@ function views_(ss, rows) {
     });
   });
   var prow = [], pst = { plan: 'วางแผน', active: 'กำลังทำ', done: 'เสร็จ', cancel: 'ยกเลิก', paused: 'วางแผน' };
+  var trips = projects.filter(function (p) { return p.kind === 'trip'; });
+  projects = projects.filter(function (p) { return p.kind !== 'trip'; });
   projects.forEach(function (p) {
     prow.push([p.name, 'ข้อมูล', [p.goal, p.contact, p.phone].filter(String).join(' · '), p.start || '', p.days ? p.days + ' วัน' : (p.end || ''), pst[p.status || 'active'] || '']);
     (p.phases || []).forEach(function (f) { prow.push([p.name, 'เฟส', f.name, f.start || '', f.end || '', { todo: 'ยังไม่เริ่ม', doing: 'กำลังทำ', done: 'เสร็จ' }[f.status || 'todo']]); });
@@ -366,6 +452,17 @@ function views_(ss, rows) {
     (p.notes || []).forEach(function (n) { prow.push([p.name, 'บันทึก', n.text + (n.link ? ' ' + n.link : ''), n.date || '', '', '']); });
   });
   put_(ss, 'Project', ['Project', 'ประเภท', 'รายละเอียด', 'วันที่ / ตั้งแต่', 'ถึง', 'สถานะ'], prow);
+  var drow = [];
+  projects.forEach(function (p) { daySlots_(p).forEach(function (z) { var x = z[1];
+    drow.push([p.name, 'วันที่ ' + z[2], z[0], slotT_(x), x.what || '', x.star ? '⭐' : '', slotDone_(p, z[0], x, byId) ? '✓' : '', x.note || '']); }); });
+  put_(ss, 'แผนรายวัน Plans', ['โครงการ', 'วันที่ของโครงการ', 'วันที่', 'เวลา', 'ทำอะไร', 'ต้องตาม', 'เสร็จ', 'รายละเอียด'], drow);
+  var CAT = { go: 'เดินทาง', stay: 'ที่พัก', food: 'อาหาร', fun: 'ค่าเข้าชม / กิจกรรม', shop: 'ช้อปปิ้ง / ของฝาก', etc: 'อื่นๆ' };
+  var trow = [];
+  trips.forEach(function (p) { var tot = 0;
+    daySlots_(p).forEach(function (z) { var x = z[1], c = Number(String(x.cost || '').replace(/,/g, '')) || 0; tot += c;
+      trow.push([p.name, 'วันที่ ' + z[2], z[0], slotT_(x), x.what || '', x.place || '', c ? CAT[x.cat] || 'อื่นๆ' : '', c || '', slotDone_(p, z[0], x, byId) ? '✓' : '', x.note || '']); });
+    trow.push([p.name, 'รวม', '', '', '', '', '', tot, '', p.budget ? 'งบ ' + p.budget : '']); });
+  put_(ss, 'แผนเที่ยว Trips', ['ทริป', 'วันที่ของทริป', 'วันที่', 'เวลา', 'ไปไหน / ทำอะไร', 'สถานที่', 'หมวด', 'ค่าใช้จ่าย (บาท)', 'เสร็จ', 'รายละเอียด'], trow);
   var dn = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
   classes.sort(function (a, b) { return String(a.once || ('0' + ((Number(a.dow) + 6) % 7))).localeCompare(String(b.once || ('0' + ((Number(b.dow) + 6) % 7)))) || String(a.start).localeCompare(String(b.start)); });
   put_(ss, 'ตารางสอน Teaching', ['วัน', 'เวลา', 'รหัสวิชา', 'ชื่อวิชา', 'ห้อง', 'ช่วงเทอม / วันที่'],
@@ -376,13 +473,30 @@ function views_(ss, rows) {
   put_(ss, '24 ชม. Hours', ['วันที่', 'หัวข้อ', 'แผน (นาที)', 'ทำจริง (นาที)', 'ต่าง (นาที)'], h);
 }
 
+function addD_(s, n) { var p = String(s).split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)); return d.toISOString().slice(0, 10); }
+function daySlots_(p) {
+  if (!p.start) return [];
+  var end = Number(p.days) > 0 ? addD_(p.start, Number(p.days) - 1) : (p.end || '');
+  if (!end || end < p.start) return [];
+  var out = [], d = p.start, i = 1;
+  while (d <= end && i <= 400) {
+    var l = (p.daily || []).filter(function (x) { return x.d === '*' ? (x.skip || []).indexOf(d) < 0 : x.d === d; });
+    l.sort(function (a, b) { return String(a.from || '99').localeCompare(String(b.from || '99')); });
+    l.forEach(function (x) { out.push([d, x, i]); });
+    d = addD_(d, 1); i++;
+  }
+  return out;
+}
+function slotT_(x) { return (x.from || '') + (x.to ? '–' + x.to : ''); }
+function slotDone_(p, d, x, byId) { var k = d + '|' + x.id, u = p.star && p.star[k]; if (u && byId[u]) return byId[u].status === 'done'; return !!(p.ddone && p.ddone[k]); }
+
 function put_(ss, name, head, data) {
   var sh = ss.getSheetByName(name) || ss.insertSheet(name);
   sh.clearContents();
   var all = [head].concat(data);
   var rg = sh.getRange(1, 1, all.length, head.length);
   rg.setNumberFormat('@');
-  rg.setValues(all.map(function (r) { return r.map(function (c) { return c == null ? '' : String(c); }); }));
+  rg.setValues(all.map(function (r) { return r.map(function (c) { return c == null ? '' : String(c).slice(0, 49000); }); }));
   sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#DCEBD9');
   sh.setFrozenRows(1);
 }
@@ -483,7 +597,7 @@ function load(){
   }catch(e){ console.warn(e); }
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); saveFailed = false; }catch(e){ saveFailed = true; } }
-function changed(){ save(); if(S.sync.url) scheduleSync(); }
+function changed(){ try{ syncStars(); }catch(e){} save(); if(S.sync.url) scheduleSync(); }
 function touch(o){ o.upd = Date.now(); return o; }
 function cfgObj(){ return {cats:S.cats, kinds:S.kinds, atypes:S.atypes, links:S.links, teachCat:S.teachCat}; }
 function cfgChanged(){ S.cfgCustom = true; S.cfgUpd = Date.now(); changed(); }
@@ -527,11 +641,12 @@ function applyLang(){
 
 /* ---------- navigation ---------- */
 let tab = 'today', setPage = 'data', h24Date = todayStr(), calMonth = todayStr().slice(0,7), calSel = todayStr(), blFilter = 'open', blSearch = '', timeSub = 'day', workSub = 'backlog', weekSel = '', monthSel = todayStr().slice(0,7);
-const TABS = [['today','🏠','Today','วันนี้'],['time','⏱️','Time','เวลา'],['work','📦','Work','งาน'],['inbox','📥','Inbox','งานเข้า | นึกได้'],['appts','📅','Appointments','นัดหมาย']];
+const TABS = [['today','🏠','Today','วันนี้'],['time','⏱️','Time','เวลา'],['work','📦','Work','งาน'],['plan','🗓️','Project plan','แผนโครงการ'],['trip','🧳','Trips','แผนเที่ยว'],['inbox','📥','Inbox','งานเข้า | นึกได้'],['appts','📅','Appointments','นัดหมาย']];
 function buildTabs(){
   document.getElementById('tabs').innerHTML = TABS.map(([k,ic,en,th])=>{
     const badge = k==='inbox' && S.inbox.length ? `<span class="badge">${S.inbox.length}</span>` : '';
     return `<button class="${tab===k?'on':''}" onclick="goTab('${k}')"><span>${ic}</span>${T(en,th)}${badge}</button>`; }).join('');
+  const nav = document.getElementById('tabs'), onB = nav.querySelector('button.on'); if(onB){ const l = onB.offsetLeft - nav.offsetLeft, r = l + onB.offsetWidth; if(l < nav.scrollLeft || r > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = Math.max(0, l - 12); }
   document.getElementById('ib-settings').classList.toggle('on', tab==='settings');
   document.getElementById('ib-help').classList.toggle('on', tab==='help');
 }
@@ -556,11 +671,13 @@ let pendingRender = false;
 function softRender(){ if(isTyping() || document.querySelector('.modal-bg')){ pendingRender = true; updatePill(); return; } pendingRender = false; render(true); }
 document.addEventListener('focusout', ()=>setTimeout(()=>{ if(pendingRender && !isTyping() && !document.querySelector('.modal-bg')) softRender(); }, 150));
 function render(keep){
-  const y = window.scrollY; buildTabs();
+  const y = window.scrollY; document.body.className = (document.body.className.replace(/\btab-\S+/g,'')+' tab-'+tab).trim(); buildTabs();
   const app = document.getElementById('app');
   if(tab==='today') app.innerHTML = subNav([['home','🏠 Overview','ภาพรวม'],['todo','✅ To-do','To-do วันนี้']], todaySub, 'setTodaySub') + (todaySub==='todo' ? renderTodo() : renderToday());
   else if(tab==='time') app.innerHTML = subNav([['day','☀️ Day','รายวัน'],['week','🗓️ Week','รายสัปดาห์'],['month','📅 Month','รายเดือน']], timeSub, 'setTimeSub') + (timeSub==='week' ? renderWeek() : timeSub==='month' ? renderMonth() : renderH24());
   else if(tab==='work') app.innerHTML = subNav([['backlog','📦 Backlog','คลังงาน'],['projects','📁 Projects','Project']], workSub, 'setWorkSub') + (workSub==='projects' ? renderProjects() : renderBacklog());
+  else if(tab==='plan') app.innerHTML = renderPlan();
+  else if(tab==='trip') app.innerHTML = renderTrip();
   else if(tab==='inbox') app.innerHTML = renderInbox();
   else if(tab==='appts') app.innerHTML = renderAppts();
   else if(tab==='settings') app.innerHTML = renderSettings();
@@ -937,8 +1054,8 @@ function safeLink(u){ u = String(u||'').trim(); if(!u) return ''; return /^https
 function openProj(uid, sub){ projSel = uid; projSub = sub || 'info'; tab = 'work'; workSub = 'projects'; render(); window.scrollTo(0,0); }
 function renderProjects(){
   if(projSel){ const p = projOf(projSel); if(p) return projectPage(p); projSel = ''; }
-  const st = p=>p.status||'active', cnt = k=>S.projects.filter(p=>st(p)===k).length;
-  const list = S.projects.filter(p=>st(p)===projFilter).sort((a,b)=>String(pEnd(a)||'9999').localeCompare(String(pEnd(b)||'9999')));
+  const st = p=>p.status||'active', cnt = k=>S.projects.filter(p=>p.kind!=='trip' && st(p)===k).length;
+  const list = S.projects.filter(p=>p.kind!=='trip' && st(p)===projFilter).sort((a,b)=>String(pEnd(a)||'9999').localeCompare(String(pEnd(b)||'9999')));
   return `<div class="card"><h2>📁 ${T('Projects','Project')}<span class="sp"><button class="btn small" onclick="editProject()">＋ ${T('New project','Project ใหม่')}</button></span></h2>
     <p class="muted">${T('Tap a project to open it: info, schedule, phases & tasks, and notes.','แตะ Project เพื่อเปิดดู: ข้อมูล ตารางนัด เฟส + งาน และบันทึก')}</p>
     <div class="chips">${Object.keys(PSTAT).map(k=>`<button class="fchip ${projFilter===k?'on':''}" onclick="projFilter='${k}';render(true)">${esc(L(...PSTAT[k]))} (${cnt(k)})</button>`).join('')}</div></div>
@@ -955,8 +1072,8 @@ function projTile(p){
     ${ns ? `<div class="small" style="margin-top:6px;color:${ns.date<t?'var(--late-ink)':ns.date<=lim?'var(--warn-ink)':'var(--ink)'}">${ns.date<=lim?'🔔 ':'📌 '}${esc(fmtShort(ns.date))}${ns.time?' '+esc(ns.time):''} · ${esc(ns.title)}</div>` : ''}</button>`;
 }
 function projectPage(p){
-  const subs = [['info','📋 Info','ข้อมูล'],['sched','📌 Schedule','ตารางนัด'],['phase','🧩 Phases & tasks','เฟส + งาน'],['notes','📝 Notes','บันทึก']];
-  const body = projSub==='sched' ? pSched(p) : projSub==='phase' ? phaseView(p) : projSub==='notes' ? pNotes(p) : pInfo(p);
+  const subs = [['info','📋 Info','ข้อมูล'],['daily','🕒 Daily timetable','ตารางรายวัน'],['sched','📌 Schedule','ตารางนัด'],['phase','🧩 Phases & tasks','เฟส + งาน'],['notes','📝 Notes','บันทึก']];
+  const body = projSub==='daily' ? pDaily(p) : projSub==='sched' ? pSched(p) : projSub==='phase' ? phaseView(p) : projSub==='notes' ? pNotes(p) : pInfo(p);
   return `<div class="card" style="border-top:6px solid ${projColor(p)}"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <button class="rbtn" onclick="projSel='';render()" aria-label="back">←</button><h2 style="margin:0;flex:1">📁 ${esc(p.name)}</h2>
       <select style="width:auto" onchange="setPF('status',this.value)">${Object.keys(PSTAT).map(k=>`<option value="${k}" ${(p.status||'active')===k?'selected':''}>${esc(L(...PSTAT[k]))}</option>`).join('')}</select></div>
@@ -981,7 +1098,7 @@ function pInfo(p){
       ${f(T('Remind before schedule items (days)','เตือนก่อนนัด (วัน)'),'remind','text','inputmode="numeric" placeholder="3"')}</div>
     ${end ? `<p class="muted" style="margin:10px 0 0">📅 ${T('Ends on','จบวันที่')} <b>${esc(fmtDate(end,true))}</b> · ${esc(daysLeftTxt(end))}</p>` : ''}
     <label class="lb">${T('Note','หมายเหตุ')}</label><textarea onchange="setPF('note',this.value)">${esc(p.note||'')}</textarea>
-    <div class="row-btns"><button class="btn" onclick="projSub='sched';render(true)">${T('Next: schedule →','ถัดไป: ตารางนัด →')}</button>
+    <div class="row-btns"><button class="btn" onclick="projSub='daily';render(true)">${T('Next: daily timetable →','ถัดไป: ตารางรายวัน →')}</button>
       <button class="btn line" onclick="editProject('${p.uid}')">🧩 ${T('Edit phases','แก้เฟส')}</button>
       <button class="btn warn" onclick="delProject('${p.uid}')">🗑 ${T('Delete project','ลบ Project')}</button></div></div>`;
 }
@@ -1032,6 +1149,426 @@ function editSched(pid, id){
       toast(L('Deleted','ลบแล้ว'), ()=>{ p.sched.push(copy); touch(p); changed(); render(true); }); }
   });
 }
+
+/* ---------- project daily timetable (what to do, at what time, on each day) ---------- */
+let pdDay = '', pdAll = false;
+function pDays(p){ const s = p.start, e = pEnd(p); if(!s || !e || e<s) return []; const n = Math.min(diffDays(s,e)+1, 400); return Array.from({length:n}, (_,i)=>addDays(s,i)); }
+function slotsOn(p, d){ return (p.daily||[]).filter(x=>x.d==='*' ? !(x.skip||[]).includes(d) : x.d===d).sort((a,b)=>String(a.from||'99').localeCompare(String(b.from||'99')) || String(a.to||'').localeCompare(String(b.to||''))); }
+/* ⭐ items of a project plan become tasks of that project (not shown in the backlog unless asked) */
+function starTask(p, d, id){ const u = p.star && p.star[d+'|'+id]; const t = u && taskBy(u); return t && t.status!=='drop' ? t : null; }
+function slotDone(p, d, id){ const t = starTask(p,d,id); if(t) return t.status==='done'; return !!(p.ddone && p.ddone[d+'|'+id]); }
+function sentMark(p, d, id){ return ''; }
+function starBtn(p, d, x){ if(p.kind==='trip') return '';
+  return `<button class="starb ${x.star?'on':''}" onclick="event.stopPropagation();toggleStar('${p.uid}','${x.id}')" title="${esc(x.star?L('Follow-up task in the project','เป็นงานที่ต้องตามใน Project'):L('Make it a project task','ทำเป็นงานที่ต้องตามใน Project'))}">${x.star?'⭐':'☆'}</button>`; }
+function toggleStar(pid, id){ const p = projOf(pid), x = p && (p.daily||[]).find(z=>z.id===id); if(!x) return; x.star = !x.star; touch(p); changed(); render(true);
+  toast(x.star ? L('⭐ Added as a task in the project','⭐ เพิ่มเป็นงานใน Project แล้ว') : L('Removed from the project tasks','เอาออกจากงานของ Project แล้ว')); }
+function syncStars(){
+  S.projects.forEach(p=>{ if(p.kind==='trip' || !(p.daily||[]).length && !p.star) return;
+    const want = {}, days = pDays(p);
+    days.forEach(d=>slotsOn(p,d).forEach(x=>{ if(x.star) want[d+'|'+x.id] = [d,x]; }));
+    p.star = p.star || {}; let ch = false;
+    Object.keys(p.star).forEach(k=>{ if(!want[k]){ const t = taskBy(p.star[k]); if(t) removeRec('task', t.uid); delete p.star[k]; ch = true; } });
+    Object.keys(want).forEach(k=>{ const [d,x] = want[k], note = [slotTime(x), x.note||''].filter(Boolean).join('\n');
+      const u = p.star[k], t = u && taskBy(u);
+      if(u && !t){ x.star = false; delete p.star[k]; ch = true; return; }   // task deleted by hand → un-star
+      if(t){ if(t.name!==x.what || t.deadline!==d || t.planDate!==d || (t.planTime||'')!==(x.from||'') || (t.note||'')!==note){ Object.assign(t, {name:x.what, deadline:d, planDate:d, planTime:x.from||'', note}); touch(t); } return; }
+      const done = !!(p.ddone && p.ddone[k]);
+      const nt = touch({uid:newId('t_'), name:x.what, parent:null, received:todayStr(), deadline:d, planDate:d, planTime:x.from||'', doneDate:done?todayStr():'', kind:'', status:done?'done':'todo', note, project:p.uid, phase:''});
+      S.tasks.push(nt); p.star[k] = nt.uid; ch = true; });
+    if(ch) touch(p); });
+}
+/* plan status: draft ↔ confirmed (nothing is copied anywhere) */
+function sendBar(p){
+  if(p.kind==='trip') return legacyBar(p);
+  const n = (p.daily||[]).length; if(!n) return legacyBar(p);
+  const st = Object.keys(p.star||{}).length;
+  return legacyBar(p) + `<div class="banner" style="margin:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="sp small">${p.confirmed ? '✅ '+T('Final plan','แผนจริง (ยืนยันแล้ว)') : '📝 '+T('Draft plan','แผนร่าง')}${st ? ' · ⭐ '+T(`${st} follow-up task(s) in the project`,`งานที่ต้องตาม ${st} งานใน Project`) : ' · '+T('tap ☆ on an item to follow it up as a project task','แตะ ☆ ที่รายการที่ต้องตามงาน เพื่อเพิ่มเป็นงานใน Project')}</span>
+    ${p.confirmed ? `<button class="btn small soft" onclick="setPlanF('${p.uid}','confirmed',false)">↩ ${T('Back to draft','กลับเป็นแผนร่าง')}</button>` : `<button class="btn small" onclick="setPlanF('${p.uid}','confirmed',true)">✅ ${T('This plan is final','ใช้แผนนี้แน่นอน')}</button>`}</div>`;
+}
+function legacyBar(p){ const ks = Object.keys(p.sent||{}).filter(k=>taskBy(p.sent[k])); if(!ks.length) return '';
+  return `<div class="banner warn" style="margin:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="sp small">🧹 ${T(`${ks.length} task(s) from this plan were sent to the backlog earlier.`,`มี ${ks.length} งานจากแผนนี้ที่เคยส่งเข้าคลังงานไว้`)}</span><button class="btn small" onclick="clearSent('${p.uid}')">${T('Remove them from the backlog','ลบออกจากคลังงาน')}</button></div>`; }
+async function clearSent(pid){ const p = projOf(pid); if(!p) return; const ks = Object.keys(p.sent||{});
+  if(!await ask(L('Remove the tasks that were sent from this plan to the backlog? The plan itself stays as it is.','ลบงานที่เคยส่งจากแผนนี้ออกจากคลังงานใช่ไหม? ตัวแผนยังอยู่ครบ'), L('Remove','ลบ'), L('Cancel','ยกเลิก'), true)) return;
+  p.ddone = p.ddone || {};
+  ks.forEach(k=>{ const t = taskBy(p.sent[k]); if(t){ if(t.status==='done') p.ddone[k] = 1; removeRec('task', t.uid); } });
+  delete p.sent; touch(p); changed(); render(true); toast(L('Removed from the backlog ✓','ลบออกจากคลังงานแล้ว ✓')); }
+function slotTime(x){ return (x.from||'')+(x.to ? '–'+x.to : ''); }
+function toggleSlot(pid, d, id){ const p = projOf(pid); if(!p) return; p.ddone = p.ddone || {}; const k = d+'|'+id; const st = starTask(p,d,id); if(st){ const v = st.status!=='done'; if(v) p.ddone[k] = 1; else delete p.ddone[k]; touch(p); setDone(st.uid, v); return; } if(p.ddone[k]) delete p.ddone[k]; else p.ddone[k] = 1; touch(p); changed(); render(true); }
+function openPD(pid, d){ const q = projOf(pid); if(q && q.kind==='trip'){ tripDate = d; return openTrip(pid); } pdDay = d; pdAll = false; openProj(pid, 'daily'); }
+function setPEnd(v){ const p = projOf(projSel); if(!p) return; p.end = v; p.days = ''; touch(p); changed(); render(true); }
+function dayNo(p, d){ return diffDays(p.start, d)+1; }
+function slotRows(p, d){
+  const list = slotsOn(p, d);
+  if(!list.length) return `<tr><td colspan="3" class="muted small">${T('Nothing planned for this day.','ยังไม่มีรายการของวันนี้')}</td></tr>`;
+  return list.map(x=>{ const dn = slotDone(p,d,x.id);
+    return `<tr class="slot ${dn?'done':''}"><td class="tm">${esc(slotTime(x))||'—'}</td>
+      <td class="wh" onclick="editSlot('${p.uid}','${d}','${x.id}')">${starBtn(p,d,x)}${x.d==='*'?'<span title="'+esc(L('every day','ทุกวัน'))+'">🔁</span> ':''}${esc(x.what)}${x.note?`<div class="muted small slot-note">${linkify(x.note)}</div>`:''}</td>
+      <td class="ck"><button class="chk ${dn?'on':''}" onclick="toggleSlot('${p.uid}','${d}','${x.id}')" aria-label="done">${dn?'✓':''}</button></td></tr>`; }).join('');
+}
+function pDaily(p){
+  const days = pDays(p), t = todayStr(), end = pEnd(p);
+  const top = `<div class="card"><h2>🕒 ${T('Daily timetable','ตารางงานรายวัน')}</h2>
+    <p class="muted">${T('Set the project dates, then plan each day: what to do and at what time. 🔁 = repeats every day of the project. Tap an item to edit it, tick ✓ when done. Today\'s items also show on Today → To-do.','ใส่วันเริ่ม–วันจบของโครงการ แล้ววางแผนแต่ละวันว่าต้องทำอะไร เวลาไหน 🔁 = ทำซ้ำทุกวันตลอดโครงการ แตะรายการเพื่อแก้ไข ติ๊ก ✓ เมื่อทำเสร็จ รายการของวันนี้จะขึ้นในหน้าวันนี้ → To-do ด้วย')}</p>
+    <div class="grid2"><div><label class="lb">${T('Project starts on','เริ่มวันที่')}</label><input type="date" value="${esc(p.start||'')}" onchange="setPF('start',this.value)"></div>
+      <div><label class="lb">${T('Project ends on','ถึงวันที่')}</label><input type="date" value="${esc(end||'')}" min="${esc(p.start||'')}" onchange="setPEnd(this.value)"></div></div>
+    ${days.length ? `<p class="muted small" style="margin:8px 0 0">📅 ${esc(fmtDate(p.start,true))} – ${esc(fmtDate(end,true))} · ${T(days.length+' days', days.length+' วัน')}</p>` : ''}
+    <label class="switch" style="margin-top:10px"><input type="checkbox" ${p.cal?'checked':''} onchange="setPlanF('${p.uid}','cal',this.checked)"> 📅 ${T('Show in the calendar (Appointments)','แสดงในปฏิทิน (หน้านัดหมาย)')}</label>
+    <div class="row-btns"><button class="btn small soft" onclick="openPlan('${p.uid}')">🗓️ ${T('Open full plan with overview','เปิดแผนโครงการแบบเต็ม + ภาพรวม')}</button></div></div>`;
+  if(!days.length) return top + `<div class="card"><p class="empty">${T('Choose both a start date and an end date (the end on or after the start) to see the days.','เลือกทั้งวันเริ่มและวันจบก่อน (วันจบต้องไม่ก่อนวันเริ่ม) แล้วตารางของแต่ละวันจะขึ้นมา')}</p></div>`;
+  if(!days.includes(pdDay)) pdDay = days.includes(t) ? t : days[0];
+  const i = days.indexOf(pdDay), d = pdDay;
+  const btns = `<div class="row-btns">
+      <button class="btn" onclick="editSlot('${p.uid}','${d}')">＋ ${T('Add an item','เพิ่มรายการ')}</button>
+      <button class="btn line" onclick="copyDay('${p.uid}','${d}')">📋 ${T('Copy this day to…','คัดลอกวันนี้ไปวันอื่น')}</button>
+      <button class="btn soft" onclick="pdAll=!pdAll;render(true)">${pdAll ? '📆 '+T('One day at a time','ดูทีละวัน') : '🗂 '+T('Whole project table','ดูตารางทั้งโครงการ')}</button>
+      <button class="btn soft" onclick="printDaily('${p.uid}')">🖨 ${T('Print','พิมพ์')}</button></div>`;
+  if(pdAll){
+    const body = days.map(x=>`<tr class="dhead ${x===t?'today':''}"><td colspan="3">${T('Day','วันที่')} ${dayNo(p,x)} · ${esc(fmtDate(x,true))}${x===t?' · '+T('today','วันนี้'):''}
+        <button class="btn tiny soft" style="float:right" onclick="pdDay='${x}';pdAll=false;render(true)">✏️</button></td></tr>${slotRows(p,x)}`).join('');
+    return top + `<div class="card"><h2>🗂 ${T('Whole project','ตารางทั้งโครงการ')}</h2>${btns}
+      <table class="ptt"><thead><tr><th>${T('Time','เวลา')}</th><th>${T('What to do','ทำอะไร')}</th><th>✓</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  }
+  const list = slotsOn(p, d), dn = list.filter(x=>slotDone(p,d,x.id)).length;
+  return top + `<div class="card"><div class="daynav">
+      <button class="rbtn" onclick="pdDay='${days[Math.max(0,i-1)]}';render(true)" ${i?'':'disabled'} aria-label="previous">‹</button>
+      <select style="flex:1" onchange="pdDay=this.value;render(true)">${days.map(x=>`<option value="${x}" ${x===d?'selected':''}>${esc(L('Day ','วันที่ ')+dayNo(p,x)+' · '+fmtDate(x,true))}${x===t?' ★':''}</option>`).join('')}</select>
+      <button class="rbtn" onclick="pdDay='${days[Math.min(days.length-1,i+1)]}';render(true)" ${i<days.length-1?'':'disabled'} aria-label="next">›</button>
+      ${d!==t && days.includes(t) ? `<button class="btn small soft" onclick="pdDay='${t}';render(true)">${T('Today','วันนี้')}</button>` : ''}</div>
+    ${list.length ? `<div class="bar" style="margin-top:10px"><i style="width:${dn/list.length*100}%"></i></div><p class="muted small" style="margin:4px 0 0">${T(`${dn} of ${list.length} done`,`เสร็จ ${dn} จาก ${list.length}`)}</p>` : ''}
+    <table class="ptt"><thead><tr><th>${T('Time','เวลา')}</th><th>${T('What to do','ทำอะไร')}</th><th>✓</th></tr></thead><tbody>${slotRows(p,d)}</tbody></table>
+    ${btns}</div>`;
+}
+function editSlot(pid, d, id, every0){
+  const p = projOf(pid); if(!p) return; p.daily = p.daily || [];
+  const isNew = !id, x = isNew ? {id:newId('ds_'), d:every0?'*':d, what:'', from:'', to:'', note:''} : p.daily.find(s=>s.id===id);
+  if(!x) return;
+  const every = x.d==='*';
+  const bg = modal(`<h3>🕒 ${isNew ? T('Add to the day','เพิ่มรายการในวัน') : T('Edit','แก้ไข')}</h3><p class="muted">📁 ${esc(p.name)} · ${esc(fmtDate(d,true))}</p>
+    <label class="lb">${T('What to do','ทำอะไร')}</label><input type="text" id="ds-w" value="${esc(x.what)}" placeholder="${esc(L('e.g. Registration','เช่น ลงทะเบียน'))}">
+    <div class="grid2"><div><label class="lb">${T('From','เวลาเริ่ม')}</label><input type="time" id="ds-f" value="${esc(x.from||'')}"></div>
+      <div><label class="lb">${T('To (optional)','ถึง (ไม่ใส่ก็ได้)')}</label><input type="time" id="ds-t" value="${esc(x.to||'')}"></div></div>
+    ${p.kind==='trip' ? '' : `<label class="switch" style="margin-top:10px"><input type="checkbox" id="ds-s" ${x.star?'checked':''}> ⭐ ${T('Follow-up task (goes into the project’s tasks)','งานที่ต้องตาม (เข้าไปเป็นงานใน Project)')}</label>`}
+    ${p.kind==='trip' ? `<div class="grid2"><div><label class="lb">📍 ${T('Place (for the map)','สถานที่ (เปิดแผนที่)')}</label><input type="text" id="ds-p" value="${esc(x.place||'')}"></div>
+      <div><label class="lb">💰 ${T('Cost (baht)','ค่าใช้จ่าย (บาท)')}</label><input type="text" inputmode="decimal" id="ds-c" value="${esc(x.cost||'')}"></div>
+      <div><label class="lb">${T('Type of cost','หมวดค่าใช้จ่าย')}</label><select id="ds-k">${tcatOpts(x.cat)}</select></div></div>` : ''}
+    <label class="lb">📝 ${T('Details (several lines, links OK)','รายละเอียด (หลายบรรทัดได้ ใส่ลิงก์ได้)')}</label><textarea id="ds-n" rows="4" placeholder="${esc(L('What to prepare, who is in charge, place, links…','ต้องเตรียมอะไร ใครรับผิดชอบ สถานที่ ลิงก์เอกสาร…'))}">${esc(x.note||'')}</textarea>
+    <label class="lb">${T('Which days','ใช้กับวันไหน')}</label>
+    <label class="switch"><input type="radio" name="ds-r" value="one" ${every?'':'checked'}> ${T('Only this day','เฉพาะวันนี้')}</label>
+    <label class="switch"><input type="radio" name="ds-r" value="all" ${every?'checked':''}> 🔁 ${T('Every day of the project','ทุกวันตลอดโครงการ')}</label>
+    <button class="btn" data-v="save">${T('Save','บันทึก')}</button>
+    ${isNew ? '' : every ? `<button class="btn warn" data-v="delone">🗑 ${T('Remove from this day only','ลบเฉพาะวันนี้')}</button><button class="btn warn" data-v="del">🗑 ${T('Remove from every day','ลบออกทุกวัน')}</button>` : `<button class="btn warn" data-v="del">🗑 ${T('Delete','ลบ')}</button>`}
+    <button class="btn soft" data-v="0">${T('Cancel','ยกเลิก')}</button>`);
+  const inp = bg.querySelector('#ds-w'); if(inp) inp.focus();
+  bg.addEventListener('click', async ev=>{
+    const b = ev.target.closest('[data-v]'); if(ev.target===bg || (b && b.dataset.v==='0')){ bg.remove(); return; } if(!b) return;
+    if(b.dataset.v==='save'){ const w = val('ds-w'); if(!w){ document.getElementById('ds-w').focus(); return; }
+      let f = val('ds-f'), to = val('ds-t'); if(f && to && to<f){ const z = f; f = to; to = z; }
+      const r = (bg.querySelector('input[name="ds-r"]:checked')||{}).value;
+      x.what = w; x.from = f; x.to = to; x.note = val('ds-n'); if(p.kind==='trip'){ x.place = val('ds-p'); x.cost = val('ds-c'); x.cat = val('ds-k'); } else { x.star = !!(document.getElementById('ds-s')||{}).checked; }
+      if(r==='all'){ x.d = '*'; } else { x.d = d; delete x.skip; }
+      if(isNew) p.daily.push(x); touch(p); bg.remove(); changed(); render(true); toast(L('Saved ✓','บันทึกแล้ว ✓')); }
+    if(b.dataset.v==='delone'){ x.skip = x.skip || []; if(!x.skip.includes(d)) x.skip.push(d); touch(p); bg.remove(); changed(); render(true);
+      toast(L('Removed from this day','ลบออกจากวันนี้แล้ว'), ()=>{ x.skip = (x.skip||[]).filter(z=>z!==d); touch(p); changed(); render(true); }); }
+    if(b.dataset.v==='del'){ bg.style.display = 'none';
+      if(!await ask(L(`Delete “${x.what}”?`,`ลบ “${x.what}” ใช่ไหม?`), L('Delete','ลบ'), L('Cancel','ยกเลิก'), true)){ bg.style.display = ''; return; }
+      const copy = clone(x); p.daily = p.daily.filter(s=>s.id!==x.id); touch(p); bg.remove(); changed(); render(true);
+      toast(L('Deleted','ลบแล้ว'), ()=>{ p.daily.push(copy); touch(p); changed(); render(true); }); }
+  });
+}
+function copyDay(pid, d){
+  const p = projOf(pid); if(!p) return;
+  const src = (p.daily||[]).filter(x=>x.d===d);
+  if(!src.length){ info(L('This day has no items of its own to copy. (🔁 every-day items are already on every day.)','วันนี้ยังไม่มีรายการเฉพาะวันให้คัดลอก (รายการ 🔁 ทุกวัน มีอยู่ทุกวันแล้ว)')); return; }
+  const others = pDays(p).filter(x=>x!==d);
+  if(!others.length){ info(L('The project has only one day.','โครงการนี้มีวันเดียว')); return; }
+  const bg = modal(`<h3>📋 ${T('Copy this day to…','คัดลอกวันนี้ไปวันอื่น')}</h3>
+    <p class="muted">${T(`${src.length} item(s) from ${fmtDate(d,true)} will be added to the days you tick.`,`จะคัดลอก ${src.length} รายการ ของ${fmtDate(d,true)} ไปใส่วันที่ติ๊กไว้`)}</p>
+    <div class="row-btns" style="margin:0 0 6px"><button class="btn tiny soft" data-v="all">${T('Tick all','เลือกทั้งหมด')}</button><button class="btn tiny soft" data-v="none">${T('Clear','ไม่เลือก')}</button></div>
+    <div class="pd-days">${others.map(x=>`<label><input type="checkbox" value="${x}"> ${esc(L('Day ','วันที่ ')+dayNo(p,x)+' · '+fmtDate(x,true))}</label>`).join('')}</div>
+    <button class="btn" data-v="go">${T('Copy','คัดลอก')}</button><button class="btn soft" data-v="0">${T('Cancel','ยกเลิก')}</button>`);
+  bg.addEventListener('click', ev=>{
+    const b = ev.target.closest('[data-v]'); if(ev.target===bg || (b && b.dataset.v==='0')){ bg.remove(); return; } if(!b) return;
+    const boxes = [...bg.querySelectorAll('.pd-days input')];
+    if(b.dataset.v==='all'){ boxes.forEach(c=>c.checked = true); return; }
+    if(b.dataset.v==='none'){ boxes.forEach(c=>c.checked = false); return; }
+    if(b.dataset.v==='go'){ const sel = boxes.filter(c=>c.checked).map(c=>c.value); if(!sel.length) return;
+      sel.forEach(day=>src.forEach(x=>p.daily.push({id:newId('ds_'), d:day, what:x.what, from:x.from, to:x.to, note:x.note, place:x.place, cost:x.cost, cat:x.cat, star:x.star}))); touch(p);
+      bg.remove(); changed(); render(true); toast(L(`Copied to ${sel.length} day(s) ✓`,`คัดลอกไป ${sel.length} วันแล้ว ✓`)); }
+  });
+}
+function printDaily(pid){
+  const p = projOf(pid); if(!p) return; const days = pDays(p);
+  const rows = days.map(d=>{ const l = slotsOn(p,d);
+    return `<tr><th colspan="4">${esc(L('Day ','วันที่ ')+dayNo(p,d)+' · '+fmtDate(d,true))}</th></tr>`+(l.length ? l.map(x=>`<tr><td>${esc(slotTime(x))}</td><td>${esc(x.what)}${x.place?' · 📍 '+esc(x.place):''}</td><td>${esc([x.note, num(x.cost)?fmtB(num(x.cost))+' ฿':''].filter(Boolean).join(' · '))}</td><td style="text-align:center">${slotDone(p,d,x.id)?'✓':''}</td></tr>`).join('') : `<tr><td colspan="4">—</td></tr>`); }).join('');
+  let tot = 0, dn = 0; days.forEach(d=>{ const x = planDayStat(p,d); tot += x.n; dn += x.done; });
+  const cm = p.kind==='trip' ? costByCat(p) : {}, ctot = Object.values(cm).reduce((a,b)=>a+b,0);
+  const sum = `<h2 style="font-size:17px;margin:18px 0 4px">${esc(p.kind==='trip'?L('Trip summary','สรุปทริป'):L('Summary','สรุปโครงการ'))}</h2><p>${esc(L(`Done ${dn} of ${tot} items`,`ทำแล้ว ${dn} จาก ${tot} รายการ`))}</p>${ctot?`<p>${TCAT.filter(c=>cm[c[0]]).map(c=>esc(c[1]+' '+L(c[2],c[3])+' '+fmtB(cm[c[0]])+' ฿')).join(' · ')} · <b>${esc(L('Total ','รวม ')+fmtB(ctot)+' ฿')}</b></p>`:''}${p.summary?`<p style="white-space:pre-wrap;color:#222">${esc(p.summary)}</p>`:''}`;
+  const w = window.open('', '_blank'); if(!w){ info(L('Please allow pop-ups to print.','กรุณาอนุญาตป๊อปอัปเพื่อพิมพ์')); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(p.name)}</title><style>body{font-family:system-ui,-apple-system,"Sarabun",sans-serif;padding:20px;color:#222}h1{font-size:20px;margin:0 0 4px}p{margin:0 0 12px;color:#555}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #bbb;padding:6px 8px;text-align:left;vertical-align:top;white-space:pre-wrap}th{background:#f3eee0}td:first-child{white-space:nowrap;width:1%}</style></head><body>
+    <h1>${esc(p.name)}</h1><p>${esc(fmtDate(p.start,true))} – ${esc(fmtDate(pEnd(p),true))}</p>
+    <table><thead><tr><th>${esc(L('Time','เวลา'))}</th><th>${esc(L('What to do','ทำอะไร'))}</th><th>${esc(L('Note','หมายเหตุ'))}</th><th>✓</th></tr></thead><tbody>${rows}</tbody></table>${sum}</body></html>`);
+  w.document.close(); setTimeout(()=>{ try{ w.focus(); w.print(); }catch(e){} }, 300);
+}
+
+/* =====================================================================
+   PROJECT PLAN tab — start → end, every day with what & when, overview,
+   optional calendar. Uses the same data as Project → Daily timetable.
+   ===================================================================== */
+let planSel = '', planNew = false, planDate = '', planFrom = '', planSum = false;
+function openTrip(uid){ tripSel = uid; tripNew = false; tab = 'trip'; render(); window.scrollTo(0,0); }
+function openPlan(uid){ const q = projOf(uid); if(q && q.kind==='trip') return openTrip(uid); planSel = uid; planNew = false; tab = 'plan'; render(); window.scrollTo(0,0); }
+function setPlanF(pid, f, v){ const p = projOf(pid); if(!p) return; p[f] = typeof v==='string' ? v.trim() : v;
+  if(f==='end') p.days = ''; touch(p); changed(); render(true); if(f==='confirmed') toast(v ? L('Plan is final ✓','ยืนยันแผนแล้ว ✓') : L('Back to draft','กลับเป็นแผนร่างแล้ว')); if(f==='cal') toast(v ? L('Shown in the calendar ✓','แสดงในปฏิทินแล้ว ✓') : L('Hidden from the calendar','ไม่แสดงในปฏิทิน')); }
+function planDayStat(p, d){ const l = slotsOn(p,d), n = l.filter(x=>slotDone(p,d,x.id)).length; return {n:l.length, done:n}; }
+function jumpDay(d){ const e = document.getElementById('pd-'+d); if(e) e.scrollIntoView({behavior:'smooth', block:'start'}); }
+function addSlotInline(pid, d){
+  const p = projOf(pid); if(!p) return; const w = val('pa-w-'+d);
+  if(!w){ const e = document.getElementById('pa-w-'+d); if(e) e.focus(); return; }
+  let f = val('pa-f-'+d), to = val('pa-t-'+d); if(f && to && to<f){ const z = f; f = to; to = z; }
+  p.daily = p.daily || []; p.daily.push({id:newId('ds_'), d, what:w, from:f, to, note:''}); touch(p); changed(); render(true);
+  const e = document.getElementById('pa-f-'+d); if(e) e.focus();
+}
+function newPlanProject(){
+  const name = val('np-n'), s = val('np-s'), e = val('np-e');
+  if(!name){ document.getElementById('np-n').focus(); return; }
+  if(!s){ document.getElementById('np-s').focus(); return; }
+  if(!e || e<s){ document.getElementById('np-e').focus(); return; }
+  const cal = !!(document.getElementById('np-c')||{}).checked;
+  const p = touch({uid:newId('p_'), name, goal:'', start:s, end:e, status:'active', phases:[], daily:[], cal});
+  S.projects.push(p); planSel = p.uid; planNew = false; changed(); render(); toast(L('Project created ✓ — now fill in each day','สร้างโครงการแล้ว ✓ — เพิ่มรายการของแต่ละวันได้เลย'));
+}
+function renderPlan(){
+  const list = S.projects.filter(p=>p.status!=='cancel' && p.kind!=='trip').sort((a,b)=>String(b.start||'').localeCompare(String(a.start||'')));
+  if(!planNew && !projOf(planSel)){ const t = todayStr(); const cur = list.find(p=>p.start && pEnd(p) && p.start<=t && pEnd(p)>=t) || list.find(p=>p.status!=='done') || list[0]; planSel = cur ? cur.uid : ''; if(!cur) planNew = true; }
+  const pick = `<div class="card"><h2>🗓️ ${T('Project plan','แผนโครงการ')}</h2>
+    <p class="muted">${T('Project name → add date · time · what → see the full timetable. Same data as Work → Projects.','ชื่อโครงการ → เพิ่ม วันที่ · เวลา · ทำ → ดูตารางรวม (ข้อมูลเดียวกับ งาน → Project)')}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><select style="flex:1;min-width:180px" onchange="planSum=false;if(this.value==='__new'){planNew=true;}else{planSel=this.value;planNew=false;}render()">
+      ${list.map(p=>`<option value="${p.uid}" ${!planNew && p.uid===planSel?'selected':''}>📁 ${esc(p.name)}${p.start?' · '+esc(fmtShort(p.start))+(pEnd(p)?' – '+esc(fmtShort(pEnd(p))):''):''}</option>`).join('')}
+      <option value="__new" ${planNew?'selected':''}>＋ ${esc(L('New project…','โครงการใหม่…'))}</option></select></div></div>`;
+  if(planNew){ const t = todayStr();
+    return pick + `<div class="card"><h2>＋ ${T('New project','โครงการใหม่')}</h2>
+      <label class="lb">${T('Project name','ชื่อโครงการ')}</label><input type="text" id="np-n" placeholder="${esc(L('e.g. Science camp','เช่น ค่ายวิทยาศาสตร์'))}">
+      <div class="grid2"><div><label class="lb">${T('First day','วันเริ่ม')}</label><input type="date" id="np-s" value="${t}" onchange="const e=document.getElementById('np-e'); e.min=this.value; if(e.value<this.value) e.value=this.value"></div>
+        <div><label class="lb">${T('Last day','วันสุดท้าย')}</label><input type="date" id="np-e" value="${addDays(t,2)}" min="${t}"></div></div>
+      <label class="switch" style="margin-top:10px"><input type="checkbox" id="np-c" checked> 📅 ${T('Show in the calendar (Appointments)','แสดงในปฏิทิน (หน้านัดหมาย)')}</label>
+      <button class="btn full" style="margin-top:12px" onclick="newPlanProject()">${T('Create and fill in the days →','สร้าง แล้วไปใส่รายการแต่ละวัน →')}</button></div>`;
+  }
+  const p = projOf(planSel); if(!p) return pick;
+  const days = pDays(p), t = todayStr(), end = pEnd(p);
+  const setup = `<div class="card" style="border-top:6px solid ${projColor(p)}"><h2>📁 ${esc(p.name)}<span class="sp"><button class="btn small soft" onclick="openProj('${p.uid}','info')">✏️ ${T('Project details','รายละเอียด Project')}</button></span></h2>
+    <div class="grid2"><div><label class="lb">${T('First day','วันเริ่ม')}</label><input type="date" value="${esc(p.start||'')}" onchange="setPlanF('${p.uid}','start',this.value)"></div>
+      <div><label class="lb">${T('Last day','วันสุดท้าย')}</label><input type="date" value="${esc(end||'')}" min="${esc(p.start||'')}" onchange="setPlanF('${p.uid}','end',this.value)"></div></div>
+    ${end ? `<div class="row-btns" style="margin-top:6px"><span class="muted small" style="align-self:center">${T(days.length+' days · extend:',days.length+' วัน · ขยายวัน:')}</span><button class="btn tiny soft" onclick="setPlanF('${p.uid}','end',addDays(pEnd(projOf('${p.uid}')),1))">＋1 ${T('day','วัน')}</button><button class="btn tiny soft" onclick="setPlanF('${p.uid}','end',addDays(pEnd(projOf('${p.uid}')),7))">＋7 ${T('days','วัน')}</button></div>` : ''}
+    <label class="switch" style="margin-top:10px"><input type="checkbox" ${p.cal?'checked':''} onchange="setPlanF('${p.uid}','cal',this.checked)"> 📅 ${T('Show in the calendar (Appointments)','แสดงในปฏิทิน (หน้านัดหมาย)')}</label>
+    ${days.length ? `<div class="row-btns"><button class="btn small soft" onclick="planToPhone('${p.uid}')">📲 ${T('Put all in phone calendar','ส่งทั้งหมดเข้าปฏิทินมือถือ')}</button><button class="btn small soft" onclick="printDaily('${p.uid}')">🖨 ${T('Print','พิมพ์')}</button></div>` : ''}</div>`;
+  if(!days.length) return pick + setup + `<div class="card"><p class="empty">${T('Choose the first and last day (the last on or after the first) to see every day.','เลือกวันเริ่มและวันสุดท้าย (วันสุดท้ายต้องไม่ก่อนวันเริ่ม) แล้วรายการทุกวันจะขึ้นมา')}</p></div>`;
+  let tot = 0, dn = 0; days.forEach(d=>{ const x = planDayStat(p,d); tot += x.n; dn += x.done; });
+  // entry form (date · time · what) — matches the paper plan
+  if(!days.includes(planDate)) planDate = days.includes(t) ? t : days[0];
+  const entry = `<div class="card" id="pe"><h2>✏️ ${T('Add to the plan','เพิ่มรายการ')}</h2>
+    <div><div><label class="lb">${T('Date','วันที่')}</label><select id="pe-d" onchange="planDate=this.value">${days.map((d,i)=>`<option value="${d}" ${d===planDate?'selected':''}>${esc(L('Day ','วันที่ ')+(i+1)+' · '+fmtDate(d,true))}</option>`).join('')}</select></div>
+      <div><label class="lb">${T('Time (from – to)','เวลา (เริ่ม – ถึง)')}</label><div style="display:flex;gap:6px;align-items:center"><input type="time" id="pe-f" value="${esc(planFrom)}" style="flex:1;min-width:0"><span>–</span><input type="time" id="pe-t" style="flex:1;min-width:0"></div></div></div>
+    <label class="lb">${T('What to do','ทำ')}</label><input type="text" id="pe-w" placeholder="${esc(L('e.g. Registration (press Enter to add)','เช่น ลงทะเบียน (กด Enter เพื่อเพิ่ม)'))}" onkeydown="if(event.key==='Enter')addPlanEntry('${p.uid}')">
+    <label class="lb">📝 ${T('Details (optional, several lines)','รายละเอียด (ไม่ใส่ก็ได้ หลายบรรทัดได้)')}</label><textarea id="pe-n" rows="3" placeholder="${esc(L('What to prepare, who is in charge, place, links…','ต้องเตรียมอะไร ใครรับผิดชอบ สถานที่ ลิงก์เอกสาร…'))}"></textarea>
+    <label class="switch" style="margin-top:10px"><input type="checkbox" id="pe-all"> 🔁 ${T('Every day of the project','ทำทุกวันตลอดโครงการ')}</label>
+    <label class="switch" style="margin-top:6px"><input type="checkbox" id="pe-s"> ⭐ ${T('Follow-up task (goes into the project’s tasks)','งานที่ต้องตาม (เข้าไปเป็นงานใน Project)')}</label>
+    <button class="btn full" style="margin-top:12px" onclick="addPlanEntry('${p.uid}')">＋ ${T('Add to the table','เพิ่มลงตาราง')}</button></div>`;
+  // summary table (date | time | what | ✓)
+  const rows = days.map((d,i)=>{ const l = slotsOn(p,d);
+    const dc = (n)=>`<td class="dt" ${n>1?`rowspan="${n}"`:''} onclick="pickPlanDate('${d}')"><b>${T('Day','วันที่')} ${i+1}</b><div class="small muted">${esc(dShort(d))}</div>${d===t?`<span class="chip ok">${T('today','วันนี้')}</span>`:''}</td>`;
+    const alt = i%2 ? 'alt' : '';
+    if(!l.length) return `<tr id="pd-${d}" class="dfirst ${alt} ${d===t?'today':''}">${dc(1)}<td colspan="3" class="muted small" style="cursor:pointer" onclick="pickPlanDate('${d}')">— ${T('nothing yet · tap to add','ยังไม่มี · แตะเพื่อเพิ่ม')}</td></tr>`;
+    return l.map((x,j)=>{ const dn = slotDone(p,d,x.id);
+      return `<tr ${j?'':`id="pd-${d}"`} class="slot ${alt} ${j?'':'dfirst'} ${dn?'done':''} ${d===t?'today':''}">${j?'':dc(l.length)}<td class="tm">${esc(slotTime(x))||'—'}</td>
+        <td class="wh" onclick="editSlot('${p.uid}','${d}','${x.id}')">${starBtn(p,d,x)}${x.d==='*'?'🔁 ':''}${esc(x.what)}${x.note?`<div class="muted small slot-note">${linkify(x.note)}</div>`:''}</td>
+        <td class="ck"><button class="chk ${dn?'on':''}" onclick="toggleSlot('${p.uid}','${d}','${x.id}')" aria-label="done">${dn?'✓':''}</button></td></tr>`; }).join(''); }).join('');
+  const table = `<div class="card"><h2>📋 ${T('Full timetable','ตารางรวม')}<span class="sp"><span class="muted small">${dn}/${tot}</span></span></h2>${sendBar(p)}
+    <p class="muted small" style="margin:0">${T('Tap an item to edit · tap a date to add to that day · 📋 copy a day:','แตะรายการเพื่อแก้ไข · แตะวันที่เพื่อเพิ่มรายการวันนั้น · คัดลอกทั้งวันไปวันอื่น:')}
+      <select style="width:auto;display:inline-block;padding:4px 8px" onchange="if(this.value){copyDay('${p.uid}',this.value);this.value=''}"><option value="">📋 ${esc(L('pick a day…','เลือกวัน…'))}</option>${days.map((d,i)=>`<option value="${d}">${esc(L('Day ','วันที่ ')+(i+1))}</option>`).join('')}</select></p>
+    <div style="overflow-x:auto"><table class="ptt sumt"><thead><tr><th>${T('Date','วันที่')}</th><th>${T('Time','เวลา')}</th><th>${T('What to do','ทำ')}</th><th>✓</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  const showSum = planSum || p.status==='done' || (tot>0 && dn===tot) || t>end;
+  const sumBtn = showSum ? '' : `<button class="btn soft full" onclick="planSum=true;render(true)">🏁 ${T('Summarise the project now','สรุปโครงการตอนนี้')}</button>`;
+  return pick + setup + entry + table + (showSum ? planSummary(p, days, tot, dn) : sumBtn);
+}
+function planSummary(p, days, tot, dn){
+  const t = todayStr(), left = [];
+  days.forEach(d=>slotsOn(p,d).forEach(x=>{ if(!slotDone(p,d,x.id)) left.push([d,x]); }));
+  const all = tot>0 && dn===tot, pc = tot ? Math.round(dn/tot*100) : 0;
+  const perDay = days.map((d,i)=>{ const s = planDayStat(p,d); return `<div class="small" style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--line)"><span>${T('Day','วันที่')} ${i+1} · ${esc(fmtShort(d))}</span><span>${s.n ? (s.done===s.n ? '✅ ' : '')+s.done+'/'+s.n : '—'}</span></div>`; }).join('');
+  return `<div class="card" style="border:2px solid ${all?'var(--btn)':'var(--line)'}"><h2>🏁 ${T('Project summary','สรุปโครงการ')}<span class="sp"><span class="chip ${all?'ok':''}">${all ? T('All done','ทำครบทุกรายการ') : T(left.length+' not done',`ยังไม่ทำ ${left.length}`)}</span></span></h2>
+    <p style="margin:0">📁 <b>${esc(p.name)}</b></p>
+    <p class="muted small" style="margin:2px 0 0">📅 ${esc(fmtDate(p.start,true))} – ${esc(fmtDate(pEnd(p),true))} · ${T(days.length+' days',days.length+' วัน')}</p>
+    <p style="margin:10px 0 4px">${T(`Done <b>${dn}</b> of <b>${tot}</b> items (${pc}%)`,`ทำแล้ว <b>${dn}</b> จาก <b>${tot}</b> รายการ (${pc}%)`)}</p>
+    <div class="bar"><i style="width:${pc}%"></i></div>
+    <div class="gtitle">${T('Each day','แต่ละวัน')}</div>${perDay}
+    ${left.length ? `<div class="gtitle">⏳ ${T('Not done yet (tick if done)','ยังไม่ได้ทำ (ถ้าทำแล้วติ๊กได้)')}</div>${left.map(([d,x])=>`<div class="item"><button class="chk" onclick="toggleSlot('${p.uid}','${d}','${x.id}')" aria-label="done"></button><div class="body"><div class="name">${esc(x.what)}</div><div class="muted small">${esc(fmtShort(d))}${x.from?' · '+esc(slotTime(x)):''}</div></div></div>`).join('')}` : ''}
+    <label class="lb">${T('Results / what went well / to improve next time','สรุปผล / สิ่งที่ได้ / สิ่งที่ควรปรับครั้งหน้า')}</label>
+    <textarea onchange="setPlanF('${p.uid}','summary',this.value)" placeholder="${esc(L('Write your summary here…','พิมพ์สรุปของโครงการตรงนี้…'))}">${esc(p.summary||'')}</textarea>
+    <div class="row-btns">${p.status==='done' ? `<span class="chip ok" style="align-self:center">✅ ${T('Project closed','ปิดโครงการแล้ว')}</span><button class="btn small soft" onclick="setPlanF('${p.uid}','status','active')">↩ ${T('Reopen','เปิดโครงการอีกครั้ง')}</button>` : `<button class="btn" onclick="setPlanF('${p.uid}','status','done')">✅ ${T('Close the project (finished)','ปิดโครงการ (เสร็จแล้ว)')}</button>`}
+      <button class="btn soft" onclick="printDaily('${p.uid}')">🖨 ${T('Print plan + summary','พิมพ์แผน + สรุป')}</button></div></div>`;
+}
+function pickPlanDate(d){ planDate = d; const s = document.getElementById('pe-d'); if(s) s.value = d; const c = document.getElementById('pe'); if(c) c.scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(()=>{ const w = document.getElementById('pe-f'); if(w) w.focus(); }, 350); }
+function addPlanEntry(pid){
+  const p = projOf(pid); if(!p) return; const w = val('pe-w');
+  if(!w){ document.getElementById('pe-w').focus(); return; }
+  const d = val('pe-d') || planDate; let fr = val('pe-f'), to = val('pe-t'); if(fr && to && to<fr){ const z = fr; fr = to; to = z; }
+  const all = !!(document.getElementById('pe-all')||{}).checked;
+  p.daily = p.daily || []; p.daily.push({id:newId('ds_'), d:all?'*':d, what:w, from:fr, to, note:val('pe-n'), star:!!(document.getElementById('pe-s')||{}).checked}); touch(p);
+  planDate = d; planFrom = to || ''; changed(); render(true);
+  toast(L('Added ✓','เพิ่มแล้ว ✓')); const e = document.getElementById('pe-w'); if(e) e.focus({preventScroll:true});
+}
+function buildPlanICS(p){
+  const stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''), L2 = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LifeIsActivity//EN','CALSCALE:GREGORIAN'];
+  pDays(p).forEach(d=>slotsOn(p,d).forEach(x=>{ const dd = d.replace(/-/g,'');
+    L2.push('BEGIN:VEVENT','UID:'+p.uid+'_'+x.id+'_'+dd+'@lifeisactivity','DTSTAMP:'+stamp);
+    if(x.from){ const [h,m] = x.from.split(':').map(Number); let eh, em;
+      if(x.to){ [eh,em] = x.to.split(':').map(Number); } else { const z = h*60+m+60; eh = Math.min(23,Math.floor(z/60)); em = z>=24*60 ? 59 : z%60; }
+      L2.push('DTSTART:'+dd+'T'+pad(h)+pad(m)+'00', 'DTEND:'+dd+'T'+pad(eh)+pad(em)+'00', 'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(x.what),'TRIGGER:-PT15M','END:VALARM'); }
+    else L2.push('DTSTART;VALUE=DATE:'+dd, 'DTEND;VALUE=DATE:'+addDays(d,1).replace(/-/g,''));
+    L2.push('SUMMARY:'+icsEsc(x.what+' · '+p.name)); if(x.note) L2.push('DESCRIPTION:'+icsEsc(x.note)); L2.push('END:VEVENT'); }));
+  L2.push('END:VCALENDAR'); return L2.join('\r\n');
+}
+async function planToPhone(pid){
+  const p = projOf(pid); if(!p) return; const n = pDays(p).reduce((s,d)=>s+slotsOn(p,d).length, 0);
+  if(!n){ info(L('There are no items yet.','ยังไม่มีรายการ')); return; }
+  const text = buildPlanICS(p), name = 'project_'+p.start+'.ics';
+  const bg = modal(`<h3>📲 ${T('Put all in phone calendar','ส่งทั้งหมดเข้าปฏิทินมือถือ')}</h3>
+    <p>${esc(L(`${n} item(s) of “${p.name}”. Items with a time get an alert 15 minutes before.`,`${n} รายการของ “${p.name}” รายการที่มีเวลาจะเตือนก่อน 15 นาที`))}</p>
+    <p class="muted small">${T('If you change the plan later, send it again — your calendar app may then show both the old and new items.','ถ้าแก้แผนภายหลังแล้วส่งใหม่ ปฏิทินมือถืออาจมีทั้งรายการเก่าและใหม่ ควรส่งเมื่อแผนนิ่งแล้ว')}</p>
+    <button class="btn" data-v="open">📅 ${T('Open in Calendar','เปิดในปฏิทิน')}</button>
+    <button class="btn soft" data-v="share">📤 ${T('Share… (choose Calendar)','แชร์… (เลือกปฏิทิน)')}</button>
+    <button class="btn soft" data-v="0">${T('Close','ปิด')}</button>`);
+  bg.addEventListener('click', async ev=>{
+    const b = ev.target.closest('[data-v]'); if(ev.target===bg || (b && b.dataset.v==='0')){ bg.remove(); return; } if(!b) return;
+    if(b.dataset.v==='open') saveBlob(text, name, 'text/calendar;charset=utf-8');
+    if(b.dataset.v==='share'){ const files = [new File([text], name, {type:'text/calendar'})];
+      try{ if(navigator.canShare && navigator.canShare({files})) await navigator.share({files, title:p.name}); else saveBlob(text, name, 'text/calendar;charset=utf-8'); }
+      catch(e){ if(!(e && e.name==='AbortError')) saveBlob(text, name, 'text/calendar;charset=utf-8'); } }
+  });
+}
+function calSlots(d){ const out = []; projOn(d).filter(p=>p.cal).forEach(p=>slotsOn(p,d).forEach(x=>out.push([p,x]))); return out.sort((a,b)=>String(a[1].from||'99').localeCompare(String(b[1].from||'99'))); }
+
+/* =====================================================================
+   TRIPS tab — travel plan: dates, day-by-day where/when/cost, packing
+   list, bookings, summary. Stored as a project with kind:'trip'.
+   ===================================================================== */
+let tripSel = '', tripNew = false, tripDate = '', tripFrom = '', tripSum = false, tripCat = 'go';
+function dShort(d){ const x = parseD(d); return (S.lang==='th' ? TH_DS : EN_DS)[x.getDay()]+'. '+fmtShort(d); }
+function linkify(t){ return esc(t).replace(/(https?:\/\/[^\s<]+)/g, u=>`<a href="${u}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${u.length>40?u.slice(0,40)+'…':u}</a>`); }
+const TCAT = [['go','🚗','Travel','เดินทาง'],['stay','🏨','Stay','ที่พัก'],['food','🍜','Food','อาหาร'],['fun','🎟️','Tickets & activities','ค่าเข้าชม / กิจกรรม'],['shop','🛍️','Shopping & gifts','ช้อปปิ้ง / ของฝาก'],['etc','📌','Other','อื่นๆ']];
+function tcat(k){ return TCAT.find(c=>c[0]===k) || TCAT[TCAT.length-1]; }
+function tcatOpts(sel){ return TCAT.map(c=>`<option value="${c[0]}" ${c[0]===(sel||'etc')?'selected':''}>${c[1]} ${esc(L(c[2],c[3]))}</option>`).join(''); }
+function costByCat(p){ const m = {}; pDays(p).forEach(d=>slotsOn(p,d).forEach(x=>{ const v = num(x.cost); if(v){ const k = tcat(x.cat)[0]; m[k] = (m[k]||0)+v; } })); return m; }
+function catBreak(p, total){ const m = costByCat(p), ks = TCAT.filter(c=>m[c[0]]); if(!ks.length) return '';
+  return `<div class="gtitle">💰 ${T('Spending by type','ค่าใช้จ่ายแยกหมวด')}</div>${ks.map(c=>{ const v = m[c[0]], pc = total ? v/total*100 : 0;
+    return `<div style="margin:6px 0"><div class="small" style="display:flex;justify-content:space-between"><span>${c[1]} ${T(c[2],c[3])}</span><span><b>${fmtB(v)}</b> ฿ · ${Math.round(pc)}%</span></div><div class="bar" style="height:7px;margin-top:3px"><i style="width:${pc}%"></i></div></div>`; }).join('')}`; }
+function fmtB(n){ return Math.round(n).toLocaleString('en-US'); }
+function mapUrl(q){ q = String(q||'').trim(); return /^https?:\/\//i.test(q) ? q : 'https://www.google.com/maps/search/'+encodeURIComponent(q); }
+function tripCost(p, d){ return slotsOn(p,d).reduce((s,x)=>s+num(x.cost), 0); }
+function newTrip(){
+  const name = val('nt-n'), s = val('nt-s'), e = val('nt-e');
+  if(!name){ document.getElementById('nt-n').focus(); return; }
+  if(!s){ document.getElementById('nt-s').focus(); return; }
+  if(!e || e<s){ document.getElementById('nt-e').focus(); return; }
+  const p = touch({uid:newId('p_'), kind:'trip', name, dest:val('nt-d'), goal:'', start:s, end:e, status:'active', phases:[], daily:[], pack:[], cal:!!(document.getElementById('nt-c')||{}).checked});
+  S.projects.push(p); tripSel = p.uid; tripNew = false; tripSum = false; changed(); render(); toast(L('Trip created ✓ — now add each day','สร้างแผนเที่ยวแล้ว ✓ — เพิ่มรายการแต่ละวันได้เลย'));
+}
+function addTripEntry(pid){
+  const p = projOf(pid); if(!p) return; const w = val('te-w');
+  if(!w){ document.getElementById('te-w').focus(); return; }
+  const d = val('te-d') || tripDate; let fr = val('te-f'), to = val('te-t'); if(fr && to && to<fr){ const z = fr; fr = to; to = z; }
+  p.daily = p.daily || []; tripCat = val('te-k') || 'etc'; p.daily.push({id:newId('ds_'), d, what:w, from:fr, to, place:val('te-p'), cost:val('te-c'), cat:tripCat, note:val('te-n')}); touch(p);
+  tripDate = d; tripFrom = to || ''; changed(); render(true);
+  toast(L('Added ✓','เพิ่มแล้ว ✓')); const e = document.getElementById('te-w'); if(e) e.focus({preventScroll:true});
+}
+function pickTripDate(d){ tripDate = d; const s = document.getElementById('te-d'); if(s) s.value = d; const c = document.getElementById('te'); if(c) c.scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(()=>{ const w = document.getElementById('te-f'); if(w) w.focus(); }, 350); }
+function addPack(pid){ const p = projOf(pid); if(!p) return; const tx = val('pk-t'); if(!tx){ document.getElementById('pk-t').focus(); return; }
+  p.pack = p.pack || []; tx.split(/\s*[,\n]\s*/).filter(Boolean).forEach(x=>p.pack.push({id:newId('k_'), text:x, done:false})); touch(p); changed(); render(true); const e = document.getElementById('pk-t'); if(e) e.focus({preventScroll:true}); }
+function togglePack(pid, id){ const p = projOf(pid), k = p && (p.pack||[]).find(x=>x.id===id); if(!k) return; k.done = !k.done; touch(p); changed(); render(true); }
+function delPack(pid, id){ const p = projOf(pid); if(!p) return; const k = (p.pack||[]).find(x=>x.id===id); if(!k) return; p.pack = p.pack.filter(x=>x.id!==id); touch(p); changed(); render(true);
+  toast(L('Removed','ลบแล้ว'), ()=>{ p.pack.push(k); touch(p); changed(); render(true); }); }
+function renderTrip(){
+  const list = S.projects.filter(p=>p.kind==='trip' && p.status!=='cancel').sort((a,b)=>String(b.start||'').localeCompare(String(a.start||'')));
+  if(!tripNew && !(projOf(tripSel) && projOf(tripSel).kind==='trip')){ const t = todayStr(); const cur = list.find(p=>pEnd(p)>=t) || list[0]; tripSel = cur ? cur.uid : ''; if(!cur) tripNew = true; }
+  const pick = `<div class="card"><h2>🧳 ${T('Trips','แผนเที่ยว')}</h2>
+    <p class="muted">${T('Trip name → add date · time · where · cost → see the whole trip day by day.','ชื่อทริป → เพิ่ม วันที่ · เวลา · ไปไหน · ค่าใช้จ่าย → ดูตารางเที่ยวทั้งทริป')}</p>
+    <select onchange="tripSum=false;if(this.value==='__new'){tripNew=true;}else{tripSel=this.value;tripNew=false;}render()">
+      ${list.map(p=>`<option value="${p.uid}" ${!tripNew && p.uid===tripSel?'selected':''}>🧳 ${esc(p.name)}${p.start?' · '+esc(fmtShort(p.start))+(pEnd(p)?' – '+esc(fmtShort(pEnd(p))):''):''}</option>`).join('')}
+      <option value="__new" ${tripNew?'selected':''}>＋ ${esc(L('New trip…','ทริปใหม่…'))}</option></select></div>`;
+  if(tripNew){ const t = todayStr();
+    return pick + `<div class="card"><h2>＋ ${T('New trip','ทริปใหม่')}</h2>
+      <label class="lb">${T('Trip name','ชื่อทริป')}</label><input type="text" id="nt-n" placeholder="${esc(L('e.g. Chiang Mai with family','เช่น เที่ยวเชียงใหม่กับครอบครัว'))}">
+      <label class="lb">📍 ${T('Destination (optional)','ปลายทาง (ไม่ใส่ก็ได้)')}</label><input type="text" id="nt-d">
+      <div class="grid2"><div><label class="lb">${T('Leave on','วันไป')}</label><input type="date" id="nt-s" value="${t}" onchange="const e=document.getElementById('nt-e'); e.min=this.value; if(e.value<this.value) e.value=this.value"></div>
+        <div><label class="lb">${T('Back on','วันกลับ')}</label><input type="date" id="nt-e" value="${addDays(t,2)}" min="${t}"></div></div>
+      <label class="switch" style="margin-top:10px"><input type="checkbox" id="nt-c" checked> 📅 ${T('Show in the calendar (Appointments)','แสดงในปฏิทิน (หน้านัดหมาย)')}</label>
+      <button class="btn full" style="margin-top:12px" onclick="newTrip()">${T('Create and plan the days →','สร้าง แล้วไปวางแผนแต่ละวัน →')}</button></div>`;
+  }
+  const p = projOf(tripSel); if(!p) return pick;
+  const days = pDays(p), t = todayStr(), end = pEnd(p);
+  const setup = `<div class="card" style="border-top:6px solid ${projColor(p)}"><h2>🧳 ${esc(p.name)}</h2>
+    <div class="grid2"><div><label class="lb">${T('Trip name','ชื่อทริป')}</label><input type="text" value="${esc(p.name)}" onchange="setPlanF('${p.uid}','name',this.value||'—')"></div>
+      <div><label class="lb">📍 ${T('Destination','ปลายทาง')}</label><input type="text" value="${esc(p.dest||'')}" onchange="setPlanF('${p.uid}','dest',this.value)"></div>
+      <div><label class="lb">${T('Leave on','วันไป')}</label><input type="date" value="${esc(p.start||'')}" onchange="setPlanF('${p.uid}','start',this.value)"></div>
+      <div><label class="lb">${T('Back on','วันกลับ')}</label><input type="date" value="${esc(end||'')}" min="${esc(p.start||'')}" onchange="setPlanF('${p.uid}','end',this.value)"></div>
+      <div><label class="lb">💰 ${T('Budget (baht, optional)','งบประมาณ (บาท ไม่ใส่ก็ได้)')}</label><input type="text" inputmode="decimal" value="${esc(p.budget||'')}" onchange="setPlanF('${p.uid}','budget',this.value)"></div></div>
+    ${end ? `<div class="row-btns" style="margin-top:6px"><span class="muted small" style="align-self:center">${T(days.length+' days · extend:',days.length+' วัน · ขยายวัน:')}</span><button class="btn tiny soft" onclick="setPlanF('${p.uid}','end',addDays(pEnd(projOf('${p.uid}')),1))">＋1 ${T('day','วัน')}</button></div>` : ''}
+    <label class="switch" style="margin-top:10px"><input type="checkbox" ${p.cal?'checked':''} onchange="setPlanF('${p.uid}','cal',this.checked)"> 📅 ${T('Show in the calendar (Appointments)','แสดงในปฏิทิน (หน้านัดหมาย)')}</label>
+    ${days.length ? `<div class="row-btns">${p.dest?`<a class="btn small soft" target="_blank" rel="noopener" href="${esc(mapUrl(p.dest))}">📍 ${T('Map','แผนที่')}</a>`:''}<button class="btn small soft" onclick="planToPhone('${p.uid}')">📲 ${T('Put all in phone calendar','ส่งทั้งหมดเข้าปฏิทินมือถือ')}</button><button class="btn small soft" onclick="printDaily('${p.uid}')">🖨 ${T('Print','พิมพ์')}</button>
+      <button class="btn small warn" onclick="delTrip('${p.uid}')">🗑 ${T('Delete trip','ลบทริป')}</button></div>` : ''}</div>`;
+  if(!days.length) return pick + setup + `<div class="card"><p class="empty">${T('Choose the leave and return dates to see every day.','เลือกวันไปและวันกลับ แล้วตารางทุกวันจะขึ้นมา')}</p></div>`;
+  let tot = 0, dn = 0, cost = 0; days.forEach(d=>{ const x = planDayStat(p,d); tot += x.n; dn += x.done; cost += tripCost(p,d); });
+  if(!days.includes(tripDate)) tripDate = days.includes(t) ? t : days[0];
+  const entry = `<div class="card" id="te"><h2>✏️ ${T('Add to the trip','เพิ่มรายการ')}</h2>
+    <label class="lb">${T('Date','วันที่')}</label><select id="te-d" onchange="tripDate=this.value">${days.map((d,i)=>`<option value="${d}" ${d===tripDate?'selected':''}>${esc(L('Day ','วันที่ ')+(i+1)+' · '+fmtDate(d,true))}</option>`).join('')}</select>
+    <label class="lb">${T('Time (from – to)','เวลา (เริ่ม – ถึง)')}</label><div style="display:flex;gap:6px;align-items:center"><input type="time" id="te-f" value="${esc(tripFrom)}" style="flex:1;min-width:0"><span>–</span><input type="time" id="te-t" style="flex:1;min-width:0"></div>
+    <label class="lb">${T('Where / what','ไปไหน / ทำอะไร')}</label><input type="text" id="te-w" placeholder="${esc(L('e.g. Doi Suthep temple','เช่น ไหว้พระดอยสุเทพ'))}" onkeydown="if(event.key==='Enter')addTripEntry('${p.uid}')">
+    <div class="grid2"><div><label class="lb">📍 ${T('Place for the map (optional)','สถานที่ เปิดแผนที่ (ไม่ใส่ก็ได้)')}</label><input type="text" id="te-p" onkeydown="if(event.key==='Enter')addTripEntry('${p.uid}')"></div>
+      <div><label class="lb">💰 ${T('Cost, baht (optional)','ค่าใช้จ่าย บาท (ไม่ใส่ก็ได้)')}</label><input type="text" inputmode="decimal" id="te-c" onkeydown="if(event.key==='Enter')addTripEntry('${p.uid}')"></div>
+      <div><label class="lb">${T('Type of cost','หมวดค่าใช้จ่าย')}</label><select id="te-k">${tcatOpts(tripCat)}</select></div></div>
+    <label class="lb">📝 ${T('Details (optional, several lines)','รายละเอียด (ไม่ใส่ก็ได้ หลายบรรทัดได้)')}</label><textarea id="te-n" rows="3" placeholder="${esc(L('Booking no., phone, what to bring, links…','เลขการจอง เบอร์โทร ของที่ต้องเอาไป ลิงก์…'))}"></textarea>
+    <button class="btn full" style="margin-top:12px" onclick="addTripEntry('${p.uid}')">＋ ${T('Add to the table','เพิ่มลงตาราง')}</button></div>`;
+  const rows = days.map((d,i)=>{ const l = slotsOn(p,d), alt = i%2 ? 'alt' : '', dc = tripCost(p,d);
+    const dcell = n=>`<td class="dt" ${n>1?`rowspan="${n}"`:''} onclick="pickTripDate('${d}')"><b>${T('Day','วันที่')} ${i+1}</b><div class="small muted">${esc(dShort(d))}</div>${d===t?`<span class="chip ok">${T('today','วันนี้')}</span>`:''}${dc?`<div class="small" style="margin-top:4px">💰 ${fmtB(dc)}</div>`:''}</td>`;
+    if(!l.length) return `<tr class="dfirst ${alt} ${d===t?'today':''}">${dcell(1)}<td colspan="3" class="muted small" style="cursor:pointer" onclick="pickTripDate('${d}')">— ${T('nothing yet · tap to add','ยังไม่มี · แตะเพื่อเพิ่ม')}</td></tr>`;
+    return l.map((x,j)=>{ const ok = slotDone(p,d,x.id);
+      return `<tr class="slot ${alt} ${j?'':'dfirst'} ${d===t?'today':''}">${j?'':dcell(l.length)}<td class="tm">${esc(slotTime(x))||'—'}</td>
+        <td class="wh" onclick="editSlot('${p.uid}','${d}','${x.id}')">${esc(x.what)}${x.note?`<div class="muted small slot-note">${linkify(x.note)}</div>`:''}${num(x.cost)?`<div class="small" style="font-weight:600">${tcat(x.cat)[1]} ${fmtB(num(x.cost))} ฿</div>`:''}${x.place?`<div><a class="small" href="${esc(mapUrl(x.place))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 ${esc(x.place.length>30?x.place.slice(0,30)+'…':x.place)}</a></div>`:''}</td>
+        <td class="ck"><button class="chk ${ok?'on':''}" onclick="toggleSlot('${p.uid}','${d}','${x.id}')" aria-label="done">${ok?'✓':''}</button></td></tr>`; }).join(''); }).join('');
+  const bud = num(p.budget);
+  const table = `<div class="card"><h2>📋 ${T('Trip timetable','ตารางเที่ยว')}<span class="sp"><span class="muted small">${dn}/${tot}</span></span></h2>${sendBar(p)}
+    <p class="muted small" style="margin:0">${T('Tap an item to edit · tap a date to add to that day.','แตะรายการเพื่อแก้ไข · แตะวันที่เพื่อเพิ่มรายการวันนั้น')}</p>
+    <div style="overflow-x:auto"><table class="ptt sumt"><thead><tr><th>${T('Date','วันที่')}</th><th>${T('Time','เวลา')}</th><th>${T('Where / what','ไปไหน / ทำอะไร')}</th><th>✓</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p style="margin:10px 0 0;text-align:right">💰 ${T('Total','รวม')} <b>${fmtB(cost)}</b> ${T('baht','บาท')}${bud ? ` · ${T('budget','งบ')} ${fmtB(bud)} · <b style="color:${cost>bud?'var(--late-ink)':'var(--btn)'}">${cost>bud ? L('over ','เกินงบ ')+fmtB(cost-bud) : L('left ','เหลือ ')+fmtB(bud-cost)}</b>` : ''}</p>${catBreak(p, cost)}</div>`;
+  const pk = p.pack||[], pkDone = pk.filter(x=>x.done).length;
+  const pack = `<div class="card"><h2>🎒 ${T('Things to bring','ของที่ต้องเตรียม')}<span class="sp"><span class="muted small">${pkDone}/${pk.length}</span></span></h2>
+    ${pk.map(k=>`<div class="item"><button class="chk ${k.done?'on':''}" onclick="togglePack('${p.uid}','${k.id}')" aria-label="done">${k.done?'✓':''}</button><div class="body"><div class="name">${esc(k.text)}</div></div><div class="acts"><button class="ebtn" onclick="delPack('${p.uid}','${k.id}')" aria-label="delete">🗑</button></div></div>`).join('')}
+    <div class="add-row" style="margin-top:8px"><input type="text" id="pk-t" placeholder="${esc(L('e.g. passport, charger, medicine (comma = many)','เช่น บัตรประชาชน, ที่ชาร์จ, ยา (ใส่ลูกน้ำได้หลายอย่าง)'))}" onkeydown="if(event.key==='Enter')addPack('${p.uid}')"><button class="btn small" onclick="addPack('${p.uid}')">＋</button></div></div>`;
+  const book = `<div class="card"><h2>🏨 ${T('Bookings & contacts','ที่พัก ตั๋ว เบอร์ติดต่อ')}</h2>
+    <textarea onchange="setPlanF('${p.uid}','book',this.value)" placeholder="${esc(L('Hotel, tickets, booking numbers, phone numbers…','ที่พัก ตั๋ว เลขการจอง เบอร์โทร…'))}">${esc(p.book||'')}</textarea></div>`;
+  const showSum = tripSum || p.status==='done' || (tot>0 && dn===tot) || t>end;
+  return pick + setup + entry + table + pack + book + (showSum ? tripSummary(p, days, tot, dn, cost) : `<button class="btn soft full" onclick="tripSum=true;render(true)">🏁 ${T('Summarise the trip now','สรุปทริปตอนนี้')}</button>`);
+}
+function tripSummary(p, days, tot, dn, cost){
+  const left = []; days.forEach(d=>slotsOn(p,d).forEach(x=>{ if(!slotDone(p,d,x.id)) left.push([d,x]); }));
+  const pc = tot ? Math.round(dn/tot*100) : 0, bud = num(p.budget), all = tot>0 && dn===tot;
+  const perDay = days.map((d,i)=>{ const s = planDayStat(p,d), c = tripCost(p,d); return `<div class="small" style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)"><span>${T('Day','วันที่')} ${i+1} · ${esc(fmtShort(d))}</span><span>${s.n ? (s.done===s.n?'✅ ':'')+s.done+'/'+s.n : '—'}${c?' · 💰 '+fmtB(c):''}</span></div>`; }).join('');
+  return `<div class="card" style="border:2px solid ${all?'var(--btn)':'var(--line)'}"><h2>🏁 ${T('Trip summary','สรุปทริป')}<span class="sp"><span class="chip ${all?'ok':''}">${all ? T('All done','ไปครบทุกที่') : T(left.length+' not done',`ยังไม่ได้ไป ${left.length}`)}</span></span></h2>
+    <p style="margin:0">🧳 <b>${esc(p.name)}</b>${p.dest?' · 📍 '+esc(p.dest):''}</p>
+    <p class="muted small" style="margin:2px 0 0">📅 ${esc(fmtDate(p.start,true))} – ${esc(fmtDate(pEnd(p),true))} · ${T(days.length+' days',days.length+' วัน')}</p>
+    <p style="margin:10px 0 4px">${T(`Done <b>${dn}</b> of <b>${tot}</b> (${pc}%)`,`ไป/ทำแล้ว <b>${dn}</b> จาก <b>${tot}</b> รายการ (${pc}%)`)} · 💰 ${T('spent','ใช้ไป')} <b>${fmtB(cost)}</b> ${T('baht','บาท')}${bud?` / ${T('budget','งบ')} ${fmtB(bud)}`:''}</p>
+    <div class="bar"><i style="width:${pc}%"></i></div>
+    ${catBreak(p, cost)}
+    <div class="gtitle">${T('Each day','แต่ละวัน')}</div>${perDay}
+    ${left.length ? `<div class="gtitle">⏳ ${T('Not done (tick if done)','ยังไม่ได้ไป/ทำ (ถ้าทำแล้วติ๊กได้)')}</div>${left.map(([d,x])=>`<div class="item"><button class="chk" onclick="toggleSlot('${p.uid}','${d}','${x.id}')" aria-label="done"></button><div class="body"><div class="name">${esc(x.what)}</div><div class="muted small">${esc(fmtShort(d))}${x.from?' · '+esc(slotTime(x)):''}</div></div></div>`).join('')}` : ''}
+    <label class="lb">${T('Trip notes / highlights / next time','บันทึกทริป / ประทับใจ / ครั้งหน้าควรปรับ')}</label>
+    <textarea onchange="setPlanF('${p.uid}','summary',this.value)" placeholder="${esc(L('Write about the trip…','เขียนสรุปทริปตรงนี้…'))}">${esc(p.summary||'')}</textarea>
+    <div class="row-btns">${p.status==='done' ? `<span class="chip ok" style="align-self:center">✅ ${T('Trip closed','ปิดทริปแล้ว')}</span><button class="btn small soft" onclick="setPlanF('${p.uid}','status','active')">↩ ${T('Reopen','เปิดอีกครั้ง')}</button>` : `<button class="btn" onclick="setPlanF('${p.uid}','status','done')">✅ ${T('Close the trip','ปิดทริป (เที่ยวเสร็จแล้ว)')}</button>`}
+      <button class="btn soft" onclick="printDaily('${p.uid}')">🖨 ${T('Print plan + summary','พิมพ์แผน + สรุป')}</button></div></div>`;
+}
+async function delTrip(uid){ const p = projOf(uid); if(!p) return;
+  if(!await ask(L(`Delete the trip “${p.name}” and its whole plan?`,`ลบทริป “${p.name}” พร้อมแผนทั้งหมดใช่ไหม?`), L('Delete','ลบ'), L('Cancel','ยกเลิก'), true)) return;
+  removeRec('project', uid); tripSel = ''; changed(); render(); }
 function pNotes(p){
   const list = (p.notes||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)) || (b.at||0)-(a.at||0));
   return `<div class="cols"><div>
@@ -1106,7 +1643,7 @@ function phaseOpts(pid, sel){ const p = projOf(pid); return `<option value="">�
 function fillPhaseSel(pid, id){ const e = document.getElementById(id); if(e) e.innerHTML = phaseOpts(pid, ''); }
 function projSelects(pre, pj, ph){
   if(!S.projects.length) return '';
-  return `<div><label class="lb">Project</label><select id="${pre}-pj" onchange="fillPhaseSel(this.value,'${pre}-ph')"><option value="">—</option>${S.projects.filter(p=>p.status!=='done' || p.uid===pj).map(p=>`<option value="${esc(p.uid)}" ${p.uid===pj?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+  return `<div><label class="lb">Project</label><select id="${pre}-pj" onchange="fillPhaseSel(this.value,'${pre}-ph')"><option value="">—</option>${S.projects.filter(p=>p.kind!=='trip' && p.status!=='done' || p.uid===pj).map(p=>`<option value="${esc(p.uid)}" ${p.uid===pj?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
     <div><label class="lb">${T('Phase','เฟส')}</label><select id="${pre}-ph">${phaseOpts(pj, ph)}</select></div>`;
 }
 function editProject(uid){
@@ -1271,7 +1808,8 @@ function taskCard(t){
     ${all.length ? `<div class="mini-bar"><i style="width:${doneN/all.length*100}%"></i></div><div class="subs">${subs(t.uid, '', 1)}</div>` : ''}</div>`;
 }
 function renderBacklog(){
-  const tops = S.tasks.filter(t=>!t.parent);
+  const projT = S.tasks.filter(t=>!t.parent && t.project && projOf(t.project)).length;
+  const tops = S.tasks.filter(t=>!t.parent && (S.blProj || !(t.project && projOf(t.project))));
   const cnt = {open:tops.filter(t=>t.status==='todo'||t.status==='doing').length, wait:tops.filter(t=>t.status==='wait').length, done:tops.filter(t=>t.status==='done').length, drop:tops.filter(t=>t.status==='drop').length};
   const q = blSearch.toLowerCase();
   let list = tops.filter(t=> blFilter==='open' ? (t.status==='todo'||t.status==='doing') : t.status===blFilter);
@@ -1282,6 +1820,7 @@ function renderBacklog(){
     <div class="card"><h2>📦 ${T('Main backlog','คลังงานหลัก')}<span class="sp">${cnt.open+cnt.wait} ${T('open','งานค้าง')}</span></h2>
       <div class="chips">${[['open','Open','ค้างอยู่'],['wait','Waiting','รอคนอื่น'],['done','Done','เสร็จแล้ว'],['drop','Let go','ปล่อยวาง']].map(([k,en,th])=>
         `<button class="fchip ${blFilter===k?'on':''}" onclick="blFilter='${k}';render(true)">${T(en,th)} (${cnt[k]})</button>`).join('')}</div>
+      ${projT ? `<label class="switch" style="margin:4px 0 8px"><input type="checkbox" ${S.blProj?'checked':''} onchange="S.blProj=this.checked;save();render(true)"> 📁 ${T(`Also show project tasks (${projT})`,`แสดงงานของ Project ด้วย (${projT})`)}</label>` : ''}
       <input type="text" placeholder="🔍 ${esc(L('Search','ค้นหา'))}" value="${esc(blSearch)}" oninput="blSearch=this.value;clearTimeout(window._bs);window._bs=setTimeout(()=>{const p=this.selectionStart;render(true);const s=document.querySelector('[data-search]');if(s){s.focus();s.setSelectionRange(p,p);}},350)" data-search style="margin-bottom:10px">
       ${list.length ? list.map(taskCard).join('') : `<p class="empty">${T('Nothing here.','ไม่มีรายการ')}</p>`}
     </div></div><div>
@@ -1452,29 +1991,65 @@ function renderAppts(){
   const overdue = live.filter(a=>a.date<t), today = live.filter(a=>a.date===t), week = live.filter(a=>a.date>t && a.date<=wkEnd), later = live.filter(a=>a.date>wkEnd);
   const past = S.appts.filter(a=>a.status).sort((a,b)=>apptSort(b,a));
   const grp = (title, arr, open)=> arr.length ? `<div class="gtitle">${title} (${arr.length})</div>${arr.map(a=>apptRow(a,{openPrep:open})).join('')}` : '';
-  return ttCard() + `<div class="cols"><div>
+  return calendarCard() + `<div class="cols"><div>
     <div class="card"><h2>📅 ${T('Appointments','นัดหมาย')}<span class="sp"><button class="btn small" onclick="editAppt()">＋ ${T('New appointment','นัดใหม่')}</button></span></h2>
       ${live.length ? grp('⚠️ '+T('Already passed — did you go?','เลยวันนัดแล้ว — ไปหรือยัง?'), overdue) + grp(T('Today','วันนี้'), today, true) + grp(T('Next 7 days','7 วันข้างหน้า'), week) + grp(T('Later','ถัดไป'), later)
         : `<p class="empty">${T('No upcoming appointments.','ยังไม่มีนัดที่จะถึง')}</p>`}
       ${past.length ? `<details class="fold" style="margin-top:12px"><summary class="muted">${T('History (went / cancelled)','ประวัติ (ไปแล้ว / ยกเลิก)')} (${past.length})</summary>${past.slice(0,60).map(a=>apptRow(a)).join('')}</details>` : ''}
-    </div>${teachCard()}</div><div>${calendarCard()}</div></div>`;
+    </div></div><div>${ttCard()}${teachCard()}</div></div>`;
 }
 function calendarCard(){
+  if(calView==='year') return yearCard();
   const [y,m] = calMonth.split('-').map(Number), first = new Date(y,m-1,1), start = addDays(dstr(first), -((first.getDay()+6)%7));
   const t = todayStr(), cells = [];
   for(let i=0;i<42;i++){ const d = addDays(start,i); if(i>=35 && d.slice(0,7)!==calMonth) break; cells.push(d); }
   const aOn = d=>S.appts.filter(a=>a.date===d && a.status!=='cancel'), dOn = d=>S.tasks.filter(x=>x.deadline===d && isOpen(x)),
     pOn = d=>S.tasks.filter(x=>x.planDate===d && isOpen(x) && x.deadline!==d).sort((a,b)=>String(a.planTime||'99').localeCompare(String(b.planTime||'99')));
   const head = (S.lang==='th'?['จ','อ','พ','พฤ','ศ','ส','อา']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']).map(x=>`<div class="dh">${x}</div>`).join('');
-  const sa = aOn(calSel), sd = dOn(calSel), sp = pOn(calSel), sc = classesAll(calSel), sj = schedOn(calSel);
-  return `<div class="card"><h2><button class="rbtn" onclick="calShift(-1)">‹</button><span style="flex:1;text-align:center">${esc(S.lang==='th'?TH_MF[m-1]+' '+(y+543):EN_MF[m-1]+' '+y)}</span><button class="rbtn" onclick="calShift(1)">›</button></h2>
+  const sa = aOn(calSel), sd = dOn(calSel), sp = pOn(calSel), sc = classesAll(calSel), sj = schedOn(calSel), st = calSlots(calSel);
+  return `<div class="card bigcal ${calFull?'calfull':''}"><h2><button class="rbtn" onclick="calShift(-1)">‹</button><span style="flex:1;text-align:center">${esc(S.lang==='th'?TH_MF[m-1]+' '+(y+543):EN_MF[m-1]+' '+y)}</span><button class="rbtn" onclick="calShift(1)">›</button><button class="btn small soft" onclick="calView='year';calYear=+calMonth.slice(0,4);render(true)">${T('Year','รายปี')}</button><button class="rbtn" onclick="calFull=!calFull;render(true)" title="${esc(calFull?L('Exit full screen','ออกจากเต็มจอ'):L('Full screen','เต็มจอ'))}" aria-label="full screen">${calFull?'✕':'⛶'}</button></h2>
     <div class="cal">${head}${cells.map(d=>{ const a = aOn(d).length, dl = dOn(d).length;
-      return `<button class="${d.slice(0,7)!==calMonth?'other':''} ${d===t?'today':''} ${d===calSel?'sel':''}" onclick="calSel='${d}';render(true)"><span>${+d.slice(8)}</span><span class="dots">${'<i class="dot-j"></i>'.repeat(Math.min(schedOn(d).length,3))}${'<i class="dot-c"></i>'.repeat(Math.min(classesOn(d).length,3))}${'<i class="dot-a"></i>'.repeat(Math.min(a,3))}${'<i class="dot-p"></i>'.repeat(Math.min(pOn(d).length,3))}${'<i class="dot-d"></i>'.repeat(Math.min(dl,3))}</span>${projOn(d).slice(0,3).map(p=>`<i class="prange" style="background:${projColor(p)}" title="${esc(p.name)}"></i>`).join('')}</button>`; }).join('')}</div>
-    <div class="legend"><span><i style="width:16px;height:4px;border-radius:2px;background:#E8C86A"></i>${T('project period','ช่วง Project')}</span><span><i class="dot-j"></i>${T('project','นัดโครงการ')}</span><span><i class="dot-c"></i>${T('class','คาบสอน')}</span><span><i class="dot-a"></i>${T('appointment','นัดหมาย')}</span><span><i class="dot-p"></i>${T('planned work','แผนทำงาน')}</span><span><i class="dot-d"></i>Deadline</span>
+      return `<button class="${d.slice(0,7)!==calMonth?'other':''} ${d===t?'today':''} ${d===calSel?'sel':''}" onclick="calSel='${d}';render(true)"><span>${+d.slice(8)}</span><span class="dots">${'<i class="dot-t"></i>'.repeat(Math.min(calSlots(d).length,3))}${'<i class="dot-j"></i>'.repeat(Math.min(schedOn(d).length,3))}${'<i class="dot-c"></i>'.repeat(Math.min(classesOn(d).length,3))}${'<i class="dot-a"></i>'.repeat(Math.min(a,3))}${'<i class="dot-p"></i>'.repeat(Math.min(pOn(d).length,3))}${'<i class="dot-d"></i>'.repeat(Math.min(dl,3))}</span>${projOn(d).slice(0,3).map(p=>`<i class="prange" style="background:${projColor(p)}" title="${esc(p.name)}"></i>`).join('')}${calLabels(d, aOn(d), dOn(d), pOn(d))}</button>`; }).join('')}</div>
+    <div class="legend"><span><i style="width:16px;height:4px;border-radius:2px;background:#E8C86A"></i>${T('project period','ช่วง Project')}</span><span><i class="dot-t"></i>${T('project plan','แผนโครงการ')}</span><span><i class="dot-j"></i>${T('project','นัดโครงการ')}</span><span><i class="dot-c"></i>${T('class','คาบสอน')}</span><span><i class="dot-a"></i>${T('appointment','นัดหมาย')}</span><span><i class="dot-p"></i>${T('planned work','แผนทำงาน')}</span><span><i class="dot-d"></i>Deadline</span>
       ${calMonth!==t.slice(0,7)?`<button class="btn tiny soft" onclick="calMonth=todayStr().slice(0,7);calSel=todayStr();render(true)">${T('This month','เดือนนี้')}</button>`:''}</div>
     <div class="gtitle">${esc(fmtDate(calSel,true))}</div>
-    ${sj.map(([p,x])=>schedRow(p,x,true)).join('')}${sc.map(c=>classRow(c,calSel)).join('')}${sa.map(a=>apptRow(a,{noDate:true})).join('')}${sp.map(x=>taskLine(x,{showParent:true, compact:true})).join('')}${sd.map(x=>taskLine(x,{showParent:true, compact:true})).join('')}
-    ${!sa.length && !sd.length && !sp.length && !sc.length && !sj.length ? `<p class="muted small">${T('Nothing on this day.','วันนี้ว่าง')} <button class="btn tiny soft" onclick="editAppt(null,null,'${calSel}')">＋ ${T('Appointment','นัด')}</button></p>` : ''}</div>`;
+    ${st.map(([p,x])=>apRow('🗓️', slotTime(x), x.what, esc(p.name)+(slotDone(p,calSel,x.id)?' · ✓':''), `openPlan('${p.uid}')`)).join('')}${sj.map(([p,x])=>schedRow(p,x,true)).join('')}${sc.map(c=>classRow(c,calSel)).join('')}${sa.map(a=>apptRow(a,{noDate:true})).join('')}${sp.map(x=>taskLine(x,{showParent:true, compact:true})).join('')}${sd.map(x=>taskLine(x,{showParent:true, compact:true})).join('')}
+    ${!sa.length && !sd.length && !sp.length && !sc.length && !sj.length && !st.length ? `<p class="muted small">${T('Nothing on this day.','วันนี้ว่าง')} <button class="btn tiny soft" onclick="editAppt(null,null,'${calSel}')">＋ ${T('Appointment','นัด')}</button></p>` : ''}</div>`;
+}
+let calFull = false, calView = 'month', calYear = +todayStr().slice(0,4);
+function dayCount(d){
+  return S.appts.filter(a=>a.date===d && a.status!=='cancel').length + S.tasks.filter(x=>isOpen(x) && (x.deadline===d || x.planDate===d)).length
+    + classesOn(d).length + schedOn(d).length + calSlots(d).length;
+}
+function yearCard(){
+  const t = todayStr(), y = calYear, heads = (S.lang==='th'?['จ','อ','พ','พฤ','ศ','ส','อา']:['M','T','W','T','F','S','S']);
+  const months = Array.from({length:12}, (_,m)=>{
+    const first = new Date(y,m,1), lead = (first.getDay()+6)%7, n = new Date(y,m+1,0).getDate(), ym = y+'-'+pad(m+1);
+    let cells = '';
+    for(let i=0;i<lead;i++) cells += '<i></i>';
+    for(let k=1;k<=n;k++){ const d = ym+'-'+pad(k), c = dayCount(d), pr = projOn(d);
+      cells += `<button class="yd ${c?'h'+Math.min(c,3):''} ${d===t?'today':''} ${pr.length?'pr':''}" style="${pr.length?'--pc:'+projColor(pr[0]):''}" title="${esc(fmtDate(d,true)+(c?' · '+c:''))}" onclick="calSel='${d}';calMonth='${ym}';calView='month';render(true)">${k}</button>`; }
+    return `<div class="ym"><button class="ymt" onclick="calMonth='${ym}';calSel='${ym}-01';calView='month';render(true)">${esc(S.lang==='th'?TH_MF[m]:EN_MF[m])}</button>
+      <div class="yg">${heads.map(h=>`<b>${h}</b>`).join('')}${cells}</div></div>`; }).join('');
+  return `<div class="card bigcal ${calFull?'calfull':''}"><h2><button class="rbtn" onclick="calYear--;render(true)">‹</button><span style="flex:1;text-align:center">${S.lang==='th'?T('Year','ปี')+' '+(y+543):y}</span><button class="rbtn" onclick="calYear++;render(true)">›</button>
+      <button class="btn small soft" onclick="calView='month';render(true)">${T('Month','รายเดือน')}</button><button class="rbtn" onclick="calFull=!calFull;render(true)" aria-label="full screen">${calFull?'✕':'⛶'}</button></h2>
+    <div class="ygrid">${months}</div>
+    <div class="legend" style="margin-top:10px"><span><i class="ylg h1"></i>${T('1 item','1 รายการ')}</span><span><i class="ylg h2"></i>2</span><span><i class="ylg h3"></i>${T('3 or more','3 ขึ้นไป')}</span><span><i style="width:16px;height:3px;border-radius:2px;background:#E8C86A"></i>${T('project / trip period','ช่วงโครงการ / ทริป')}</span>
+      ${y!==+t.slice(0,4)?`<button class="btn tiny soft" onclick="calYear=${+t.slice(0,4)};render(true)">${T('This year','ปีนี้')}</button>`:''}</div>
+    <p class="muted small" style="margin:6px 0 0">${T('Tap a day to open that month; tap a month name to open the month.','แตะวันที่เพื่อเปิดเดือนนั้นตรงวันนั้น · แตะชื่อเดือนเพื่อเปิดทั้งเดือน')}</p></div>`;
+}
+function calLabels(d, ap, dl, pl){
+  const ev = [];
+  calSlots(d).forEach(([p,x])=>ev.push(['t', x.from||'', x.what]));
+  schedOn(d).forEach(([p,x])=>ev.push(['j', x.time||'', x.title]));
+  classesOn(d).forEach(c=>ev.push(['c', c.start||'', classTitle(c)]));
+  ap.forEach(a=>ev.push(['a', a.time||'', a.title]));
+  pl.forEach(x=>ev.push(['p', x.planTime||'', x.name]));
+  dl.forEach(x=>ev.push(['d', '', '⏰ '+x.name]));
+  if(!ev.length) return '';
+  ev.sort((a,b)=>(a[1]||'99').localeCompare(b[1]||'99'));
+  const max = calFull ? 6 : 3;
+  return `<span class="evs">${ev.slice(0,max).map(e=>`<span class="ev ev-${e[0]}">${e[1]?`<b>${esc(e[1])}</b> `:''}${esc(e[2])}</span>`).join('')}${ev.length>max?`<span class="ev more">+${ev.length-max}</span>`:''}</span>`;
 }
 function calShift(n){ const [y,m] = calMonth.split('-').map(Number); const d = new Date(y, m-1+n, 1); calMonth = dstr(d).slice(0,7); render(true); }
 function editAppt(uid, fromInbox, onDate){
@@ -1641,6 +2216,7 @@ function renderTodo(){
     S.appts.filter(a=>a.date===d && a.status!=='cancel').forEach(a=>{ const ty = atype(a.type); items.push({k:'ap', time:a.time||'', ord:-1, html:apRow(ty.icon, a.time, a.title, [L('appointment','นัดหมาย'), a.place?'📍 '+esc(a.place):'', a.status==='went'?'✓ '+L('went','ไปแล้ว'):''].filter(Boolean).join(' · '), `goTab('appts')`)}); });
     classesAll(d).forEach(c=>{ const l = clogOf(c.uid,d); items.push({k:'ap', time:c.start, ord:-1, html:apRow('🎓', c.start+'–'+c.end, classTitle(c), [L('class','คาบสอน'), c.room?'📍 '+esc(c.room):'', l ? (l.status==='done'?'✓ '+L('taught','สอนแล้ว'):L('no class','งดสอน')) : ''].filter(Boolean).join(' · '), `goTab('appts')`)}); });
     schedOn(d).forEach(([p,x])=>items.push({k:'ap', time:x.time||'', ord:-1, html:apRow('📁', x.time, x.title, esc(p.name)+(x.done?' · ✓':''), `openProj('${p.uid}','sched')`)}));
+    projOn(d).forEach(p=>slotsOn(p,d).forEach(x=>items.push({k:'ap', time:x.from||'', ord:-1, html:apRow('🕒', slotTime(x), x.what, esc(p.name)+(slotDone(p,d,x.id)?' · ✓':''), `openPD('${p.uid}','${d}')`)})));
   }
   items.sort((a,b)=>{ if(a.time && b.time) return a.time.localeCompare(b.time) || a.ord-b.ord; if(a.time) return -1; if(b.time) return 1; return a.ord-b.ord; });
   const older = d===t && S.todoSkip!==t ? S.todos.filter(x=>!x.done && x.date<t) : [];
@@ -1755,7 +2331,7 @@ function renderToday(){
       ${carried.length ? `<div class="gtitle">${T('Planned earlier, still open — no guilt, just choose','วางแผนไว้ก่อนหน้า ยังไม่เสร็จ — ไม่เป็นไร เลือกเอา')}</div>${carried.map(x=>taskLine(x,{showParent:true, unplan:true})).join('')}` : ''}</div>
   </div><div>
     ${(()=>{ const w = weekOf(t); return w ? `<div class="card">${weekMini(w)}</div>` : ''; })()}
-    ${(()=>{ const act = S.projects.filter(p=>p.status==='active'); return act.length ? `<div class="card"><h2>📁 Project<span class="sp"><button class="btn small soft" onclick="goTab('projects')">${T('All','ทั้งหมด')}</button></span></h2>${act.map(p=>{ const cp = curPhase(p), pr = projProgress(p);
+    ${(()=>{ const act = S.projects.filter(p=>p.status==='active' && p.kind!=='trip'); return act.length ? `<div class="card"><h2>📁 Project<span class="sp"><button class="btn small soft" onclick="goTab('projects')">${T('All','ทั้งหมด')}</button></span></h2>${act.map(p=>{ const cp = curPhase(p), pr = projProgress(p);
       return `<div style="margin-bottom:10px;cursor:pointer" onclick="openProj('${p.uid}')"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(p.name)}</b><span class="muted small">${pr}%</span></div>${cp?`<div class="muted small">${L('now: ','ตอนนี้: ')}${esc(cp.name)}</div>`:''}<div class="bar" style="height:8px;margin-top:4px"><i style="width:${pr}%"></i></div></div>`; }).join('')}</div>` : ''; })()}
     ${(()=>{ const td = todosOn(t), dn = td.filter(x=>x.done).length, open = td.filter(x=>!x.done).sort((a,b)=>String(a.time||'99').localeCompare(String(b.time||'99')));
       return `<div class="card"><h2>✅ ${T('To-do today','To-do วันนี้')}<span class="sp">${dn}/${td.length} <button class="btn small soft" onclick="setTodaySub('todo')">${T('Open','เปิด')}</button></span></h2>
@@ -2077,6 +2653,7 @@ async function syncNow(manual){
     const j = await res.json();
     if(!j || !j.ok) throw new Error((j && j.error) || 'bad reply');
     if(j.sheetUrl) S.sync.sheet = j.sheetUrl;
+    S.sync.ver = j.ver || 1;
     S.tombs = S.tombs.filter(x=>!sent.some(y=>y.uid===x.uid && y.upd===x.upd));
     const ch = applyServer(j.records||[]);
     S.sync.last = Date.now(); syncState = 'ok'; syncErr = ''; save();
@@ -2128,29 +2705,41 @@ function renderSettings(){
     const lb = S.lastBackup, O = oldTM(), oP = O ? oldTMPlan() : null;
     h += `<div class="cols"><div>
       <div class="card"><h2>☁️ Google Sheet <span class="chip ok">${T('recommended','แนะนำ')}</span></h2>
-        <p class="muted">${T('Saves to your own Google Sheet every time you change something, so iPad and MacBook see the same data. The backup file below stays as a second copy.','สำรองลง Google Sheet ของคุณเองทุกครั้งที่แก้ไข iPad กับ MacBook จะเห็นข้อมูลชุดเดียวกัน ส่วนไฟล์สำรองด้านล่างเก็บไว้เป็นชั้นที่สอง')}</p>
+        ${S.sync.url ? `<p class="muted">${T('Saves to your own Google Sheet every time you change something, so iPad and MacBook see the same data. The backup file below stays as a second copy.','สำรองลง Google Sheet ของคุณเองทุกครั้งที่แก้ไข iPad กับ MacBook จะเห็นข้อมูลชุดเดียวกัน ส่วนไฟล์สำรองด้านล่างเก็บไว้เป็นชั้นที่สอง')}</p>` : ''}
         ${S.sync.url ? `<p><b>${syncState==='err' ? '⚠️ '+T('Not reaching the Sheet','ติดต่อ Sheet ไม่ได้') : '✅ '+T('Linked','เชื่อมแล้ว')}</b> · <span class="muted">${S.sync.last ? esc(L('last synced ','ซิงก์ล่าสุด ')+timeAgo(S.sync.last)) : ''}</span></p>
           ${syncState==='err'?`<p class="muted" style="color:var(--late-ink)">${esc(syncErr)}</p>`:''}
+          ${S.sync.last && (S.sync.ver||1) < 2 ? `<div class="banner warn" style="margin:8px 0;display:block"><div class="small">🔄 ${T('There is a newer script for your Sheet: it adds the “Plans” and “Trips” tabs and stores long plans safely. Your data is not affected.','มีสคริปต์รุ่นใหม่สำหรับ Sheet ของคุณ: เพิ่มแท็บ “แผนรายวัน” และ “แผนเที่ยว” และเก็บแผนยาวๆ ได้ปลอดภัย ข้อมูลเดิมไม่หาย')}
+            <ol class="steps" style="margin:6px 0 0">
+              <li>${T('Tap <b>📋 Copy new script</b> below.','กด <b>📋 คัดลอกสคริปต์ใหม่</b> ด้านล่าง')}</li>
+              <li>${T('Open your Sheet › <b>Extensions › Apps Script</b>. Delete all the code in the box, paste, tap 💾 <b>Save</b>.','เปิด Sheet ของคุณ › <b>ส่วนขยาย (Extensions) › Apps Script</b> ลบโค้ดในกล่องให้หมด วาง แล้วกด 💾 <b>บันทึก (Save)</b>')}</li>
+              <li>${T('<b>Deploy › Manage deployments</b> › ✏️ › Version: <b>New version</b> › <b>Deploy</b>. The link stays the same.','กด <b>ทำให้ใช้งานได้ (Deploy) › จัดการการทำให้ใช้งานได้ (Manage deployments)</b> › ✏️ › เวอร์ชัน: <b>เวอร์ชันใหม่ (New version)</b> › <b>Deploy</b> ลิงก์เดิมใช้ต่อได้ ไม่ต้องวางใหม่')}</li>
+              <li>${T('Come back and tap ☁️ Sync now. This note disappears when it worked.','กลับมากด ☁️ ซิงก์ตอนนี้ ถ้าสำเร็จข้อความนี้จะหายไป')}</li></ol></div>
+            <button class="btn small" style="margin-top:8px" onclick="copyText(gsCode(), L('Script copied ✓','คัดลอกสคริปต์แล้ว ✓'))">📋 ${T('Copy new script','คัดลอกสคริปต์ใหม่')}</button></div>` : ''}
           <div class="row-btns"><button class="btn" onclick="syncNow(true)">☁️ ${T('Sync now','ซิงก์ตอนนี้')}</button>
             ${S.sync.sheet?`<a class="btn soft" href="${esc(S.sync.sheet)}" target="_blank" rel="noopener">📄 ${T('Open the Sheet','เปิด Sheet')}</a>`:''}
             <button class="btn soft" onclick="copyText(S.sync.url, L('Link copied — paste it in this app on your other device','คัดลอกลิงก์แล้ว — ไปวางในแอพนี้บนอีกเครื่อง'))">📋 ${T('Copy link for another device','คัดลอกลิงก์ไปอีกเครื่อง')}</button>
             <button class="btn line" onclick="disconnectSheet()">${T('Stop syncing','เลิกเชื่อม')}</button></div>`
-        : `<details class="fold"><summary>${T('How to link (7 steps, once)','วิธีเชื่อม (7 ขั้น ทำครั้งเดียว)')}</summary>
-          <p class="banner">💻 ${T('Tip: do steps 1–6 on the MacBook — the script page is hard to use on a tablet. Then paste the same link in this app on every device.','แนะนำ: ทำขั้น 1–6 บน MacBook เพราะหน้าสคริปต์ใช้บนแท็บเล็ตยาก จากนั้นนำลิงก์เดียวกันไปวางในแอพนี้ทุกเครื่อง')}</p>
-          <ol class="steps">
-            <li>${T('Open <b>sheets.google.com</b> › Blank spreadsheet. Name it “LifeIsActivity”.','เปิด <b>sheets.google.com</b> › สเปรดชีตว่าง (Blank spreadsheet) ตั้งชื่อว่า “LifeIsActivity”')}</li>
-            <li>${T('Menu <b>Extensions › Apps Script</b>. A new page opens.','เมนู <b>ส่วนขยาย (Extensions) › Apps Script</b> จะเปิดหน้าใหม่ขึ้นมา')}</li>
-            <li>${T('Tap <b>📋 Copy script</b> below. In Apps Script, delete the code in the box, paste, then tap 💾 <b>Save</b>.','กดปุ่ม <b>📋 คัดลอกสคริปต์</b> ด้านล่าง ในหน้า Apps Script ลบโค้ดเดิมในกล่องให้หมด วาง แล้วกด 💾 <b>บันทึก (Save)</b>')}</li>
-            <li>${T('<b>Deploy › New deployment</b>, tap ⚙️ next to “Select type” › <b>Web app</b>.','กด <b>ทำให้ใช้งานได้ (Deploy) › การทำให้ใช้งานได้รายการใหม่ (New deployment)</b> แล้วกด ⚙️ ข้าง “เลือกประเภท (Select type)” › <b>เว็บแอป (Web app)</b>')}</li>
-            <li>${T('Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>, then <b>Deploy</b>.','ตั้ง <b>ดำเนินการในฐานะ (Execute as): ฉัน (Me)</b> และ <b>ผู้มีสิทธิ์เข้าถึง (Who has access): ทุกคน (Anyone)</b> แล้วกด <b>ทำให้ใช้งานได้ (Deploy)</b>')}</li>
-            <li>${T('<b>Authorize access</b> › choose your Google account. You will see “Google hasn\'t verified this app” — that is normal, because you wrote this script yourself. Tap <b>Advanced › Go to … (unsafe) › Allow</b>.','กด <b>ให้สิทธิ์เข้าถึง (Authorize access)</b> › เลือกบัญชี Google จะเจอคำเตือน “Google ไม่ได้ยืนยันแอปนี้ (Google hasn\'t verified this app)” เป็นเรื่องปกติ เพราะสคริปต์นี้คุณสร้างเอง ไม่ใช่ของบริษัท กด <b>ขั้นสูง (Advanced) › ไปที่ … (ไม่ปลอดภัย) › อนุญาต (Allow)</b>')}</li>
-            <li>${T('Copy the <b>Web app URL</b> (it ends with /exec), paste it below and tap <b>Link</b>.','คัดลอก <b>URL ของเว็บแอป</b> (ลงท้ายด้วย /exec) มาวางในช่องด้านล่าง แล้วกด <b>เชื่อมต่อ</b>')}</li></ol>
-          <div class="row-btns"><button class="btn soft" onclick="copyText(gsCode(), L('Script copied ✓','คัดลอกสคริปต์แล้ว ✓'))">📋 ${T('Copy script','คัดลอกสคริปต์')}</button>
-            <button class="btn line" onclick="const p=document.getElementById('gs-pre');p.style.display=p.style.display==='none'?'block':'none'">${T('Show script','แสดงสคริปต์')}</button></div>
-          <pre class="code" id="gs-pre" style="display:none">${esc(gsCode())}</pre>
-          <p class="muted small">${T('Changing the script later: paste the new code › Deploy › Manage deployments › ✏️ › Version: New version › Deploy. The link stays the same.','แก้สคริปต์ทีหลัง: วางโค้ดใหม่ › ทำให้ใช้งานได้ (Deploy) › จัดการการทำให้ใช้งานได้ (Manage deployments) › ✏️ › เวอร์ชัน: เวอร์ชันใหม่ (New version) › Deploy ลิงก์เดิมใช้ต่อได้')}</p></details>
-          <label class="lb">${T('Web app link (ends with /exec)','ลิงก์ Web app (ลงท้ายด้วย /exec)')}</label><input type="url" id="gs-url" placeholder="https://script.google.com/macros/s/…/exec">
-          <button class="btn full" onclick="connectSheet()">${T('Link','เชื่อมต่อ')}</button>`}
+        : `<p class="muted">${T('Your data gets copied into a Google Sheet in <b>your own</b> Google Drive. iPad, phone and computer then share the same data, and if a device is lost you get everything back. The Sheet also gets easy-to-read tabs: tasks, appointments, project plans, trips, teaching timetable, to-do and 24 hours. Setup takes about 5 minutes, once.','ข้อมูลทั้งหมดจะถูกเก็บใน Google Sheet ใน Google Drive <b>ของคุณเอง</b> iPad มือถือ คอมพิวเตอร์ จะเห็นข้อมูลชุดเดียวกัน ถ้าเครื่องหายก็เอาข้อมูลกลับมาได้ครบ ใน Sheet จะมีแผ่นอ่านง่าย: คลังงาน นัดหมาย แผนโครงการ แผนเที่ยว ตารางสอน To-do และ 24 ชม. ทำให้อัตโนมัติ ตั้งค่าครั้งเดียว ใช้เวลาประมาณ 5 นาที')}</p>
+          <p class="muted">👤 ${T('Everyone who uses this app makes <b>their own</b> Sheet with their own Google account. Nobody else can see your data, and you cannot see theirs.','ทุกคนที่ใช้แอปนี้ ต้องทำ Sheet <b>ของตัวเอง</b> ด้วยบัญชี Google ของตัวเอง คนอื่นไม่เห็นข้อมูลของเรา และเราก็ไม่เห็นของเขา')}</p>
+          <p class="muted">💡 ${T('Easiest on a computer. After that, other devices only need the link from step 7.','ทำบนคอมพิวเตอร์จะง่ายที่สุด เครื่องอื่นๆ ใช้แค่ลิงก์จากขั้นที่ 7')}</p>
+          <ol class="steps gsteps">
+            <li>${T('Open <a href="https://sheets.new" target="_blank" rel="noopener"><b>sheets.new</b></a> — a blank Google Sheet opens (sign in to Google first if asked). Tap the name “Untitled spreadsheet” at the top left and call it e.g. <i>My planner</i>.','เปิด <a href="https://sheets.new" target="_blank" rel="noopener"><b>sheets.new</b></a> — จะได้ Google Sheet เปล่า (ถ้าถูกถามให้ล็อกอิน Google ก่อน) กดที่ชื่อ “สเปรดชีตที่ไม่มีชื่อ” มุมซ้ายบน แล้วตั้งชื่อ เช่น <i>Planner ของฉัน</i>')}</li>
+            <li>${T('In the Sheet\'s top menu choose <span class="menu">Extensions</span> → <span class="menu">Apps Script</span>. A code page opens in a new tab.','ในเมนูด้านบนของ Sheet เลือก <span class="menu">ส่วนขยาย (Extensions)</span> → <span class="menu">Apps Script</span> จะเปิดหน้าโค้ดในแท็บใหม่')}</li>
+            <li>${T('In the code box there is already a little code (<i>function myFunction…</i>). Select it all and delete it. Then press the button below and paste (⌘V on Mac, Ctrl+V on Windows) into that box.','ในกล่องโค้ดจะมีโค้ดเล็กๆ อยู่แล้ว (<i>function myFunction…</i>) เลือกทั้งหมดแล้วลบทิ้ง จากนั้นกดปุ่มด้านล่าง แล้ววาง (⌘V บน Mac, Ctrl+V บน Windows) ลงในกล่องนั้น')}
+              <button class="btn" style="margin-top:8px;display:flex" onclick="copyText(gsCode(), L('Code copied ✓ — paste it into Apps Script','คัดลอกโค้ดแล้ว ✓ — ไปวางใน Apps Script ได้เลย'))">📋 ${T('Copy the code','คัดลอกโค้ด')}</button>
+              <textarea class="codebox" readonly onclick="this.select()">${esc(gsCode())}</textarea></li>
+            <li>${T('Press the 💾 <b>Save</b> icon above the code. Then top-right: <span class="menu">Deploy</span> → <span class="menu">New deployment</span>. Click the ⚙️ gear next to “Select type” → <span class="menu">Web app</span>.','กดไอคอน 💾 <b>บันทึก</b> เหนือโค้ด แล้วไปมุมขวาบน กดปุ่มสีน้ำเงิน <span class="menu">การทำให้ใช้งานได้ (Deploy)</span> → <span class="menu">การทำให้ใช้งานได้รายการใหม่ (New deployment)</span> กดรูปเฟือง ⚙️ ข้าง “เลือกประเภท” → <span class="menu">เว็บแอป (Web app)</span>')}</li>
+            <li>${T('Set <b>Execute as</b> = <span class="menu">Me</span> and <b>Who has access</b> = <span class="menu">Anyone</span>. Press <span class="menu">Deploy</span>. (“Anyone” only means the app can reach the Sheet without signing in — nobody can find it without your link.)','ตั้ง <b>ดำเนินการในฐานะ (Execute as)</b> = <span class="menu">ฉัน (Me)</span> และ <b>ผู้ที่มีสิทธิ์เข้าถึง (Who has access)</b> = <span class="menu">ทุกคน (Anyone)</span> แล้วกด <span class="menu">ทำให้ใช้งานได้ (Deploy)</span> (“ทุกคน” แปลว่าแอปส่งข้อมูลเข้า Sheet ได้โดยไม่ต้องล็อกอิน คนอื่นหาไม่เจอถ้าไม่มีลิงก์ของเรา)')}</li>
+            <li>${T('Google asks for permission: <span class="menu">Authorize access</span> → pick your account → it warns “Google hasn\'t verified this app” → click <span class="menu">Advanced</span> → <span class="menu">Go to … (unsafe)</span> → <span class="menu">Allow</span>. (This warning is normal: the “app” is the code you just pasted, running only in your own account.)','Google จะขอสิทธิ์: กด <span class="menu">ให้สิทธิ์เข้าถึง (Authorize access)</span> → เลือกบัญชีของคุณ → จะขึ้นเตือน “Google ยังไม่ได้ยืนยันแอปนี้” → กด <span class="menu">ขั้นสูง (Advanced)</span> → <span class="menu">ไปที่ … (ไม่ปลอดภัย)</span> → <span class="menu">อนุญาต (Allow)</span> (คำเตือนนี้เป็นปกติ เพราะ “แอป” ก็คือโค้ดที่เราเพิ่งวางเอง ทำงานในบัญชีของเราเท่านั้น)')}</li>
+            <li>${T('A box shows the <b>Web app URL</b> (it ends with <b>/exec</b>). Press <span class="menu">Copy</span>, paste it here and press Connect. If it works you will see ✅ Linked.','จะมีกล่องแสดง <b>URL ของเว็บแอป</b> (ลงท้ายด้วย <b>/exec</b>) กด <span class="menu">คัดลอก (Copy)</span> มาวางในช่องนี้ แล้วกดเชื่อมต่อ ถ้าสำเร็จจะขึ้น ✅ เชื่อมแล้ว')}
+              <input type="url" id="gs-url" placeholder="https://script.google.com/macros/s/…/exec" style="margin-top:8px">
+              <button class="btn full" style="margin-top:8px" onclick="connectSheet()">🔗 ${T('Connect','เชื่อมต่อ')}</button></li></ol>
+          <details class="fold" style="margin-top:10px"><summary class="muted">${T('Something went wrong?','ทำไม่ผ่าน ทำยังไง?')}</summary>
+            <ul class="small muted" style="margin:6px 0 0;padding-left:18px">
+              <li>${T('“The link should end with /exec” — you copied the Sheet\'s address instead. Go back to Apps Script → Deploy → Manage deployments and copy the Web app URL.','ขึ้นว่า “ลิงก์ต้องลงท้ายด้วย /exec” — แปลว่าคัดลอกที่อยู่ของ Sheet มาแทน กลับไปที่ Apps Script → การทำให้ใช้งานได้ → จัดการการทำให้ใช้งานได้ (Manage deployments) แล้วคัดลอก URL ของเว็บแอป')}</li>
+              <li>${T('“Could not sync” — usually <b>Who has access</b> was not set to <b>Anyone</b>. Apps Script → Deploy → Manage deployments → ✏️ → change it → Deploy.','ขึ้นว่า “ซิงก์ไม่สำเร็จ” — ส่วนมากเพราะ <b>ผู้ที่มีสิทธิ์เข้าถึง</b> ไม่ได้ตั้งเป็น <b>ทุกคน</b> ไปที่ Apps Script → การทำให้ใช้งานได้ → จัดการการทำให้ใช้งานได้ → ✏️ → แก้ → Deploy')}</li>
+              <li>${T('On iPad the Apps Script page is hard to use — do steps 1–6 on a computer, then send yourself the link.','บน iPad หน้า Apps Script ใช้ยาก — ทำขั้น 1–6 บนคอมพิวเตอร์ แล้วส่งลิงก์ให้ตัวเองมาวางในแอป')}</li>
+              <li>${T('Lost the link? Apps Script → Deploy → Manage deployments shows it again.','ลิงก์หาย? เปิด Apps Script → การทำให้ใช้งานได้ → จัดการการทำให้ใช้งานได้ จะเห็นลิงก์อีกครั้ง')}</li></ul></details>`}
         <p class="banner warn" style="margin:12px 0 0">⚠️ ${T('Do not share this link with anyone — whoever has it can read and change your data.','อย่าแชร์ลิงก์นี้ให้คนอื่น ใครมีลิงก์ก็ดูและแก้ข้อมูลได้')}</p></div>
       </div><div>
       <div class="card"><h2>💾 ${T('Backup file &amp; restore','ไฟล์สำรอง / กู้คืน')}</h2>
@@ -2246,9 +2835,17 @@ function renderHelp(){
     '<ul><li>📅 นัดหมาย → 🎓 ตารางสอน → <b>＋ คาบสอน</b>: รหัสวิชา ชื่อวิชา วัน เวลาเริ่ม–จบ ห้อง และวันเปิด–ปิดภาค กรอกครั้งเดียวต่อเทอม</li><li>คาบสอนขึ้นในหน้าวันนี้ และในปฏิทินเดือน (จุดสีม่วง) และเติมช่องแผนของหัวข้อตารางสอนในหน้าเวลา</li><li>สอนเสร็จกด <b>สอนแล้ว ✓</b> เวลาคาบจะเติมในช่องทำจริงของหัวข้อตารางสอน <b>งดสอน</b> ใช้เมื่อไม่มีสอนวันนั้น กดย้อนกลับได้ทั้งคู่</li><li><b>＋ สอนครั้งเดียว / ชดเชย</b> สำหรับวันเดียว</li><li><b>📅</b> ข้างคาบ ใส่ทั้งเทอม (ทุกสัปดาห์) ลงปฏิทินมือถือ</li><li>เลือกว่าชั่วโมงสอนเข้าหัวข้อไหน: ⚙️ ตั้งค่า → 🛠️ ตั้งค่าแอพ</li></ul>',
     go('appts','Open Appointments','ไปหน้านัดหมาย'))
   + sec('📁 '+T('Projects','Project'),
-    '<ul><li>📦 Work → 📁 Projects shows your projects as cards. The buttons on top filter by status: Planning, Active, Finished, Cancelled. Each card shows the current phase, %, days left and the next schedule item (🔔 when it is close).</li><li><b>＋ New project</b>: name, goal, dates and phases. Tap a card to open it. ← goes back to the list; the box at the top right changes the status.</li><li><b>📋 Info</b>: coordinator, phone, LINE, map (with 📞 / 💬 / 📍 buttons), start date and number of days — the end date is worked out for you — and how many days before a schedule item you want the 🔔 reminder.</li><li><b>📌 Schedule</b>: meetings, deadlines and events with date and time. Tick when done. 📅 puts one into your phone calendar. Items due soon also show on Today, and every item shows in the month calendar (pink dot); the coloured line under a day means a project is running.</li><li><b>🧩 Phases &amp; tasks</b>: the phase timeline and the tasks of each phase (they are in the backlog too, with a 📁 label).</li><li><b>📝 Notes</b>: write what happened in a meeting, with the date and a link to a document (e.g. Google Drive). Newest first; ✏️ edits or deletes.</li></ul>',
-    '<ul><li>📦 งาน → 📁 Project แสดง Project เป็นการ์ด ปุ่มด้านบนกรองสถานะ: วางแผน กำลังทำ เสร็จ ยกเลิก การ์ดบอกเฟสปัจจุบัน % เหลือกี่วัน และนัดที่ใกล้ที่สุด (🔔 เมื่อใกล้ถึง)</li><li><b>＋ Project ใหม่</b>: ชื่อ เป้าหมาย ช่วงวัน และเฟส แตะการ์ดเพื่อเปิด ← กลับไปหน้ารายการ ช่องมุมขวาบนเปลี่ยนสถานะ</li><li><b>📋 ข้อมูล</b>: ผู้ประสานงาน โทร LINE แผนที่ (มีปุ่ม 📞 / 💬 / 📍) วันเริ่มและจำนวนวัน แอพคำนวณวันจบให้ และตั้งว่าจะให้ 🔔 เตือนก่อนนัดกี่วัน</li><li><b>📌 ตารางนัด</b>: นัดประชุม กำหนดส่ง กิจกรรม พร้อมวันเวลา ติ๊กเมื่อเสร็จ 📅 ส่งเข้าปฏิทินมือถือ นัดที่ใกล้ถึงจะขึ้นในหน้าวันนี้ และทุกนัดขึ้นในปฏิทินเดือน (จุดสีชมพู) เส้นสีใต้วันที่ = มี Project ดำเนินอยู่ช่วงนั้น</li><li><b>🧩 เฟส + งาน</b>: ไทม์ไลน์เฟสและงานในแต่ละเฟส (อยู่ในคลังงานด้วย มีป้าย 📁)</li><li><b>📝 บันทึก</b>: จดว่าประชุมแล้วเกิดอะไรขึ้น พร้อมวันที่และลิงก์เอกสาร (เช่น Google Drive) ใหม่สุดอยู่บน ✏️ แก้หรือลบ</li></ul>',
+    '<ul><li>📦 Work → 📁 Projects shows your projects as cards. The buttons on top filter by status: Planning, Active, Finished, Cancelled. Each card shows the current phase, %, days left and the next schedule item (🔔 when it is close).</li><li><b>＋ New project</b>: name, goal, dates and phases. Tap a card to open it. ← goes back to the list; the box at the top right changes the status.</li><li><b>📋 Info</b>: coordinator, phone, LINE, map (with 📞 / 💬 / 📍 buttons), start date and number of days — the end date is worked out for you — and how many days before a schedule item you want the 🔔 reminder.</li><li><b>🕒 Daily timetable</b>: set the start and end dates, then for each day add what to do and at what time. 🔁 makes an item repeat every day; 📋 copies one day to other days; 🗂 shows the whole project as one table; 🖨 prints it. Today’s items also show on Today → To-do.</li><li><b>📌 Schedule</b>: meetings, deadlines and events with date and time. Tick when done. 📅 puts one into your phone calendar. Items due soon also show on Today, and every item shows in the month calendar (pink dot); the coloured line under a day means a project is running.</li><li><b>🧩 Phases &amp; tasks</b>: the phase timeline and the tasks of each phase (they are in the backlog too, with a 📁 label).</li><li><b>📝 Notes</b>: write what happened in a meeting, with the date and a link to a document (e.g. Google Drive). Newest first; ✏️ edits or deletes.</li></ul>',
+    '<ul><li>📦 งาน → 📁 Project แสดง Project เป็นการ์ด ปุ่มด้านบนกรองสถานะ: วางแผน กำลังทำ เสร็จ ยกเลิก การ์ดบอกเฟสปัจจุบัน % เหลือกี่วัน และนัดที่ใกล้ที่สุด (🔔 เมื่อใกล้ถึง)</li><li><b>＋ Project ใหม่</b>: ชื่อ เป้าหมาย ช่วงวัน และเฟส แตะการ์ดเพื่อเปิด ← กลับไปหน้ารายการ ช่องมุมขวาบนเปลี่ยนสถานะ</li><li><b>📋 ข้อมูล</b>: ผู้ประสานงาน โทร LINE แผนที่ (มีปุ่ม 📞 / 💬 / 📍) วันเริ่มและจำนวนวัน แอพคำนวณวันจบให้ และตั้งว่าจะให้ 🔔 เตือนก่อนนัดกี่วัน</li><li><b>🕒 ตารางรายวัน</b>: ใส่วันเริ่มและวันจบ แล้วเพิ่มในแต่ละวันว่าต้องทำอะไร เวลาไหน 🔁 ทำให้รายการซ้ำทุกวัน 📋 คัดลอกวันหนึ่งไปวันอื่น 🗂 ดูทั้งโครงการเป็นตารางเดียว 🖨 พิมพ์ได้ รายการของวันนี้ขึ้นในหน้าวันนี้ → To-do ด้วย</li><li><b>📌 ตารางนัด</b>: นัดประชุม กำหนดส่ง กิจกรรม พร้อมวันเวลา ติ๊กเมื่อเสร็จ 📅 ส่งเข้าปฏิทินมือถือ นัดที่ใกล้ถึงจะขึ้นในหน้าวันนี้ และทุกนัดขึ้นในปฏิทินเดือน (จุดสีชมพู) เส้นสีใต้วันที่ = มี Project ดำเนินอยู่ช่วงนั้น</li><li><b>🧩 เฟส + งาน</b>: ไทม์ไลน์เฟสและงานในแต่ละเฟส (อยู่ในคลังงานด้วย มีป้าย 📁)</li><li><b>📝 บันทึก</b>: จดว่าประชุมแล้วเกิดอะไรขึ้น พร้อมวันที่และลิงก์เอกสาร (เช่น Google Drive) ใหม่สุดอยู่บน ✏️ แก้หรือลบ</li></ul>',
     go('projects','Open Projects','ไปหน้า Project'))
+  + sec('🗓️ '+T('Project plan','แผนโครงการ'),
+    '<ul><li>Pick a project or <b>＋ New project</b>: name, first day, last day. Every day of the project then shows as a card.</li><li><b>✏️ Add to the plan</b>: pick the date, type the time (from – to) and what to do, press Enter. Everything goes into <b>📋 Full timetable</b> (date | time | what). Tap an item to edit it; tap a date to add to that day; tick ✓ when done. 🔁 items repeat every day.</li><li>When the plan is final, press <b>✅ This plan is final</b> (it only changes the label; nothing is copied). Tap <b>☆</b> on an item that needs following up: it becomes ⭐ a task in that project (Project → Phases & tasks), dated that day. Ticking ✓ in either place counts in both. Project tasks are hidden from the main backlog unless you switch “Also show project tasks” on.</li><li>Plans can change: change the last day or press ＋1 / ＋7 days to extend; add, edit or delete items any time. Done items are just ticked ✓, not crossed out.</li><li><b>🏁 Summary</b> shows when every item is done or the last day has passed (or press “Summarise now”): done / total, each day, what is still not done, a box for your results, ✅ Close the project, and 🖨 print.</li><li><b>📅 Show in the calendar</b> is your choice per project: when on, the items show in Appointments → calendar (blue dot). 📲 sends all items to your phone calendar.</li><li>Same data as Work → Projects → 🕒 Daily timetable — edit in either place.</li></ul>',
+    '<ul><li>เลือกโครงการ หรือ <b>＋ โครงการใหม่</b>: ใส่ชื่อ วันเริ่ม วันสุดท้าย แล้วทุกวันของโครงการจะขึ้นเป็นการ์ด</li><li><b>✏️ เพิ่มรายการ</b>: เลือกวันที่ ใส่เวลา (เริ่ม – ถึง) และสิ่งที่ทำ แล้วกด Enter รายการจะไปอยู่ใน <b>📋 ตารางรวม</b> (วันที่ | เวลา | ทำ) แตะรายการเพื่อแก้ไข แตะวันที่เพื่อเพิ่มรายการวันนั้น ติ๊ก ✓ เมื่อทำเสร็จ 🔁 รายการที่ทำทุกวัน</li><li>เมื่อใช้แผนแน่นอนแล้ว กด <b>✅ ใช้แผนนี้แน่นอน</b> (แค่เปลี่ยนป้ายเป็นแผนจริง ไม่โอนไปไหน) รายการไหนต้องตามงาน แตะ <b>☆</b> ให้เป็น ⭐ จะเข้าไปเป็นงานใน Project นั้น (Project → เฟส + งาน) ตามวันของรายการ ติ๊ก ✓ ที่ไหนก็นับทั้งสองที่ งานของ Project ไม่ขึ้นในคลังงานหลัก เว้นแต่เปิดสวิตช์ “แสดงงานของ Project ด้วย”</li><li>แผนเปลี่ยนได้: แก้วันสุดท้าย หรือกด ＋1 / ＋7 วัน เพื่อขยาย เพิ่ม แก้ ลบรายการได้ตลอด รายการที่ทำแล้วแค่ติ๊ก ✓ ไม่ขีดฆ่า</li><li><b>🏁 สรุปโครงการ</b> ขึ้นเองเมื่อทำครบทุกรายการ หรือเลยวันสุดท้ายแล้ว (หรือกด “สรุปโครงการตอนนี้”): ทำแล้วกี่รายการ แต่ละวัน รายการที่ยังไม่ทำ ช่องเขียนสรุปผล ปุ่ม ✅ ปิดโครงการ และ 🖨 พิมพ์</li><li><b>📅 แสดงในปฏิทิน</b> เลือกเปิดหรือปิดได้ทีละโครงการ ถ้าเปิด รายการจะขึ้นใน นัดหมาย → ปฏิทิน (จุดสีฟ้า) 📲 ส่งทั้งหมดเข้าปฏิทินมือถือได้</li><li>เป็นข้อมูลเดียวกับ งาน → Project → 🕒 ตารางรายวัน แก้ที่ไหนก็ได้</li></ul>',
+    go('plan','Open Project plan','ไปหน้าแผนโครงการ'))
+  + sec('🧳 '+T('Trips','แผนเที่ยว'),
+    '<ul><li><b>＋ New trip</b>: name, destination, leave and return dates.</li><li><b>✏️ Add</b>: date, time, where / what, 📍 place (opens Google Maps), 💰 cost and its type (travel, stay, food, tickets, shopping, other), note. The summary shows spending by type. Everything goes into the <b>trip timetable</b>, one colour band per day, with the cost of each day and the total (compared with your budget if you set one).</li><li>🎒 Things to bring: a tick list. 🏨 Bookings & contacts: free text.</li><li>Change dates, ＋1 day, edit or delete items any time; tick ✓ when done. 🏁 Summary shows when everything is ticked or the trip is over. 📅 calendar is your choice.</li></ul>',
+    '<ul><li><b>＋ ทริปใหม่</b>: ชื่อ ปลายทาง วันไป วันกลับ</li><li><b>✏️ เพิ่มรายการ</b>: วันที่ เวลา ไปไหน/ทำอะไร 📍 สถานที่ (กดเปิด Google Maps) 💰 ค่าใช้จ่ายและหมวด (เดินทาง ที่พัก อาหาร ค่าเข้าชม ช้อปปิ้ง อื่นๆ) หมายเหตุ สรุปจะแยกค่าใช้จ่ายตามหมวดให้ ทุกอย่างไปอยู่ใน <b>ตารางเที่ยว</b> สลับสีทีละวัน มีค่าใช้จ่ายรายวันและยอดรวม (เทียบงบถ้าใส่ไว้)</li><li>🎒 ของที่ต้องเตรียม: รายการให้ติ๊ก 🏨 ที่พัก ตั๋ว เบอร์ติดต่อ: พิมพ์บันทึกได้</li><li>แก้วัน ＋1 วัน แก้หรือลบรายการได้ตลอด ทำแล้วติ๊ก ✓ 🏁 สรุปทริปขึ้นเมื่อติ๊กครบหรือเที่ยวจบแล้ว 📅 จะแสดงในปฏิทินหรือไม่ เลือกได้</li></ul>',
+    go('trip','Open Trips','ไปหน้าแผนเที่ยว'))
   + sec('✅ '+T('To-do list','To-do วันนี้'),
     '<ul><li>🏠 Today → <b>✅ To-do</b>: a plain list you type yourself for the day. Type and press Enter; add a time if you like. “Add many at once” takes one item per line.</li><li>The switch <b>Also show this day\'s appointments…</b> mixes in your appointments, classes and project schedule for that day (green rows) — turn it off to see only your own list.</li><li>Items with a time are sorted by time. Tick when done; <b>↪ Tomorrow</b> moves an item to the next day (can undo). Tap an item to edit, change its day, send it to the backlog, or delete it.</li><li>Unfinished items from earlier days: a bar offers <b>Bring to today</b>.</li><li>‹ › shows other days, so you can write tomorrow\'s list tonight. The Overview page shows today\'s to-do too.</li></ul>',
     '<ul><li>🏠 วันนี้ → <b>✅ To-do วันนี้</b>: รายการที่พิมพ์เองสำหรับวันนั้น พิมพ์แล้วกด Enter ใส่เวลาได้ถ้าต้องการ “เพิ่มทีละหลายรายการ” พิมพ์บรรทัดละ 1 รายการ</li><li>สวิตช์ <b>แสดงนัดหมาย คาบสอน และนัดโครงการของวันนี้</b> จะรวมนัดของวันนั้นเข้ามาในรายการ (แถวสีเขียวอ่อน) ปิดสวิตช์ถ้าอยากเห็นเฉพาะรายการที่พิมพ์เอง</li><li>รายการที่มีเวลาเรียงตามเวลา ติ๊กเมื่อเสร็จ <b>↪ พรุ่งนี้</b> เลื่อนไปวันถัดไป (กดย้อนกลับได้) แตะรายการเพื่อแก้ไข เปลี่ยนวัน ส่งเข้าคลังงาน หรือลบ</li><li>ถ้ามีรายการค้างจากวันก่อน จะมีแถบให้กด <b>ยกมาวันนี้</b></li><li>‹ › ดูวันอื่น เช่น เขียน To-do ของพรุ่งนี้ไว้ตั้งแต่คืนนี้ หน้าภาพรวมก็แสดง To-do วันนี้ด้วย</li></ul>',
@@ -2266,8 +2863,8 @@ function renderHelp(){
     '<ul><li><b>＋ นัดใหม่</b>: เรื่อง วันที่ เวลา (ไม่ใส่ก็ได้) ประเภท การเตือนในปฏิทินมือถือ นัดซ้ำ สถานที่ ของที่ต้องเตรียม (บรรทัดละอย่าง) และหมายเหตุ</li><li>รายการแบ่งกลุ่ม: เลยวันนัดแล้ว / วันนี้ / 7 วันข้างหน้า / ถัดไป ประวัติ (ไปแล้ว / ยกเลิก) พับไว้ด้านล่าง</li><li><b>📅</b> ใส่นัดลงปฏิทิน iPad / iPhone / Mac พร้อมการเตือน ปฏิทินจะเตือนเองแม้ปิดแอพนี้ กด “เปิดในปฏิทิน” แล้วกด “เพิ่ม” ถ้าไม่มีอะไรเกิดขึ้น ให้เปิดแอพนี้ใน Safari แทนการเปิดจากไอคอนหน้าจอโฮม</li><li><b>✓ ไปแล้ว</b> (ตั้งแต่วันนัด): จดผล ถ้าเป็นนัดซ้ำ แอพเสนอสร้างนัดครั้งถัดไปให้</li><li><b>↪ เลื่อน</b>: วัน/เวลาใหม่ <b>✕</b>: ยกเลิก (เก็บในประวัติ กดย้อนกลับได้)</li><li>นัดหาหมอจะมีปุ่ม ❤️ Health เมื่อใส่ลิงก์แอพบันทึกสุขภาพแล้ว</li><li><b>ปฏิทินเดือน</b>: จุดเขียว = นัดหมาย จุดพีช = Deadline แตะวันเพื่อดูรายการด้านล่าง</li></ul>',
     go('appts','Open Appointments','ไปหน้านัดหมาย'))
   + sec('☁️ '+T('Google Sheet (iPad + MacBook)','Google Sheet (iPad + MacBook)'),
-    '<ul><li>⚙️ Settings → 💾 Your data → Google Sheet. Follow the 7 steps once (best on the MacBook), paste the link, tap Link.</li><li>After that every change is sent to your Sheet about 1–2 seconds later, and when you open the app it pulls changes from your other device.</li><li>On the second device: paste the <b>same link</b> and tap Link. Use 📋 Copy link for another device to send it to yourself.</li><li>The ☁️ ✓ at the top means synced; ☁️ ⚠️ means it could not reach the Sheet — your data is still safe here and it tries again.</li><li>In the Sheet you get easy-to-read tabs: คลังงาน, นัดหมาย, งานเข้า, 24 ชม. They are rebuilt every sync, so do not type in them.</li><li>Never share the link.</li></ul>',
-    '<ul><li>⚙️ ตั้งค่า → 💾 สำรองข้อมูล → Google Sheet ทำตาม 7 ขั้นครั้งเดียว (ทำบน MacBook สะดวกสุด) วางลิงก์ แล้วกดเชื่อมต่อ</li><li>หลังจากนั้นทุกการแก้ไขจะส่งไป Sheet ภายใน 1–2 วินาที และทุกครั้งที่เปิดแอพจะดึงสิ่งที่แก้จากอีกเครื่องมาให้</li><li>เครื่องที่สอง: วาง <b>ลิงก์เดียวกัน</b> แล้วกดเชื่อมต่อ ใช้ปุ่ม 📋 คัดลอกลิงก์ไปอีกเครื่อง เพื่อส่งลิงก์ให้ตัวเอง</li><li>☁️ ✓ ด้านบน = ซิงก์แล้ว ☁️ ⚠️ = ติดต่อ Sheet ไม่ได้ ข้อมูลยังอยู่ในเครื่องครบ แอพจะลองใหม่เอง</li><li>ใน Sheet จะมีแท็บอ่านง่าย: คลังงาน นัดหมาย งานเข้า 24 ชม. สร้างใหม่ทุกครั้งที่ซิงก์ จึงไม่ต้องพิมพ์ในนั้น</li><li>อย่าแชร์ลิงก์ให้ใคร</li></ul>',
+    '<ul><li>⚙️ Settings → 💾 Your data → Google Sheet. Follow the 7 steps once (best on the MacBook), paste the link, tap Link.</li><li>After that every change is sent to your Sheet about 1–2 seconds later, and when you open the app it pulls changes from your other device.</li><li>On the second device: paste the <b>same link</b> and tap Link. Use 📋 Copy link for another device to send it to yourself.</li><li>The ☁️ ✓ at the top means synced; ☁️ ⚠️ means it could not reach the Sheet — your data is still safe here and it tries again.</li><li>In the Sheet you get easy-to-read tabs: คลังงาน, นัดหมาย, งานเข้า, Project, แผนรายวัน, แผนเที่ยว, ตารางสอน, To-do, 24 ชม. They are rebuilt every sync, so do not type in them.</li><li>Each person who uses this app makes <b>their own</b> Sheet and link (steps 1–7). Never share your link — whoever has it can read and change your data.</li></ul>',
+    '<ul><li>⚙️ ตั้งค่า → 💾 สำรองข้อมูล → Google Sheet ทำตาม 7 ขั้นครั้งเดียว (ทำบน MacBook สะดวกสุด) วางลิงก์ แล้วกดเชื่อมต่อ</li><li>หลังจากนั้นทุกการแก้ไขจะส่งไป Sheet ภายใน 1–2 วินาที และทุกครั้งที่เปิดแอพจะดึงสิ่งที่แก้จากอีกเครื่องมาให้</li><li>เครื่องที่สอง: วาง <b>ลิงก์เดียวกัน</b> แล้วกดเชื่อมต่อ ใช้ปุ่ม 📋 คัดลอกลิงก์ไปอีกเครื่อง เพื่อส่งลิงก์ให้ตัวเอง</li><li>☁️ ✓ ด้านบน = ซิงก์แล้ว ☁️ ⚠️ = ติดต่อ Sheet ไม่ได้ ข้อมูลยังอยู่ในเครื่องครบ แอพจะลองใหม่เอง</li><li>ใน Sheet จะมีแท็บอ่านง่าย: คลังงาน นัดหมาย งานเข้า Project แผนรายวัน แผนเที่ยว ตารางสอน To-do 24 ชม. สร้างใหม่ทุกครั้งที่ซิงก์ จึงไม่ต้องพิมพ์ในนั้น</li><li>ทุกคนที่ใช้แอปนี้ต้องสร้าง Sheet และลิงก์<b>ของตัวเอง</b> (ทำ 7 ขั้น) อย่าแชร์ลิงก์ของคุณให้ใคร ใครมีลิงก์ก็ดูและแก้ข้อมูลได้</li></ul>',
     go('settings','Open Your data','ไปหน้าสำรองข้อมูล'))
   + sec('💾 '+T('Backup file and restore','ไฟล์สำรองและกู้คืน'),
     '<ul><li>Everything saves by itself in this browser. Keep a backup file about once a week: ⚙️ Settings → 💾 Your data, or the bar on Today when it turns peach (after 7 days).</li><li><b>📧 Email backup</b> opens the share menu with the file attached — choose Gmail or Mail and send it to yourself. Best on iPad.</li><li><b>⬇ Download</b> saves the file on this device.</li><li><b>⬆ Upload backup</b> never overwrites: it shows a summary and adds only what is new. The same file twice is safe. “Replace all” is under More options and asks you to back up first.</li><li>Restoring from email on iPad: press and hold the attachment → Save to Files → in the app tap ⬆ Upload backup → pick it in Files.</li><li>On iPad/iPhone: Share → <b>Add to Home Screen</b> helps Safari keep your data.</li></ul>',
