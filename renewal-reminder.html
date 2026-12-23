@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Renewals">
+<meta name="theme-color" content="#16a08a">
+<title>Renewal Reminder</title>
+<link rel="apple-touch-icon" sizes="180x180" href="renewal-reminder-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<style>
+:root{
+  --bg:#f1f7f4; --card:#fff; --ink:#1d2733; --mute:#66727f; --line:#d9e6e0;
+  --pri:#11897f; --pri2:#e2f4ee;
+  --red:#c93a3a; --redbg:#fdecec; --org:#d9731a; --orgbg:#fff1e3;
+  --yel:#b58b00; --yelbg:#fff8d9; --grn:#2e8b57; --grnbg:#e7f5ed;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Sarabun","Noto Sans Thai",Roboto,sans-serif;font-size:16px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{background:linear-gradient(120deg,#0f9a9c 0%,#22b07f 60%,#2ccb74 100%);color:#fff;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));
+  display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.15rem;margin:0;flex:1}
+.logo{width:34px;height:34px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.hubbtn{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-size:1.35rem;display:flex;align-items:center;justify-content:center}
+.langbtn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:20px;padding:5px 14px;cursor:pointer}
+main{flex:1;width:100%;padding:14px 16px 100px;max-width:1300px;margin:0 auto}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6;
+  padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;border:0;background:none;padding:8px 2px 9px;cursor:pointer;color:var(--mute);font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav.tabs button .e{font-size:1.3rem}
+nav.tabs button.on{color:var(--pri);font-weight:700}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.grn{background:var(--grn);border-color:var(--grn);color:#fff}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 10px;font-size:.88rem;border-radius:8px}
+.btn.big{padding:12px 18px;font-size:1.02rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:1.05rem;margin:0 0 8px}
+.mute{color:var(--mute)}
+.small{font-size:.88rem}
+.hidden{display:none!important}
+.bar{border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar .t{flex:1;min-width:180px}
+.bar.ok{background:var(--grnbg);color:#1d5e3a}
+.bar.warn{background:var(--orgbg);color:#8a4304;border:1px solid #f3c79c}
+.bar.err{background:var(--redbg);color:#8d2222;border:1px solid #f0b5b5}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat .n{font-size:1.35rem;font-weight:700}
+.stat .l{font-size:.82rem;color:var(--mute)}
+.stat.r .n{color:var(--red)} .stat.o .n{color:var(--org)}
+.alertbox{background:#fffaf0;border:2px solid #f1c27d;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.alertbox h2{margin:0 0 6px;font-size:1.05rem}
+.alertbox .al{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px dashed #f0d6a8;cursor:pointer}
+.alertbox .al:first-of-type{border-top:0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff}
+.toolbar input{flex:1;min-width:160px}
+.grp{font-weight:700;margin:16px 0 8px;color:var(--mute);font-size:.92rem}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:6px solid #c9d2dc;border-radius:12px;padding:12px;cursor:pointer}
+.item .ic{font-size:1.7rem;line-height:1}
+.item .bd{flex:1;min-width:0}
+.item .nm{font-weight:700;word-break:break-word}
+.item .meta{font-size:.85rem;color:var(--mute)}
+.item .du{font-size:.9rem;margin-top:3px}
+.item .acts{display:flex;flex-direction:column;gap:6px}
+.badge{display:inline-block;border-radius:20px;padding:1px 9px;font-size:.8rem;font-weight:700;background:#eef1f4;color:#45515d}
+.st-over{border-left-color:var(--red)} .st-over .badge,.badge.over{background:var(--redbg);color:var(--red)}
+.st-today{border-left-color:var(--red)} .st-today .badge,.badge.today{background:var(--red);color:#fff}
+.st-soon3{border-left-color:var(--org)} .st-soon3 .badge,.badge.soon3{background:var(--orgbg);color:var(--org)}
+.st-soon{border-left-color:#e2b300} .st-soon .badge,.badge.soon{background:var(--yelbg);color:var(--yel)}
+.st-month{border-left-color:#5fbfa6}
+.st-done{opacity:.65}
+.empty{text-align:center;padding:30px 10px;color:var(--mute)}
+.fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:7;border-radius:30px;padding:13px 20px;box-shadow:0 4px 14px rgba(0,0,0,.22);font-weight:700}
+/* modal */
+.mback{position:fixed;inset:0;background:rgba(15,25,35,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:12px}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:18px}
+.modal h3{margin:0 0 10px;font-size:1.12rem}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px}
+.f{margin-bottom:12px}
+.f label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;border:1px solid #cdd5de;border-radius:10px;padding:10px 12px;background:#fff}
+.f .hint{font-size:.8rem;color:var(--mute);margin-top:3px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #cdd5de;background:#fff;border-radius:20px;padding:5px 11px;font-size:.86rem;cursor:pointer}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.errtxt{color:var(--red);font-size:.88rem;margin-top:6px}
+.sumtbl{width:100%;border-collapse:collapse;margin:6px 0}
+.sumtbl td{padding:5px 4px;border-bottom:1px solid var(--line)}
+.sumtbl td:last-child{text-align:right;font-weight:700}
+.hist{font-size:.88rem}
+.hist .h{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+/* costs */
+.bars .b{display:grid;grid-template-columns:minmax(90px,170px) 1fr minmax(70px,auto);gap:8px;align-items:center;padding:4px 0;font-size:.9rem}
+.bars .tr{background:#edf1f5;border-radius:6px;height:16px;overflow:hidden}
+.bars .fl{background:var(--pri);height:100%;border-radius:6px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+/* settings */
+.subtabs{display:flex;gap:8px;margin-bottom:12px}
+.subtabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px;cursor:pointer;font-weight:600}
+.subtabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.cattbl{width:100%;border-collapse:collapse}
+.cattbl td{padding:4px 3px}
+.cattbl input{width:100%;border:1px solid #cdd5de;border-radius:8px;padding:7px 8px}
+.cattbl td.icn{width:58px}
+.cattbl td.del{width:44px}
+/* help */
+details.hp{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 14px}
+details.hp summary{cursor:pointer;padding:13px 0;font-weight:700;list-style:none}
+details.hp summary::before{content:"▸ ";color:var(--pri)}
+details.hp[open] summary::before{content:"▾ "}
+details.hp .c{padding-bottom:14px}
+details.hp ol,details.hp ul{padding-left:22px;margin:6px 0}
+details.hp li{margin-bottom:4px}
+textarea.code{width:100%;height:150px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid #cdd5de;border-radius:10px;padding:8px;margin:8px 0 6px;background:#f7faf9;white-space:pre}
+.mn{display:inline-block;border:1px solid #9fd3c2;background:#e9f7f1;border-radius:6px;padding:0 6px;font-weight:600;white-space:nowrap}
+.gsteps{padding-left:22px;margin:10px 0} .gsteps>li{margin-bottom:14px;line-height:1.6}
+.bar.info{background:#e8f4fb;color:#1d4e6b} .bar.small{font-size:.88rem;padding:8px 12px;margin:8px 0}
+.trouble li{margin-bottom:8px;line-height:1.5}
+.card.gs{border:2px solid #9fd3c2}
+a.btn{text-decoration:none;color:inherit}
+a.btn.sm{color:var(--pri)}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1d2733;color:#fff;padding:10px 18px;border-radius:24px;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+@media (max-width:520px){
+  .list{grid-template-columns:1fr}
+  .f2{grid-template-columns:1fr}
+  main{padding:12px 10px 100px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <a class="hubbtn hidden" id="hubBtn" href="#">⌂</a>
+    <img class="logo" alt="" src="data:image/png;base64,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"><h1 id="appTitle">Renewal Reminder</h1>
+    <button class="langbtn" data-act="lang" id="langBtn">ไทย</button>
+  </header>
+  <div id="saveWarn" class="bar err hidden" style="margin:10px 16px 0"></div>
+  <main id="view"></main>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+<div id="modalRoot"></div>
+<div id="toast"></div>
+<script type="text/plain" id="gsCode">
+// Renewal Reminder / เตือนต่ออายุ — Google Sheet sync
+// วางโค้ดนี้ทั้งหมดใน Apps Script ของ Google Sheet ของคุณเอง (Paste all of this into your own Sheet's Apps Script)
+var SCRIPT_VERSION = 1;
+var APP = 'renewal-reminder';
+var RAW = '_data';
+
+function doGet(e) {
+  return out_({ ok: true, app: APP, version: SCRIPT_VERSION, url: SpreadsheetApp.getActiveSpreadsheet().getUrl() });
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (req.app && req.app !== APP) return out_({ ok: false, error: 'wrong_app' });
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var raw = ss.getSheetByName(RAW) || ss.insertSheet(RAW);
+    var map = readRaw_(raw);
+    var recs = req.records || [];
+    for (var i = 0; i < recs.length; i++) {
+      var x = recs[i];
+      if (!x || !x.k || !x.uid) continue;
+      var key = x.k + '|' + x.uid, cur = map[key], u = String(x.u || '');
+      if (!cur || u > cur.u) map[key] = { k: String(x.k), uid: String(x.uid), u: u, d: x.d ? 1 : 0, data: x.d ? null : x.data };
+    }
+    writeRaw_(raw, map);
+    buildViews_(ss, map);
+    if (!raw.isSheetHidden()) raw.hideSheet();
+    var list = [];
+    for (var k in map) list.push(map[k]);
+    return out_({ ok: true, app: APP, version: SCRIPT_VERSION, url: ss.getUrl(), records: list });
+  } catch (err) {
+    return out_({ ok: false, app: APP, version: SCRIPT_VERSION, error: 'script_error', message: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function readRaw_(sh) {
+  var map = {}, last = sh.getLastRow();
+  if (last < 2) return map;
+  var v = sh.getRange(2, 1, last - 1, 5).getValues();
+  for (var i = 0; i < v.length; i++) {
+    var r = v[i];
+    if (!r[0] || !r[1]) continue;
+    var data = null;
+    try { data = r[4] ? JSON.parse(r[4]) : null; } catch (e) { data = null; }
+    map[r[0] + '|' + r[1]] = { k: String(r[0]), uid: String(r[1]), u: String(r[2]), d: (String(r[3]) === '1') ? 1 : 0, data: data };
+  }
+  return map;
+}
+
+function writeRaw_(sh, map) {
+  var rows = [['kind', 'uid', 'updated', 'deleted', 'json']];
+  for (var k in map) {
+    var x = map[k];
+    rows.push([x.k, x.uid, x.u, x.d ? '1' : '0', x.d ? '' : JSON.stringify(x.data)]);
+  }
+  sh.clearContents();
+  var rg = sh.getRange(1, 1, rows.length, 5);
+  rg.setNumberFormat('@');
+  rg.setValues(rows);
+}
+
+var REP = { none: 'ครั้งเดียว / One time', weekly: 'ทุกสัปดาห์ / Weekly', monthly: 'ทุกเดือน / Monthly',
+  quarterly: 'ทุก 3 เดือน / Every 3 months', semiannual: 'ทุก 6 เดือน / Every 6 months', yearly: 'ทุกปี / Yearly',
+  y2: 'ทุก 2 ปี / Every 2 years', y5: 'ทุก 5 ปี / Every 5 years', y10: 'ทุก 10 ปี / Every 10 years' };
+
+function buildViews_(ss, map) {
+  var set = map['settings|settings'], cats = {}, cur = '฿';
+  if (set && set.data) {
+    var cl = set.data.cats || [];
+    for (var c = 0; c < cl.length; c++) cats[cl[c].id] = (cl[c].icon || '') + ' ' + (cl[c].th || cl[c].en || cl[c].id);
+    if (set.data.currency) cur = set.data.currency;
+  }
+  var today = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd');
+  var items = [], pays = [], names = {};
+  for (var k in map) {
+    var x = map[k];
+    if (x.d || !x.data) continue;
+    if (x.k === 'item') { items.push(x.data); names[x.uid] = x.data.name; }
+    else if (x.k === 'pay') pays.push(x.data);
+  }
+  items.sort(function (a, b) { return ((a.done ? 1 : 0) - (b.done ? 1 : 0)) || String(a.due).localeCompare(String(b.due)); });
+  var rows = [['ชื่อ / Name', 'หมวด / Category', 'ครบกำหนด / Due date', 'เหลือ (วัน) / Days left', 'ทำซ้ำ / Repeats',
+    'ค่าใช้จ่ายประมาณ / Est. cost (' + cur + ')', 'สถานะ / Status', 'หมายเหตุ / Notes']];
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i], dl = it.done ? '' : daysBetween_(today, it.due);
+    rows.push([it.name || '', cats[it.cat] || it.cat || '', it.due || '', dl, REP[it.repeat] || it.repeat || '', Number(it.cost) || 0,
+      it.done ? 'จบแล้ว / Finished' : (dl !== '' && dl < 0 ? 'เลยกำหนด / Overdue' : 'ใช้อยู่ / Active'), it.notes || '']);
+  }
+  writeView_(ss, 'รายการ (Items)', rows, [3], [6]);
+  pays.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+  var pr = [['วันที่จ่าย / Paid on', 'รายการ / Item', 'ยอดที่จ่าย / Amount (' + cur + ')', 'รอบที่ครบกำหนด / For due date']];
+  for (var p = 0; p < pays.length; p++) {
+    var y = pays[p];
+    pr.push([y.date || '', names[y.item] || y.itemName || '', Number(y.amount) || 0, y.period || '']);
+  }
+  writeView_(ss, 'ประวัติการจ่าย (Payments)', pr, [1, 4], [3]);
+}
+
+function daysBetween_(a, b) {
+  var pa = String(a).split('-'), pb = String(b).split('-');
+  if (pb.length < 3) return '';
+  return Math.round((Date.UTC(+pb[0], +pb[1] - 1, +pb[2]) - Date.UTC(+pa[0], +pa[1] - 1, +pa[2])) / 86400000);
+}
+
+function writeView_(ss, name, rows, textCols, moneyCols) {
+  var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  sh.clear();
+  var n = rows.length, w = rows[0].length;
+  for (var i = 0; i < textCols.length; i++) sh.getRange(1, textCols[i], n, 1).setNumberFormat('@');
+  for (var j = 0; j < moneyCols.length; j++) sh.getRange(1, moneyCols[j], n, 1).setNumberFormat('#,##0.00');
+  sh.getRange(1, 1, n, w).setValues(rows);
+  sh.getRange(1, 1, 1, w).setFontWeight('bold').setBackground('#d9f2e6');
+  sh.setFrozenRows(1);
+}
+
+function out_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+</script>
+<input type="file" id="fileIn" accept=".csv,.json,text/csv,application/json,text/plain" class="hidden">
+
+<script>
+'use strict';
+/* ========== constants ========== */
+const APP = 'renewal-reminder';
+const K = {items:'rr_items', pays:'rr_payments', set:'rr_settings', last:'rr_lastBackup', lang:'rr_lang', del:'rr_deleted', sheet:'rr_sheetUrl', sheetLink:'rr_sheetLink', sync:'rr_syncInfo'};
+const SCRIPT_VER = 1;
+const OLD_TS = '2000-01-01T00:00:00.000Z';
+const DEFAULT_CATS = [
+  {id:'vehicle', icon:'🚗', en:'Vehicle tax & service', th:'ภาษีรถ / พ.ร.บ. / รถ'},
+  {id:'insurance', icon:'🛡️', en:'Insurance', th:'ประกัน'},
+  {id:'license', icon:'🪪', en:"Driver's license", th:'ใบขับขี่'},
+  {id:'passport', icon:'🛂', en:'Passport / ID card', th:'พาสปอร์ต / บัตรประชาชน'},
+  {id:'subscription', icon:'📺', en:'Subscriptions', th:'ค่าสมาชิก / แอป'},
+  {id:'utility', icon:'💡', en:'Bills & internet', th:'ค่าน้ำ ไฟ เน็ต โทรศัพท์'},
+  {id:'home', icon:'🏠', en:'Home & land', th:'บ้าน / ภาษีที่ดิน'},
+  {id:'health', icon:'🩺', en:'Health & appointments', th:'สุขภาพ / นัดหมาย'},
+  {id:'other', icon:'📌', en:'Other', th:'อื่นๆ'}
+];
+const REPEAT_KEYS = ['none','weekly','monthly','quarterly','semiannual','yearly','y2','y5','y10'];
+const REPEAT_MONTHS = {monthly:1, quarterly:3, semiannual:6, yearly:12, y2:24, y5:60, y10:120};
+const PER_YEAR = {none:0, weekly:52, monthly:12, quarterly:4, semiannual:2, yearly:1, y2:0.5, y5:0.2, y10:0.1};
+const RRULE = {weekly:'FREQ=WEEKLY', monthly:'FREQ=MONTHLY', quarterly:'FREQ=MONTHLY;INTERVAL=3', semiannual:'FREQ=MONTHLY;INTERVAL=6',
+  yearly:'FREQ=YEARLY', y2:'FREQ=YEARLY;INTERVAL=2', y5:'FREQ=YEARLY;INTERVAL=5', y10:'FREQ=YEARLY;INTERVAL=10'};
+const DAY_CHOICES = [60,30,14,10,7,5,3,2,1];
+const TEMPLATES = [
+  {en:'Car tax + compulsory insurance', th:'ต่อภาษีรถ + พ.ร.บ.', cat:'vehicle', rep:'yearly'},
+  {en:'Car insurance', th:'ประกันรถยนต์', cat:'insurance', rep:'yearly'},
+  {en:'Car service', th:'เช็กระยะรถ', cat:'vehicle', rep:'semiannual'},
+  {en:"Driver's license", th:'ต่อใบขับขี่', cat:'license', rep:'y5'},
+  {en:'Passport', th:'หนังสือเดินทาง', cat:'passport', rep:'none'},
+  {en:'ID card', th:'บัตรประชาชน', cat:'passport', rep:'none'},
+  {en:'Health insurance', th:'ประกันสุขภาพ', cat:'insurance', rep:'yearly'},
+  {en:'Phone / internet bill', th:'ค่าโทรศัพท์ / ค่าเน็ต', cat:'utility', rep:'monthly'},
+  {en:'Streaming subscription', th:'ค่าสมาชิกดูหนังฟังเพลง', cat:'subscription', rep:'monthly'},
+  {en:'Land & building tax', th:'ภาษีที่ดินและสิ่งปลูกสร้าง', cat:'home', rep:'yearly'}
+];
+
+/* ========== text (EN / TH) ========== */
+const TX = {
+en:{
+  appTitle:'Renewal Reminder', langBtn:'ไทย',
+  tabHome:'Home', tabCosts:'Costs', tabSettings:'Settings', tabHelp:'How to use',
+  add:'+ Add', addItem:'Add item', editItem:'Edit item', save:'Save', cancel:'Cancel', close:'Close', del:'Delete', ok:'OK',
+  name:'Name', namePh:'e.g. Car tax (กข 1234)', category:'Category', dueDate:'Due / expiry date', repeat:'Repeats',
+  cost:'Estimated cost', notes:'Notes', notesPh:'Where to renew, documents to bring, policy no. …',
+  quick:'Quick pick (fills the form):',
+  r_none:'One time (no repeat)', r_weekly:'Every week', r_monthly:'Every month', r_quarterly:'Every 3 months',
+  r_semiannual:'Every 6 months', r_yearly:'Every year', r_y2:'Every 2 years', r_y5:'Every 5 years', r_y10:'Every 10 years',
+  needName:'Please type a name.', needDate:'Please choose a valid date.',
+  overdue:n=>`Overdue ${n} day${n>1?'s':''}`, dueToday:'Due today', left:n=>`${n} day${n>1?'s':''} left`, doneLbl:'Finished',
+  renewed:'✓ Renewed', renewTitle:'Mark as renewed / paid',
+  paidOn:'Paid on', amountPaid:'Amount paid', nextDue:'Next due date',
+  nextDueOnce:'New expiry date (leave blank = finished)',
+  updEst:'Use this amount as the new estimated cost',
+  saveRenew:'Save', renewedToast:'Saved. Next due date updated ✓', finishedToast:'Marked as finished ✓',
+  search:'Search…', fAll:'All active', fAlert:'Needs attention', fDone:'Finished',
+  gOver:'⛔ Overdue', gSoon:'⚠️ Due soon', gMonth:'📆 Within 30 days', gLater:'🗓️ Later', gDone:'✅ Finished (one-time items)',
+  emptyTitle:'No items yet', emptyText:'Tap “+ Add” and type things you tend to forget: car tax, insurance, licence, passport, subscriptions…',
+  alertsTitle:d=>`🔔 Reminders (alerts at ${d} days before)`,
+  stOver:'Overdue', stSoon:d=>`Due within ${d} days`, st30:'To pay in next 30 days', stYear:'Estimated per year',
+  calAll:'📅 Add all to calendar', cal1:'📅 Add to calendar',
+  history:'Payment history', noHistory:'No payments recorded yet.',
+  delItem:'Delete this item', delItemQ:n=>`Delete “${n}”? Its payment history will be deleted too.`,
+  delPayQ:'Delete this payment record?', deleted:'Deleted',
+  reactivate:'Make active again', reactivated:'Active again',
+  bkNever:'⚠️ Never backed up. Back up so you don\'t lose your list.',
+  bkDays:n=>`⚠️ Last backup ${n} days ago. Please back up again.`,
+  bkToday:'✓ Last backup: today', bkAgo:n=>`✓ Last backup: ${n} day${n>1?'s':''} ago`,
+  bkNow:'💾 Back up now',
+  bkChoose:'Back up your data',
+  bkChooseTxt:'Two small files will be saved: your list (CSV, opens in Excel/Google Sheets) and your settings.',
+  bkEmail:'📧 Send to email', bkDownload:'⬇ Download to device',
+  bkDone:'Backup done ✓', bkNoShare:'This device cannot attach files to email directly (common on computers). Download the files instead?',
+  bkFail:'Could not share the files.',
+  emailText:'Backup of Renewal Reminder.\nTo restore: open the app → Settings → Backup → “Upload backup file” and choose these files (settings file first, then the CSV).',
+  // costs
+  cTitle:'Costs overview', cYear:'Estimated per year (repeating items)', cMonth:'Average to set aside per month',
+  c30:'To pay in next 30 days', cOver:'Overdue (not paid yet)', cPaid:y=>`Actually paid in ${y}`,
+  cByMonth:'Expected payments — next 12 months', cByCat:'Per year by category', cRecent:'Recent payments',
+  cNote:'Estimates use each item’s “Estimated cost” and how often it repeats. One-time items count only in the month they are due.',
+  cNone:'Nothing yet.',
+  // settings
+  sBackup:'💾 Backup', sApp:'🛠️ App settings',
+  sBkTitle:'Back up', sBkTxt:'Saves 2 files: your list (CSV) and your settings. Do this about once a week.',
+  sRsTitle:'Restore from a backup', sRsTxt:'Choose a CSV (list) or settings file. Your current data stays — only new items are added.',
+  sUpload:'📂 Upload backup file',
+  sCalTitle:'Phone calendar reminders',
+  sCalTxt:'This web page cannot ring your phone when it is closed. Put your items into the phone’s calendar and the calendar will alert you on the reminder days.',
+  sTip:'iPhone/iPad: in Safari tap Share → “Add to Home Screen”. Opening from the icon keeps your data safer.',
+  gateTitle:'Back up first',
+  gateTxt:'Before changing app settings, please back up (so you can undo mistakes). After backing up you can continue.',
+  sRemTitle:'Remind me before the due date (days)', sRemHint:'Tap to turn on/off. Default: 7, 5 and 3 days.',
+  sCurTitle:'Currency symbol', sCatTitle:'Categories', sCatHint:'Icon (emoji), English name, Thai name. Changes save by themselves.',
+  addCat:'+ Add category', catInUse:n=>`This category is used by ${n} item(s). Change those items to another category first.`,
+  catLast:'You need at least one category.', delCatQ:n=>`Delete category “${n}”?`,
+  reset:'↺ Reset to default settings',
+  resetQ:'Reset reminder days, currency and categories to the defaults? A copy of your current settings will be downloaded first. Your items and payments stay.',
+  resetDone:'Settings reset ✓', savedAuto:'Saved ✓',
+  // restore
+  rsTitle:'Restore summary', rsInFile:'Items in file', rsPaysInFile:'Payments in file', rsInApp:'Items now in app',
+  rsNew:'New (will be added)', rsDup:'Already in app (skipped)', rsBad:'Rows that could not be read',
+  rsMerge:'Merge (skip duplicates)', rsReplace:'Replace everything…',
+  rsReplaceQ:'⚠️ Everything now in the app will be removed and replaced by this file. A backup of the current data will be downloaded first. Continue?',
+  rsReplaceBtn:'Yes, replace', rsDone:n=>`Added ${n} new record(s) ✓`, rsNothing:'Nothing new — everything is already in the app.',
+  rsReplaced:'Replaced with file data ✓',
+  rsBadFile:'This file could not be read. It does not look like a Renewal Reminder backup. Nothing was changed.',
+  rsSetTitle:'Settings file', rsSetTxt:(c,n,d)=>`Categories in file: ${c} (new: ${n}). Reminder days: ${d}.`,
+  rsSetApply:'Apply settings', rsSetDone:'Settings loaded ✓',
+  calTitle:'Add to calendar',
+  calTxt:'A calendar file (.ics) will be made with alerts at your reminder days (9:00 am). Open it with your Calendar app and tap “Add”.',
+  calShare:'📤 Open / share', calDl:'⬇ Download', calNone:'No active items to add.',
+  calNote:'If you change a date later, delete the old event in your calendar and add it again.',
+  saveFail:'⚠️ Could not save in this browser (storage full or private mode). Please back up now.',
+  todayW:'today', gsTitle:'Keep your data in Google Sheet', gsRecommended:'recommended',
+  gsWhy:'Once connected, every change is copied to a Google Sheet by itself — no need to remember backups. Open the app on another device (iPad, Mac, phone) with the same link and you see the same list. The Sheet also has easy-to-read tabs “Items” and “Payments”.',
+  gsOwn:'Each person makes their own Sheet with their own Google account. If a friend uses this app, they follow these steps with their account — your data and theirs never mix.',
+  gs1t:'Make a new, empty Google Sheet', gs1:'Tap the button — it opens a new Sheet in your Google account. Give it a name, e.g. “Renewal Reminder”.',
+  gs1ipad:'iPad/iPhone: steps 2–6 must be done in the browser, not the Google Sheets app. In Safari tap “aA” → “Request Desktop Website” so the Extensions menu appears. A computer is easier.',
+  gs2t:'Open the script editor', gs2:(a,b)=>`In the Sheet’s top menu tap ${a} → ${b}. A new tab opens with a little code already in it.`,
+  gs3t:'Paste the code', gs3:a=>`Delete everything in the editor, tap “Copy code” below, then paste it in. Tap ${a} (the 💾 disk icon).`,
+  gsCopyCode:'Copy code',
+  gs4t:'Publish it as a web app', gs4:(a,b,c,d)=>`Tap the blue ${a} button (top right) → ${b}. Next to ${c} tap the ⚙️ gear → ${d}.`,
+  gs5t:'Choose who runs it', gs5:(a,b,c,d,e)=>`Set ${a} = ${b}, and ${c} = ${d}. Then tap ${e}.`,
+  gsAnyone:'“Anyone” only means the app can send data to your Sheet without asking you to sign in every time. Nobody can find the link unless you give it to them, and nobody gets into your Google account.',
+  gs6t:'Give permission (first time only)', gs6:(a,b,c,d)=>`Tap ${a} → pick your Google account. A warning appears → tap ${b} → ${c} → ${d}.`,
+  gsUnverified:'The warning “Google hasn’t verified this app” is normal: the script is your own copy, not an app from a store, so Google hasn’t reviewed it. It only touches this one Sheet.',
+  gs7t:'Copy the link and connect', gs7:a=>`Copy the ${a} (it ends with /exec), paste it in the box and tap Connect.`,
+  gsConnect:'Connect', gsConnecting:'Connecting…', gsConnectFail:'Could not connect.',
+  gsConnectedTxt:(n,m)=>`Connected! The app and your Sheet now hold the same data (${n} items, ${m} payments). From now on every change is sent by itself.`,
+  gsOn:'connected', gsSyncing:'Syncing…', gsLast:'last synced', gsSyncNow:'Sync now', gsOpen:'Open Sheet',
+  gsCopyLink:'Copy link for another device', gsDisconnect:'Disconnect',
+  gsAuto:'Sends changes about 1.5 seconds after you edit, when you open the app, when you come back to it, and when the internet returns. To use another device: tap “Copy link for another device”, open the app there and paste it in step 7.',
+  gsNoShare:'Do not share the /exec link with anyone. Whoever has it can read and change your data in the Sheet. Each person needs their own Sheet and link.',
+  gsUpdTitle:'Update the script in the Sheet', gsTroubleTitle:'Not working? Try this',
+  gsOld:'⚠️ The script in your Sheet is an older version. Please update it (steps in Settings → Backup).', gsHowUpd:'How to update',
+  gsBarOk:w=>`Synced with Google Sheet: ${w}`, gsBarErr:'Could not sync with Google Sheet.', gsRetry:'Try again',
+  gsSynced:'Synced ✓', codeCopied:'Code copied ✓ — paste it in Apps Script', linkCopied:'Link copied ✓ — paste it on the other device (step 7)',
+  copied:'Copied ✓', copyManual:'Copy this text by hand (press and hold → Select all → Copy):',
+  gsOffQ:'Disconnect from Google Sheet on this device? Your data stays in the app and in the Sheet. You can connect again later with the same link.', gsOffDone:'Disconnected',
+  err_offline:'No internet right now — it will sync when you are back online.',
+  err_network:'Could not reach Google. Check the internet, or that the link is complete.',
+  err_notjson:'The link asked for a Google sign-in instead of answering. Set “Who has access” to “Anyone” and publish a new version (see “Not working?”).',
+  err_wrong_app:'This link belongs to a different app’s script. Use the Sheet you made for Renewal Reminder, with the code from this page.',
+  err_script_error:'The script in the Sheet hit an error. Paste the code again and publish a new version.',
+  err_bad:'Unexpected answer from the Sheet. Paste the code again and publish a new version.',
+  err_notexec:'The link must start with https://script.google.com/ and end with /exec. Copy the “Web app URL” shown after Deploy (not the editor’s address).',
+  up1:'Copy the newest code:', up2:(a,b)=>`Open your Sheet → ${a} → ${b}.`, up3:a=>`Select all the old code, delete it, paste the new code, tap ${a}.`,
+  up4:(a,b,c,d,e)=>`Tap ${a} → ${b} → the ✏️ pencil → ${c} → ${d} → ${e}.`,
+  up5:'The /exec link stays the same, so you don’t need to connect again.',
+  tr1:(a,b)=>`<b>“Link must end with /exec”</b> — you copied the editor’s address. Go to ${a} → ${b} and copy the Web app URL.`,
+  tr2:(a,b,c,d)=>`<b>“Asked for a Google sign-in”</b> — “Who has access” is not ${c}. Go to ${a} → ${b} → ✏️ → set ${c} → ${d} → Deploy.`,
+  tr3:(a,b,c,d)=>`<b>Changed the code but nothing changed</b> — Google keeps using the old version until you make a ${d}: ${a} → ${b} → ✏️ → ${d}.`,
+  tr4:()=>`<b>Can’t find the Extensions menu on iPad</b> — the Google Sheets app has no script editor. Open sheets.google.com in Safari and tap “aA” → “Request Desktop Website”.`,
+  tr5:()=>`<b>The permission screen stops at a warning</b> — tap “Advanced” (small text at the bottom left) and then “Go to … (unsafe)”.`,
+  tr6:()=>`<b>The other device doesn’t show my data</b> — that device needs the same /exec link: tap “Copy link for another device” here and paste it in step 7 there.`,
+  tr7:()=>`<b>Want to stop syncing</b> — tap Disconnect. Nothing is deleted from the app or the Sheet.`,
+  goto:'Go there →'
+},
+th:{
+  appTitle:'เตือนต่ออายุ', langBtn:'EN',
+  tabHome:'หน้าแรก', tabCosts:'ค่าใช้จ่าย', tabSettings:'ตั้งค่า', tabHelp:'วิธีใช้',
+  add:'+ เพิ่ม', addItem:'เพิ่มรายการ', editItem:'แก้ไขรายการ', save:'บันทึก', cancel:'ยกเลิก', close:'ปิด', del:'ลบ', ok:'ตกลง',
+  name:'ชื่อรายการ', namePh:'เช่น ต่อภาษีรถ (กข 1234)', category:'หมวด', dueDate:'วันครบกำหนด / วันหมดอายุ', repeat:'ทำซ้ำทุก',
+  cost:'ค่าใช้จ่ายโดยประมาณ', notes:'หมายเหตุ', notesPh:'ต่อที่ไหน เอกสารที่ต้องใช้ เลขกรมธรรม์ …',
+  quick:'เลือกด่วน (กรอกให้อัตโนมัติ):',
+  r_none:'ครั้งเดียว (ไม่วนซ้ำ)', r_weekly:'ทุกสัปดาห์', r_monthly:'ทุกเดือน', r_quarterly:'ทุก 3 เดือน',
+  r_semiannual:'ทุก 6 เดือน', r_yearly:'ทุกปี', r_y2:'ทุก 2 ปี', r_y5:'ทุก 5 ปี', r_y10:'ทุก 10 ปี',
+  needName:'กรุณาพิมพ์ชื่อรายการ', needDate:'กรุณาเลือกวันที่ให้ถูกต้อง',
+  overdue:n=>`เลยกำหนด ${n} วัน`, dueToday:'ครบกำหนดวันนี้', left:n=>`อีก ${n} วัน`, doneLbl:'เสร็จแล้ว',
+  renewed:'✓ ต่อแล้ว', renewTitle:'บันทึกว่าต่ออายุ / จ่ายแล้ว',
+  paidOn:'วันที่จ่าย', amountPaid:'จ่ายไปเท่าไร', nextDue:'ครบกำหนดครั้งถัดไป',
+  nextDueOnce:'วันหมดอายุใหม่ (เว้นว่าง = จบรายการนี้)',
+  updEst:'ใช้ยอดนี้เป็นค่าใช้จ่ายโดยประมาณครั้งต่อไป',
+  saveRenew:'บันทึก', renewedToast:'บันทึกแล้ว เลื่อนวันครบกำหนดให้แล้ว ✓', finishedToast:'จบรายการนี้แล้ว ✓',
+  search:'ค้นหา…', fAll:'ทั้งหมดที่ยังใช้อยู่', fAlert:'ต้องรีบจัดการ', fDone:'จบแล้ว',
+  gOver:'⛔ เลยกำหนด', gSoon:'⚠️ ใกล้ถึงกำหนด', gMonth:'📆 ภายใน 30 วัน', gLater:'🗓️ อีกนาน', gDone:'✅ จบแล้ว (รายการครั้งเดียว)',
+  emptyTitle:'ยังไม่มีรายการ', emptyText:'กด “+ เพิ่ม” แล้วใส่เรื่องที่มักลืม เช่น ภาษีรถ ประกัน ใบขับขี่ พาสปอร์ต ค่าสมาชิก…',
+  alertsTitle:d=>`🔔 รายการที่ต้องเตือน (เตือนก่อน ${d} วัน)`,
+  stOver:'เลยกำหนด', stSoon:d=>`ถึงกำหนดใน ${d} วัน`, st30:'ต้องจ่ายใน 30 วันนี้', stYear:'ประมาณการต่อปี',
+  calAll:'📅 ใส่ปฏิทินทั้งหมด', cal1:'📅 ใส่ปฏิทิน',
+  history:'ประวัติการจ่าย', noHistory:'ยังไม่มีบันทึกการจ่าย',
+  delItem:'ลบรายการนี้', delItemQ:n=>`ลบ “${n}” ใช่ไหม? ประวัติการจ่ายของรายการนี้จะถูกลบด้วย`,
+  delPayQ:'ลบบันทึกการจ่ายนี้ใช่ไหม?', deleted:'ลบแล้ว',
+  reactivate:'กลับมาใช้อีกครั้ง', reactivated:'กลับมาใช้แล้ว',
+  bkNever:'⚠️ ยังไม่เคยสำรองข้อมูล ควรสำรองไว้กันรายการหาย',
+  bkDays:n=>`⚠️ สำรองล่าสุดเมื่อ ${n} วันก่อน ควรสำรองอีกครั้ง`,
+  bkToday:'✓ สำรองล่าสุด: วันนี้', bkAgo:n=>`✓ สำรองล่าสุด: ${n} วันก่อน`,
+  bkNow:'💾 สำรองตอนนี้',
+  bkChoose:'สำรองข้อมูล',
+  bkChooseTxt:'จะได้ไฟล์เล็กๆ 2 ไฟล์: รายการทั้งหมด (CSV เปิดใน Excel/Google Sheet ได้) และไฟล์ตั้งค่า',
+  bkEmail:'📧 ส่งเข้าอีเมล', bkDownload:'⬇ ดาวน์โหลดลงเครื่อง',
+  bkDone:'สำรองเรียบร้อย ✓', bkNoShare:'เครื่องนี้แนบไฟล์ส่งอีเมลโดยตรงไม่ได้ (คอมพิวเตอร์มักเป็นแบบนี้) จะดาวน์โหลดไฟล์แทนไหม?',
+  bkFail:'แชร์ไฟล์ไม่สำเร็จ',
+  emailText:'ไฟล์สำรองของแอพเตือนต่ออายุ\nวิธีกู้คืน: เปิดแอพ → ตั้งค่า → สำรองข้อมูล → “อัปโหลดไฟล์สำรอง” แล้วเลือกไฟล์เหล่านี้ (ไฟล์ตั้งค่าก่อน แล้วค่อยไฟล์ CSV)',
+  cTitle:'ภาพรวมค่าใช้จ่าย', cYear:'ประมาณการต่อปี (รายการที่วนซ้ำ)', cMonth:'ควรกันเงินไว้เดือนละประมาณ',
+  c30:'ต้องจ่ายใน 30 วันนี้', cOver:'เลยกำหนด (ยังไม่จ่าย)', cPaid:y=>`จ่ายจริงในปี ${y+543}`,
+  cByMonth:'ยอดที่คาดว่าต้องจ่าย — 12 เดือนข้างหน้า', cByCat:'ต่อปีแยกตามหมวด', cRecent:'การจ่ายล่าสุด',
+  cNote:'ตัวเลขคำนวณจาก “ค่าใช้จ่ายโดยประมาณ” และความถี่ของแต่ละรายการ รายการครั้งเดียวนับเฉพาะเดือนที่ครบกำหนด',
+  cNone:'ยังไม่มีข้อมูล',
+  sBackup:'💾 สำรองข้อมูล', sApp:'🛠️ ตั้งค่าแอพ',
+  sBkTitle:'สำรองข้อมูล', sBkTxt:'ได้ 2 ไฟล์: รายการ (CSV) และไฟล์ตั้งค่า ควรทำสัปดาห์ละครั้ง',
+  sRsTitle:'กู้คืนจากไฟล์สำรอง', sRsTxt:'เลือกไฟล์ CSV (รายการ) หรือไฟล์ตั้งค่า ข้อมูลเดิมในแอพไม่หาย แอพเพิ่มเฉพาะรายการใหม่',
+  sUpload:'📂 อัปโหลดไฟล์สำรอง',
+  sCalTitle:'ให้ปฏิทินในมือถือเตือน',
+  sCalTxt:'หน้าเว็บนี้ปลุกมือถือตอนปิดแอพอยู่ไม่ได้ ให้ส่งรายการเข้าปฏิทินของมือถือ ปฏิทินจะเด้งเตือนตามวันที่ตั้งไว้',
+  sTip:'iPhone/iPad: ใน Safari กดปุ่มแชร์ → “เพิ่มไปยังหน้าจอโฮม” เปิดจากไอคอนจะช่วยให้ข้อมูลไม่หาย',
+  gateTitle:'สำรองข้อมูลก่อน',
+  gateTxt:'ก่อนแก้ตั้งค่าแอพ ต้องสำรองข้อมูลก่อน (ถ้าแก้พลาดจะได้ย้อนกลับได้) สำรองเสร็จแล้วเข้าได้เลย',
+  sRemTitle:'เตือนล่วงหน้ากี่วัน', sRemHint:'แตะเพื่อเปิด/ปิด ค่าเริ่มต้น 7, 5 และ 3 วัน',
+  sCurTitle:'สัญลักษณ์เงิน', sCatTitle:'หมวด', sCatHint:'ไอคอน (อีโมจิ) ชื่ออังกฤษ ชื่อไทย แก้แล้วบันทึกเอง',
+  addCat:'+ เพิ่มหมวด', catInUse:n=>`หมวดนี้มี ${n} รายการใช้อยู่ ให้เปลี่ยนรายการเหล่านั้นไปหมวดอื่นก่อน`,
+  catLast:'ต้องมีอย่างน้อย 1 หมวด', delCatQ:n=>`ลบหมวด “${n}” ใช่ไหม?`,
+  reset:'↺ กลับเป็นค่าเริ่มต้น',
+  resetQ:'คืนค่าวันเตือน สัญลักษณ์เงิน และหมวด เป็นค่าเริ่มต้นใช่ไหม? แอพจะดาวน์โหลดไฟล์ตั้งค่าปัจจุบันเก็บไว้ก่อน รายการและประวัติการจ่ายยังอยู่ครบ',
+  resetDone:'คืนค่าเริ่มต้นแล้ว ✓', savedAuto:'บันทึกแล้ว ✓',
+  rsTitle:'สรุปก่อนกู้คืน', rsInFile:'รายการในไฟล์', rsPaysInFile:'บันทึกการจ่ายในไฟล์', rsInApp:'รายการในแอพตอนนี้',
+  rsNew:'ใหม่ (จะเพิ่มเข้าไป)', rsDup:'มีอยู่แล้ว (ข้าม)', rsBad:'แถวที่อ่านไม่ได้',
+  rsMerge:'รวม (ข้ามที่ซ้ำ)', rsReplace:'แทนที่ทั้งหมด…',
+  rsReplaceQ:'⚠️ ข้อมูลทั้งหมดในแอพตอนนี้จะถูกลบและแทนด้วยไฟล์นี้ แอพจะดาวน์โหลดสำรองข้อมูลปัจจุบันไว้ก่อน ทำต่อไหม?',
+  rsReplaceBtn:'ใช่ แทนที่', rsDone:n=>`เพิ่มรายการใหม่ ${n} รายการ ✓`, rsNothing:'ไม่มีอะไรใหม่ ทุกรายการมีในแอพแล้ว',
+  rsReplaced:'แทนที่ด้วยข้อมูลจากไฟล์แล้ว ✓',
+  rsBadFile:'อ่านไฟล์นี้ไม่ได้ ดูไม่เหมือนไฟล์สำรองของแอพนี้ ข้อมูลในแอพไม่ถูกเปลี่ยน',
+  rsSetTitle:'ไฟล์ตั้งค่า', rsSetTxt:(c,n,d)=>`หมวดในไฟล์: ${c} (ใหม่: ${n}) วันเตือน: ${d}`,
+  rsSetApply:'ใช้ตั้งค่านี้', rsSetDone:'โหลดตั้งค่าแล้ว ✓',
+  calTitle:'ใส่ปฏิทิน',
+  calTxt:'แอพจะสร้างไฟล์ปฏิทิน (.ics) ที่ตั้งเตือนตามวันเตือนของคุณ (เวลา 9 โมงเช้า) เปิดไฟล์ด้วยแอพปฏิทินแล้วกด “เพิ่ม”',
+  calShare:'📤 เปิด / แชร์', calDl:'⬇ ดาวน์โหลด', calNone:'ไม่มีรายการที่ใช้อยู่',
+  calNote:'ถ้าเปลี่ยนวันทีหลัง ให้ลบนัดเดิมในปฏิทินแล้วใส่ใหม่',
+  saveFail:'⚠️ บันทึกในเบราว์เซอร์นี้ไม่ได้ (พื้นที่เต็มหรือโหมดส่วนตัว) กรุณาสำรองข้อมูลตอนนี้',
+  todayW:'วันนี้', gsTitle:'เก็บข้อมูลไว้ใน Google Sheet', gsRecommended:'แนะนำ',
+  gsWhy:'เชื่อมแล้วทุกการแก้ไขจะถูกส่งไปเก็บใน Google Sheet เอง ไม่ต้องคอยจำว่าต้องสำรอง เปิดแอพในเครื่องอื่น (iPad, Mac, มือถือ) ด้วยลิงก์เดียวกันก็เห็นรายการเดียวกัน ใน Sheet ยังมีแผ่น “รายการ” และ “ประวัติการจ่าย” ที่อ่านง่ายให้ด้วย',
+  gsOwn:'แต่ละคนต้องสร้าง Sheet ด้วยบัญชี Google ของตัวเอง ถ้าเพื่อนใช้แอพนี้ ให้เพื่อนทำตามขั้นตอนนี้ด้วยบัญชีของเพื่อน ข้อมูลของคุณกับของเพื่อนจะไม่ปนกัน',
+  gs1t:'สร้าง Google Sheet ใหม่ที่ว่างเปล่า', gs1:'กดปุ่มนี้ จะได้ Sheet ใหม่ในบัญชี Google ของคุณ ตั้งชื่อ เช่น “เตือนต่ออายุ”',
+  gs1ipad:'iPad/iPhone: ขั้นที่ 2–6 ต้องทำในเบราว์เซอร์ ไม่ใช่ในแอป Google Sheets ใน Safari กด “aA” → “ขอเว็บไซต์เดสก์ท็อป” ถึงจะเห็นเมนูส่วนขยาย ถ้ามีคอมพิวเตอร์จะทำง่ายกว่า',
+  gs2t:'เปิดหน้าเขียนสคริปต์', gs2:(a,b)=>`ที่เมนูด้านบนของ Sheet กด ${a} → ${b} จะเปิดแท็บใหม่ที่มีโค้ดสั้นๆ อยู่แล้ว`,
+  gs3t:'วางโค้ด', gs3:a=>`ลบทุกอย่างในหน้านั้นออก กดปุ่ม “คัดลอกโค้ด” ด้านล่าง แล้ววางลงไป จากนั้นกด ${a} (รูปแผ่นดิสก์ 💾)`,
+  gsCopyCode:'คัดลอกโค้ด',
+  gs4t:'เปิดใช้เป็นเว็บแอป', gs4:(a,b,c,d)=>`กดปุ่มสีน้ำเงิน ${a} (มุมขวาบน) → ${b} ข้างคำว่า ${c} กดรูปเฟือง ⚙️ → ${d}`,
+  gs5t:'ตั้งค่าว่าใครเป็นคนรัน', gs5:(a,b,c,d,e)=>`ตั้ง ${a} = ${b} และ ${c} = ${d} แล้วกด ${e}`,
+  gsAnyone:'“ทุกคน” หมายถึงแอพส่งข้อมูลเข้า Sheet ได้โดยไม่ต้องให้คุณล็อกอินทุกครั้ง ไม่มีใครหาลิงก์นี้เจอถ้าคุณไม่ให้ และไม่มีใครเข้าบัญชี Google ของคุณได้',
+  gs6t:'ให้สิทธิ์ (ทำครั้งแรกครั้งเดียว)', gs6:(a,b,c,d)=>`กด ${a} → เลือกบัญชี Google ของคุณ จะมีคำเตือนขึ้นมา → กด ${b} → ${c} → ${d}`,
+  gsUnverified:'คำเตือน “Google ยังไม่ได้ยืนยันแอปนี้” เป็นเรื่องปกติ เพราะสคริปต์นี้เป็นของคุณเอง ไม่ใช่แอปจากร้านค้า Google จึงยังไม่ได้ตรวจ สคริปต์นี้ยุ่งกับ Sheet นี้แผ่นเดียวเท่านั้น',
+  gs7t:'คัดลอกลิงก์แล้วเชื่อมต่อ', gs7:a=>`คัดลอก ${a} (ลงท้ายด้วย /exec) มาวางในช่องนี้ แล้วกด เชื่อมต่อ`,
+  gsConnect:'เชื่อมต่อ', gsConnecting:'กำลังเชื่อม…', gsConnectFail:'เชื่อมต่อไม่สำเร็จ',
+  gsConnectedTxt:(n,m)=>`เชื่อมแล้ว! ตอนนี้แอพกับ Sheet มีข้อมูลเหมือนกัน (${n} รายการ, ประวัติจ่าย ${m} ครั้ง) ต่อจากนี้แก้อะไรแอพจะส่งไปเอง`,
+  gsOn:'เชื่อมแล้ว', gsSyncing:'กำลังซิงก์…', gsLast:'ซิงก์ล่าสุด', gsSyncNow:'ซิงก์ตอนนี้', gsOpen:'เปิด Sheet',
+  gsCopyLink:'คัดลอกลิงก์ไปใช้เครื่องอื่น', gsDisconnect:'เลิกเชื่อม',
+  gsAuto:'แอพส่งข้อมูลเองหลังแก้ประมาณ 1.5 วินาที ตอนเปิดแอพ ตอนสลับกลับมาที่แอพ และตอนเน็ตกลับมา จะใช้อีกเครื่อง: กด “คัดลอกลิงก์ไปใช้เครื่องอื่น” แล้วเปิดแอพในเครื่องนั้น วางลิงก์ในขั้นที่ 7',
+  gsNoShare:'อย่าแชร์ลิงก์ /exec ให้ใคร ใครได้ลิงก์ไปจะอ่านและแก้ข้อมูลใน Sheet ของคุณได้ แต่ละคนต้องมี Sheet และลิงก์ของตัวเอง',
+  gsUpdTitle:'อัปเดตสคริปต์ใน Sheet', gsTroubleTitle:'ทำไม่ผ่าน ทำยังไง?',
+  gsOld:'⚠️ สคริปต์ใน Sheet ของคุณเป็นรุ่นเก่า กรุณาอัปเดต (ขั้นตอนอยู่ที่ ตั้งค่า → สำรองข้อมูล)', gsHowUpd:'วิธีอัปเดต',
+  gsBarOk:w=>`ซิงก์กับ Google Sheet: ${w}`, gsBarErr:'ซิงก์กับ Google Sheet ไม่สำเร็จ', gsRetry:'ลองใหม่',
+  gsSynced:'ซิงก์แล้ว ✓', codeCopied:'คัดลอกโค้ดแล้ว ✓ ไปวางใน Apps Script ได้เลย', linkCopied:'คัดลอกลิงก์แล้ว ✓ ไปวางในเครื่องอื่น (ขั้นที่ 7)',
+  copied:'คัดลอกแล้ว ✓', copyManual:'คัดลอกข้อความนี้เอง (กดค้าง → เลือกทั้งหมด → คัดลอก):',
+  gsOffQ:'เลิกเชื่อม Google Sheet ในเครื่องนี้ใช่ไหม? ข้อมูลยังอยู่ครบทั้งในแอพและใน Sheet เชื่อมใหม่ทีหลังด้วยลิงก์เดิมได้', gsOffDone:'เลิกเชื่อมแล้ว',
+  err_offline:'ตอนนี้ไม่มีอินเทอร์เน็ต เน็ตกลับมาเมื่อไรแอพจะซิงก์เอง',
+  err_network:'ติดต่อ Google ไม่ได้ ตรวจอินเทอร์เน็ต หรือดูว่าลิงก์ครบไหม',
+  err_notjson:'ลิงก์นี้ขอให้ล็อกอิน Google แทนที่จะตอบกลับ ต้องตั้ง “ผู้ที่มีสิทธิ์เข้าถึง” เป็น “ทุกคน” แล้วเผยแพร่เวอร์ชันใหม่ (ดู “ทำไม่ผ่าน ทำยังไง?”)',
+  err_wrong_app:'ลิงก์นี้เป็นสคริปต์ของแอพอื่น ให้ใช้ Sheet ที่สร้างสำหรับแอพเตือนต่ออายุ และใช้โค้ดจากหน้านี้',
+  err_script_error:'สคริปต์ใน Sheet ทำงานผิดพลาด ลองวางโค้ดใหม่แล้วเผยแพร่เวอร์ชันใหม่',
+  err_bad:'Sheet ตอบกลับมาแปลกๆ ลองวางโค้ดใหม่แล้วเผยแพร่เวอร์ชันใหม่',
+  err_notexec:'ลิงก์ต้องขึ้นต้นด้วย https://script.google.com/ และลงท้ายด้วย /exec ให้คัดลอก “URL ของเว็บแอป” ที่ขึ้นหลังกด Deploy (ไม่ใช่ที่อยู่ของหน้าเขียนโค้ด)',
+  up1:'คัดลอกโค้ดรุ่นใหม่:', up2:(a,b)=>`เปิด Sheet ของคุณ → ${a} → ${b}`, up3:a=>`เลือกโค้ดเก่าทั้งหมด ลบออก วางโค้ดใหม่ แล้วกด ${a}`,
+  up4:(a,b,c,d,e)=>`กด ${a} → ${b} → รูปดินสอ ✏️ → ${c} → ${d} → ${e}`,
+  up5:'ลิงก์ /exec ยังเป็นอันเดิม ไม่ต้องเชื่อมใหม่',
+  tr1:(a,b)=>`<b>ขึ้นว่า “ลิงก์ต้องลงท้ายด้วย /exec”</b> — คุณคัดลอกที่อยู่ของหน้าเขียนโค้ดมา ให้ไปที่ ${a} → ${b} แล้วคัดลอก URL ของเว็บแอป`,
+  tr2:(a,b,c,d)=>`<b>ขึ้นว่า “ขอให้ล็อกอิน Google”</b> — ยังไม่ได้ตั้ง “ผู้ที่มีสิทธิ์เข้าถึง” เป็น ${c} ให้ไปที่ ${a} → ${b} → ✏️ → ตั้ง ${c} → ${d} → Deploy`,
+  tr3:(a,b,c,d)=>`<b>แก้โค้ดแล้วแต่ไม่เปลี่ยน</b> — Google ยังใช้เวอร์ชันเก่าจนกว่าจะสร้าง ${d}: ${a} → ${b} → ✏️ → ${d}`,
+  tr4:()=>`<b>หาเมนูส่วนขยายบน iPad ไม่เจอ</b> — แอป Google Sheets ไม่มีหน้าเขียนสคริปต์ ให้เปิด sheets.google.com ใน Safari แล้วกด “aA” → “ขอเว็บไซต์เดสก์ท็อป”`,
+  tr5:()=>`<b>หน้าขอสิทธิ์ค้างอยู่ที่คำเตือน</b> — กด “ขั้นสูง” (ตัวเล็กๆ มุมซ้ายล่าง) แล้วกด “ไปที่ … (ไม่ปลอดภัย)”`,
+  tr6:()=>`<b>อีกเครื่องไม่เห็นข้อมูล</b> — เครื่องนั้นต้องใช้ลิงก์ /exec อันเดียวกัน กด “คัดลอกลิงก์ไปใช้เครื่องอื่น” ที่นี่ แล้วไปวางในขั้นที่ 7 ที่เครื่องนั้น`,
+  tr7:()=>`<b>อยากเลิกซิงก์</b> — กด เลิกเชื่อม ไม่มีอะไรถูกลบทั้งในแอพและใน Sheet`,
+  goto:'ไปหน้านั้น →'
+}};
+
+/* ========== storage ========== */
+function load(k, def){ try{ const v = localStorage.getItem(k); return v==null ? def : JSON.parse(v); }catch(e){ return def; } }
+let lang = load(K.lang, 'th'); if(lang!=='en') lang='th';
+let items = load(K.items, []); if(!Array.isArray(items)) items=[];
+let pays = load(K.pays, []); if(!Array.isArray(pays)) pays=[];
+let S = load(K.set, null);
+function defaultSettings(){ return {reminderDays:[7,5,3], currency:'฿', cats:JSON.parse(JSON.stringify(DEFAULT_CATS))}; }
+if(!S || typeof S!=='object') S = defaultSettings();
+if(!Array.isArray(S.reminderDays)) S.reminderDays=[7,5,3];
+if(!Array.isArray(S.cats) || !S.cats.length) S.cats = JSON.parse(JSON.stringify(DEFAULT_CATS));
+if(typeof S.currency!=='string') S.currency='฿';
+let dels = load(K.del, []); if(!Array.isArray(dels)) dels=[];
+// older data has no "last changed" time: give it a very old one so newer edits from any device win
+items.forEach(i=>{ if(!i.updated) i.updated=OLD_TS; }); pays.forEach(p=>{ if(!p.updated) p.updated=OLD_TS; });
+if(!S._u) S._u=OLD_TS;
+function setJSON(){ const c=Object.assign({},S); delete c._u; return JSON.stringify(c); }
+let lastSetJSON = setJSON();
+let applying = false;
+function nowISO(){ return new Date().toISOString(); }
+function tomb(k, id){ dels = dels.filter(x=>!(x.k===k && x.uid===id)); dels.push({k, uid:id, u:nowISO()}); }
+
+function save(){
+  const sj = setJSON();
+  if(sj!==lastSetJSON){ if(!applying) S._u = nowISO(); lastSetJSON = sj; }
+  try{
+    localStorage.setItem(K.del, JSON.stringify(dels));
+    localStorage.setItem(K.items, JSON.stringify(items));
+    localStorage.setItem(K.pays, JSON.stringify(pays));
+    localStorage.setItem(K.set, JSON.stringify(S));
+    document.getElementById('saveWarn').classList.add('hidden');
+    if(!applying) scheduleSync();
+    return true;
+  }catch(e){
+    const w=document.getElementById('saveWarn'); w.textContent=t('saveFail'); w.classList.remove('hidden');
+    return false;
+  }
+}
+function setLS(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+
+/* ========== Google Sheet sync ========== */
+let syncTimer=null, syncing=false, syncAgain=false, pendingRender=false;
+function sheetUrl(){ return load(K.sheet,'') || ''; }
+function syncInfo(){ return load(K.sync,{}) || {}; }
+function setSync(o){ setLS(K.sync, Object.assign(syncInfo(), o)); }
+function scheduleSync(ms){ if(!sheetUrl()) return; clearTimeout(syncTimer); syncTimer=setTimeout(()=>syncNow(), ms==null?1500:ms); }
+function localRecords(){
+  const m=new Map(), put=r=>{ const key=r.k+'|'+r.uid, c=m.get(key); if(!c || String(r.u)>String(c.u)) m.set(key,r); };
+  items.forEach(i=>put({k:'item',uid:i.uid,u:i.updated||OLD_TS,d:0,data:i}));
+  pays.forEach(p=>put({k:'pay',uid:p.uid,u:p.updated||OLD_TS,d:0,data:p}));
+  dels.forEach(x=>put({k:x.k,uid:x.uid,u:x.u,d:1,data:null}));
+  put({k:'settings',uid:'settings',u:S._u||OLD_TS,d:0,data:S});
+  return [...m.values()];
+}
+function normSettings(o){
+  const d=defaultSettings(); o=Object.assign({},o||{});
+  if(!Array.isArray(o.reminderDays)) o.reminderDays=d.reminderDays;
+  if(!Array.isArray(o.cats)||!o.cats.length) o.cats=d.cats;
+  if(typeof o.currency!=='string') o.currency=d.currency;
+  return o;
+}
+function applyRecords(list){
+  const loc=new Map(localRecords().map(r=>[r.k+'|'+r.uid,r]));
+  let changed=false;
+  (list||[]).forEach(r=>{ if(!r||!r.k||!r.uid) return; const key=r.k+'|'+r.uid, l=loc.get(key); if(!l || String(r.u)>String(l.u)){ loc.set(key,r); changed=true; } });
+  if(!changed) return false;
+  applying=true;
+  const ni=[], np=[], nd=[];
+  loc.forEach(r=>{
+    if(r.k==='settings'){ if(!r.d && r.data){ S=normSettings(r.data); S._u=r.u; } return; }
+    if(r.d){ nd.push({k:r.k,uid:r.uid,u:r.u}); return; }
+    if(r.k==='item' && r.data) ni.push(Object.assign({},r.data,{uid:r.uid,updated:r.u}));
+    else if(r.k==='pay' && r.data) np.push(Object.assign({},r.data,{uid:r.uid,updated:r.u}));
+  });
+  items=ni; pays=np; dels=nd;
+  save(); applying=false;
+  requestRender();
+  return true;
+}
+function syncError(code){ const e=new Error(code); e.code=code; return e; }
+async function callSheet(url, body){
+  let res;
+  try{ res = await fetch(url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body), redirect:'follow'}); }
+  catch(e){ throw syncError(navigator.onLine===false?'offline':'network'); }
+  const txt = await res.text();
+  let j; try{ j = JSON.parse(txt); }catch(e){ throw syncError('notjson'); }
+  if(j && j.app && j.app!==APP) throw syncError('wrong_app');
+  if(!j || !j.ok) throw syncError((j&&j.error)||'bad');
+  if(!Array.isArray(j.records)) throw syncError('wrong_app');
+  return j;
+}
+async function syncNow(){
+  const url=sheetUrl(); if(!url) return false;
+  if(syncing){ syncAgain=true; return false; }
+  if(navigator.onLine===false){ setSync({ok:false, err:'offline'}); requestRender(); return false; }
+  syncing=true; requestRender();
+  let ok=false;
+  try{
+    const j = await callSheet(url, {action:'sync', app:APP, ver:SCRIPT_VER, records:localRecords()});
+    applyRecords(j.records);
+    setSync({ok:true, at:nowISO(), err:'', ver:Number(j.version)||0});
+    if(j.url) setLS(K.sheetLink, j.url);
+    ok=true;
+  }catch(e){ setSync({ok:false, err:e.code||'network'}); }
+  finally{
+    syncing=false; requestRender();
+    if(syncAgain){ syncAgain=false; scheduleSync(300); }
+  }
+  return ok;
+}
+function busyTyping(){
+  const a=document.activeElement;
+  return !!document.querySelector('.mback') || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+}
+function requestRender(){ if(busyTyping()) pendingRender=true; else { pendingRender=false; render(); } }
+setInterval(()=>{ if(pendingRender && !busyTyping()){ pendingRender=false; render(); } }, 1000);
+function fmtWhen(iso){
+  if(!iso) return '';
+  const d=new Date(iso); if(isNaN(d)) return '';
+  const tm=d.toLocaleTimeString(lang==='th'?'th-TH':'en-GB',{hour:'2-digit',minute:'2-digit'});
+  return ymd(d)===todayStr() ? `${t('todayW')} ${tm}` : `${fmtDate(ymd(d))} ${tm}`;
+}
+function errText(code){ return t('err_'+code) !== 'err_'+code ? t('err_'+code) : t('err_bad'); }
+async function connectSheet(url){
+  url=(url||'').trim();
+  if(!/^https:\/\/script\.google\.com\/.+\/exec(\?.*)?$/.test(url)){ modal('⚠️', `<p>${t('err_notexec')}</p>`); return; }
+  const btn=document.getElementById('gsConnect'); if(btn){ btn.disabled=true; btn.textContent=t('gsConnecting'); }
+  try{
+    const j = await callSheet(url, {action:'sync', app:APP, ver:SCRIPT_VER, records:localRecords()});
+    setLS(K.sheet, url); if(j.url) setLS(K.sheetLink, j.url);
+    applyRecords(j.records);
+    setSync({ok:true, at:nowISO(), err:'', ver:Number(j.version)||0});
+    render();
+    modal('✅', `<p>${t('gsConnectedTxt', items.length, pays.length)}</p>`);
+  }catch(e){
+    if(btn){ btn.disabled=false; btn.textContent=t('gsConnect'); }
+    modal('⚠️', `<p><b>${t('gsConnectFail')}</b></p><p>${errText(e.code)}</p>`);
+  }
+}
+function copyText(txt, okMsg){
+  const done=()=>toast(okMsg||t('copied'));
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ modal('📋', `<p>${t('copyManual')}</p><textarea class="code" readonly>${esc(txt)}</textarea>`); } ta.remove(); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+}
+function gsCode(){ return document.getElementById('gsCode').textContent.replace(/^\n/,''); }
+function mn(th,en){ if(th===en) return `<span class="mn">${en}</span>`; return lang==='th' ? `<span class="mn">${th} (${en})</span>` : `<span class="mn">${en}</span> <span class="small mute">(${th})</span>`; }
+function sheetCardHTML(){
+  const url=sheetUrl(), si=syncInfo(), link=load(K.sheetLink,'');
+  if(url){
+    const st = syncing ? `⏳ ${t('gsSyncing')}` : si.ok ? `✓ ${t('gsLast')} ${fmtWhen(si.at)}` : `⚠️ ${errText(si.err)}${si.at?` <span class="small">(${t('gsLast')} ${fmtWhen(si.at)})</span>`:''}`;
+    return `<div class="card gs"><h2>☁️ Google Sheet — ${t('gsOn')}</h2>
+      <p class="${si.ok||syncing?'':'errtxt'}">${st}</p>
+      ${oldScript()?`<div class="bar warn"><span class="t">${t('gsOld')}</span></div>`:''}
+      <div class="row">
+        <button class="btn pri" data-act="gsSync">🔄 ${t('gsSyncNow')}</button>
+        ${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">📊 ${t('gsOpen')}</a>`:''}
+        <button class="btn" data-act="gsCopyLink">📋 ${t('gsCopyLink')}</button>
+        <button class="btn red" data-act="gsOff">⛔ ${t('gsDisconnect')}</button>
+      </div>
+      <p class="small mute">${t('gsAuto')}</p>
+      <div class="bar warn small"><span class="t">🔒 ${t('gsNoShare')}</span></div>
+      <details class="hp"${oldScript()?' open':''}><summary>${t('gsUpdTitle')}</summary><div class="c">${updateStepsHTML()}</div></details>
+      <details class="hp"><summary>${t('gsTroubleTitle')}</summary><div class="c">${troubleHTML()}</div></details>
+    </div>`;
+  }
+  return `<div class="card gs"><h2>☁️ ${t('gsTitle')} <span class="badge soon">${t('gsRecommended')}</span></h2>
+    <p>${t('gsWhy')}</p>
+    <div class="bar info small"><span class="t">👤 ${t('gsOwn')}</span></div>
+    <ol class="gsteps">
+      <li><b>${t('gs1t')}</b><br>${t('gs1')} <a class="btn sm" href="https://sheets.new" target="_blank" rel="noopener">➕ sheets.new</a>
+        <div class="small mute">${t('gs1ipad')}</div></li>
+      <li><b>${t('gs2t')}</b><br>${t('gs2', mn('ส่วนขยาย','Extensions'), mn('Apps Script','Apps Script'))}</li>
+      <li><b>${t('gs3t')}</b><br>${t('gs3', mn('บันทึกโปรเจ็กต์','Save project'))}
+        <textarea class="code" readonly id="gsCodeBox">${esc(gsCode())}</textarea>
+        <button class="btn pri sm" data-act="gsCopyCode">📋 ${t('gsCopyCode')}</button></li>
+      <li><b>${t('gs4t')}</b><br>${t('gs4', mn('การทำให้ใช้งานได้','Deploy'), mn('การทำให้ใช้งานได้รายการใหม่','New deployment'), mn('เลือกประเภท','Select type'), mn('เว็บแอป','Web app'))}</li>
+      <li><b>${t('gs5t')}</b><br>${t('gs5', mn('ดำเนินการในฐานะ','Execute as'), mn('ฉัน','Me'), mn('ผู้ที่มีสิทธิ์เข้าถึง','Who has access'), mn('ทุกคน','Anyone'), mn('การทำให้ใช้งานได้','Deploy'))}
+        <div class="bar info small"><span class="t">💡 ${t('gsAnyone')}</span></div></li>
+      <li><b>${t('gs6t')}</b><br>${t('gs6', mn('ให้สิทธิ์เข้าถึง','Authorize access'), mn('ขั้นสูง','Advanced'), mn('ไปที่ … (ไม่ปลอดภัย)','Go to … (unsafe)'), mn('อนุญาต','Allow'))}
+        <div class="bar info small"><span class="t">💡 ${t('gsUnverified')}</span></div></li>
+      <li><b>${t('gs7t')}</b><br>${t('gs7', mn('URL ของเว็บแอป','Web app URL'))}
+        <div class="row" style="margin-top:6px"><input id="gsUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" style="flex:1;min-width:220px;border:1px solid #cdd5de;border-radius:10px;padding:10px">
+        <button class="btn pri" id="gsConnect" data-act="gsConnect">${t('gsConnect')}</button></div></li>
+    </ol>
+    <div class="bar warn small"><span class="t">🔒 ${t('gsNoShare')}</span></div>
+    <h3 style="margin:14px 0 6px">${t('gsTroubleTitle')}</h3>${troubleHTML()}
+  </div>`;
+}
+function oldScript(){ const si=syncInfo(); return !!sheetUrl() && si.ok && (Number(si.ver)||0) < SCRIPT_VER; }
+function updateStepsHTML(){
+  return `<ol><li>${t('up1')} <button class="btn sm" data-act="gsCopyCode">📋 ${t('gsCopyCode')}</button></li>
+    <li>${t('up2', mn('ส่วนขยาย','Extensions'), mn('Apps Script','Apps Script'))}</li>
+    <li>${t('up3', mn('บันทึกโปรเจ็กต์','Save project'))}</li>
+    <li>${t('up4', mn('การทำให้ใช้งานได้','Deploy'), mn('จัดการการทำให้ใช้งานได้','Manage deployments'), mn('เวอร์ชัน','Version'), mn('เวอร์ชันใหม่','New version'), mn('การทำให้ใช้งานได้','Deploy'))}</li></ol>
+    <p class="small mute">${t('up5')}</p>`;
+}
+function troubleHTML(){
+  return `<ul class="trouble">${['tr1','tr2','tr3','tr4','tr5','tr6','tr7'].map(k=>`<li>${t(k, mn('การทำให้ใช้งานได้','Deploy'), mn('จัดการการทำให้ใช้งานได้','Manage deployments'), mn('ทุกคน','Anyone'), mn('เวอร์ชันใหม่','New version'))}</li>`).join('')}</ul>`;
+}
+
+/* ========== helpers ========== */
+function t(k, ...a){ const v = TX[lang][k] ?? TX.en[k] ?? k; return typeof v==='function' ? v(...a) : v; }
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function pad(n){ return String(n).padStart(2,'0'); }
+function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function todayStr(){ return ymd(new Date()); }
+function parseD(s){ const [y,m,d] = String(s).split('-').map(Number); return new Date(y, m-1, d); }
+function validDate(s){ return /^\d{4}-\d{2}-\d{2}$/.test(s||'') && ymd(parseD(s))===s; }
+function diffDays(a,b){ return Math.round((parseD(b)-parseD(a))/86400000); }
+function daysLeft(due){ return diffDays(todayStr(), due); }
+function addDays(s,n){ const d=parseD(s); d.setDate(d.getDate()+n); return ymd(d); }
+function addRepeat(s, rep){
+  if(rep==='weekly') return addDays(s,7);
+  const n = REPEAT_MONTHS[rep]; if(!n) return s;
+  const [y,m,d] = s.split('-').map(Number);
+  const tg = new Date(y, m-1+n, 1);
+  const last = new Date(tg.getFullYear(), tg.getMonth()+1, 0).getDate();
+  tg.setDate(Math.min(d,last)); return ymd(tg);
+}
+function fmtDate(s){ if(!validDate(s)) return s||''; return parseD(s).toLocaleDateString(lang==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+function fmtMonth(y,m){ return new Date(y,m,1).toLocaleDateString(lang==='th'?'th-TH':'en-GB',{month:'short',year:'numeric'}); }
+function money(n){ return S.currency + Number(n||0).toLocaleString(lang==='th'?'th-TH':'en-US',{maximumFractionDigits:2}); }
+function num(v){ const n = parseFloat(String(v??'').replace(/[^0-9.\-]/g,'')); return isFinite(n) ? n : 0; }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,9); }
+function hash(s){ let h=5381; for(const c of s) h=((h<<5)+h+c.codePointAt(0))|0; return (h>>>0).toString(36); }
+function catOf(id){ return S.cats.find(c=>c.id===id) || {id, icon:'📌', en:'Other', th:'อื่นๆ'}; }
+function catName(c){ return (lang==='th' ? (c.th||c.en) : (c.en||c.th)) || ''; }
+function remDays(){ return [...S.reminderDays].sort((a,b)=>b-a); }
+function maxRem(){ return S.reminderDays.length ? Math.max(...S.reminderDays) : 0; }
+function active(){ return items.filter(i=>!i.done); }
+function status(it){
+  if(it.done) return 'done';
+  const d = daysLeft(it.due);
+  if(d<0) return 'over'; if(d===0) return 'today'; if(d<=3) return 'soon3';
+  if(d<=maxRem()) return 'soon'; if(d<=30) return 'month'; return 'later';
+}
+function dueLabel(it){
+  if(it.done) return t('doneLbl');
+  const d = daysLeft(it.due);
+  return d<0 ? t('overdue',-d) : d===0 ? t('dueToday') : t('left',d);
+}
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('show'),2300); }
+
+/* ========== modal (in-app, never browser alert/confirm) ========== */
+function modal(title, body, buttons){
+  const back = document.createElement('div'); back.className='mback';
+  back.innerHTML = `<div class="modal" role="dialog"><h3>${title}</h3><div class="mbody">${body}</div><div class="mbtns"></div></div>`;
+  const bar = back.querySelector('.mbtns');
+  const close = ()=>back.remove();
+  (buttons||[{label:t('ok'), cls:'pri'}]).forEach(b=>{
+    const el=document.createElement('button'); el.className='btn '+(b.cls||''); el.textContent=b.label;
+    el.addEventListener('click', async ()=>{ if(b.onClick){ const keep = await b.onClick(back, close); if(keep===true) return; } close(); });
+    bar.appendChild(el);
+  });
+  document.getElementById('modalRoot').appendChild(back);
+  return {el:back, close};
+}
+function closeAllModals(){ document.getElementById('modalRoot').innerHTML=''; }
+function ask(msg, yesLabel, onYes, danger){
+  modal('⚠️', `<p>${esc(msg)}</p>`, [{label:t('cancel')}, {label:yesLabel||t('ok'), cls:danger?'red':'pri', onClick:onYes}]);
+}
+
+/* ========== state & navigation ========== */
+const state = {tab:'home', sub:'backup', gateOK:false, filter:'active', q:''};
+function go(tab, sub){ state.tab=tab; if(sub) state.sub=sub; render(); window.scrollTo(0,0); document.getElementById('view').scrollTop=0; }
+
+function render(){
+  document.documentElement.lang = lang;
+  document.getElementById('appTitle').textContent = t('appTitle');
+  document.getElementById('langBtn').textContent = t('langBtn'); paintHub();
+  const tabs=[['home','🏠','tabHome'],['costs','💰','tabCosts'],['settings','⚙️','tabSettings'],['help','❓','tabHelp']];
+  document.getElementById('tabs').innerHTML = tabs.map(([k,e,l])=>`<button data-act="tab" data-tab="${k}" class="${state.tab===k?'on':''}"><span class="e">${e}</span>${t(l)}</button>`).join('');
+  const v = document.getElementById('view');
+  if(state.tab==='home') v.innerHTML = homeHTML();
+  else if(state.tab==='costs') v.innerHTML = costsHTML();
+  else if(state.tab==='settings') v.innerHTML = settingsHTML();
+  else v.innerHTML = helpHTML();
+  if(state.tab==='home') renderList();
+  const fab = document.getElementById('fab'); if(fab) fab.remove();
+  if(state.tab==='home'){ const b=document.createElement('button'); b.id='fab'; b.className='btn pri fab'; b.dataset.act='add'; b.textContent=t('add'); document.body.appendChild(b); }
+  const alertN = active().filter(i=>['over','today','soon3','soon'].includes(status(i))).length;
+  document.title = (alertN?`(${alertN}) `:'') + (lang==='th'?'เตือนต่ออายุ':'Renewal Reminder');
+}
+
+/* ========== backup bar ========== */
+function backupBarHTML(){
+  if(sheetUrl()){
+    const si=syncInfo();
+    let h='';
+    if(syncing) h=`<div class="bar info"><span class="t">⏳ ${t('gsSyncing')}</span></div>`;
+    else if(si.ok && si.at && diffDays(ymd(new Date(si.at)), todayStr())<=7) h=`<div class="bar ok"><span class="t">☁️ ${t('gsBarOk', fmtWhen(si.at))}</span><button class="btn sm" data-act="gsSync">🔄</button></div>`;
+    else h=`<div class="bar warn"><span class="t">⚠️ ${t('gsBarErr')} ${si.err?errText(si.err):''}${si.at?` (${t('gsLast')} ${fmtWhen(si.at)})`:''}</span><button class="btn sm pri" data-act="gsSync">🔄 ${t('gsRetry')}</button></div>`;
+    if(oldScript()) h+=`<div class="bar warn"><span class="t">${t('gsOld')}</span><button class="btn sm" data-act="goSheet">${t('gsHowUpd')}</button></div>`;
+    return h;
+  }
+  const last = load(K.last, null);
+  let cls='warn', txt;
+  if(!last || !validDate(last)) txt=t('bkNever');
+  else { const n = diffDays(last, todayStr()); if(n>7) txt=t('bkDays',n); else { cls='ok'; txt = n<=0 ? t('bkToday') : t('bkAgo',n); } }
+  return `<div class="bar ${cls}"><span class="t">${txt}</span><button class="btn sm ${cls==='warn'?'pri':''}" data-act="backupMenu">${t('bkNow')}</button></div>`;
+}
+
+/* ========== HOME ========== */
+function homeHTML(){
+  const act = active();
+  const alerts = act.filter(i=>['over','today','soon3','soon'].includes(status(i))).sort((a,b)=>a.due<b.due?-1:1);
+  const over = act.filter(i=>status(i)==='over').length;
+  const soon = act.filter(i=>{const d=daysLeft(i.due); return d>=0 && d<=Math.max(maxRem(),0);}).length;
+  const td = todayStr(), to30 = addDays(td,30);
+  let sum30 = 0; act.forEach(i=>{ sum30 += occ(i, td, to30).length * num(i.cost); if(i.due<td) sum30 += num(i.cost); });
+  const perYear = act.reduce((s,i)=>s+num(i.cost)*(PER_YEAR[i.repeat]||0),0);
+  let h = backupBarHTML();
+  if(alerts.length){
+    h += `<div class="alertbox"><h2>${t('alertsTitle', remDays().join(', '))}</h2>` +
+      alerts.map(i=>{const c=catOf(i.cat); return `<div class="al" data-act="edit" data-id="${i.uid}"><span style="font-size:1.3rem">${esc(c.icon)}</span><span style="flex:1"><b>${esc(i.name)}</b> <span class="small mute">· ${fmtDate(i.due)}${num(i.cost)?' · '+money(i.cost):''}</span></span><span class="badge ${status(i)}">${dueLabel(i)}</span></div>`;}).join('') + `</div>`;
+  }
+  h += `<div class="stats">
+    <div class="stat r"><div class="n">${over}</div><div class="l">${t('stOver')}</div></div>
+    <div class="stat o"><div class="n">${soon}</div><div class="l">${t('stSoon', maxRem()||0)}</div></div>
+    <div class="stat"><div class="n">${money(sum30)}</div><div class="l">${t('st30')}</div></div>
+    <div class="stat"><div class="n">${money(perYear)}</div><div class="l">${t('stYear')}</div></div>
+  </div>`;
+  h += `<div class="toolbar">
+    <input id="q" type="search" placeholder="${t('search')}" value="${esc(state.q)}">
+    <select id="flt">
+      <option value="active" ${state.filter==='active'?'selected':''}>${t('fAll')}</option>
+      <option value="alert" ${state.filter==='alert'?'selected':''}>${t('fAlert')}</option>
+      <option value="done" ${state.filter==='done'?'selected':''}>${t('fDone')}</option>
+    </select>
+    <button class="btn" data-act="calAll">${t('calAll')}</button>
+  </div><div id="list"></div>`;
+  return h;
+}
+function renderList(){
+  const box = document.getElementById('list'); if(!box) return;
+  if(!items.length){ box.innerHTML = `<div class="empty"><div style="font-size:2.6rem">🗂️</div><h3>${t('emptyTitle')}</h3><p>${t('emptyText')}</p><button class="btn pri big" data-act="add">${t('add')}</button></div>`; return; }
+  const q = state.q.trim().toLowerCase();
+  let list = items.filter(i=>{
+    if(q){ const c=catOf(i.cat); if(!(`${i.name} ${i.notes||''} ${c.en} ${c.th}`.toLowerCase().includes(q))) return false; }
+    if(state.filter==='done') return i.done;
+    if(i.done) return false;
+    if(state.filter==='alert') return ['over','today','soon3','soon'].includes(status(i));
+    return true;
+  }).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);
+  if(!list.length){ box.innerHTML = `<div class="empty">—</div>`; return; }
+  const groups = [['gOver',['over']],['gSoon',['today','soon3','soon']],['gMonth',['month']],['gLater',['later']],['gDone',['done']]];
+  box.innerHTML = groups.map(([g,sts])=>{
+    const L = list.filter(i=>sts.includes(status(i))); if(!L.length) return '';
+    return `<div class="grp">${t(g)} (${L.length})</div><div class="list">${L.map(cardHTML).join('')}</div>`;
+  }).join('');
+}
+function cardHTML(i){
+  const c = catOf(i.cat), st = status(i);
+  return `<div class="item st-${st}" data-act="edit" data-id="${i.uid}">
+    <div class="ic">${esc(c.icon)}</div>
+    <div class="bd"><div class="nm">${esc(i.name)}</div>
+      <div class="meta">${esc(catName(c))} · ${t('r_'+i.repeat)}${num(i.cost)?' · '+money(i.cost):''}</div>
+      <div class="du">${fmtDate(i.due)} &nbsp;<span class="badge">${dueLabel(i)}</span></div></div>
+    <div class="acts">${i.done?'':`<button class="btn sm grn" data-act="renew" data-id="${i.uid}">${t('renewed')}</button>`}</div>
+  </div>`;
+}
+
+/* ========== add / edit ========== */
+function repeatOptions(sel){ return REPEAT_KEYS.map(k=>`<option value="${k}" ${k===sel?'selected':''}>${t('r_'+k)}</option>`).join(''); }
+function catOptions(sel){ return S.cats.map(c=>`<option value="${esc(c.id)}" ${c.id===sel?'selected':''}>${esc(c.icon)} ${esc(catName(c))}</option>`).join(''); }
+function openForm(id){
+  const it = id ? items.find(i=>i.uid===id) : null;
+  if(id && !it) return;
+  const v = it || {name:'', cat:S.cats[0].id, due:addDays(todayStr(),30), repeat:'yearly', cost:'', notes:''};
+  let body = '';
+  if(!it) body += `<div class="f"><label>${t('quick')}</label><div class="chips">${TEMPLATES.map((tp,ix)=>`<button class="chip" data-tp="${ix}">${esc(lang==='th'?tp.th:tp.en)}</button>`).join('')}</div></div>`;
+  body += `<div class="f"><label>${t('name')}</label><input id="fName" value="${esc(v.name)}" placeholder="${t('namePh')}"></div>
+    <div class="f2"><div class="f"><label>${t('category')}</label><select id="fCat">${catOptions(v.cat)}</select></div>
+    <div class="f"><label>${t('dueDate')}</label><input id="fDue" type="date" value="${esc(v.due)}"></div></div>
+    <div class="f2"><div class="f"><label>${t('repeat')}</label><select id="fRep">${repeatOptions(v.repeat)}</select></div>
+    <div class="f"><label>${t('cost')} (${esc(S.currency)})</label><input id="fCost" type="number" inputmode="decimal" min="0" step="any" value="${v.cost===''?'':num(v.cost)}"></div></div>
+    <div class="f"><label>${t('notes')}</label><textarea id="fNotes" rows="2" placeholder="${t('notesPh')}">${esc(v.notes||'')}</textarea></div>
+    <div id="fErr" class="errtxt"></div>`;
+  if(it){
+    const hs = pays.filter(p=>p.item===it.uid).sort((a,b)=>a.date<b.date?1:-1);
+    body += `<div class="card" style="margin-top:8px"><h2>${t('history')}</h2><div class="hist">${hs.length? hs.map(p=>`<div class="h"><span>${fmtDate(p.date)}</span><b>${money(p.amount)}</b><button class="btn sm ghost" data-delpay="${p.uid}">🗑️</button></div>`).join('') : `<span class="mute">${t('noHistory')}</span>`}</div></div>
+    <div class="row"><button class="btn sm" id="fCal">${t('cal1')}</button>${it.done?`<button class="btn sm" id="fReact">${t('reactivate')}</button>`:''}<button class="btn sm red" id="fDel">🗑️ ${t('delItem')}</button></div>`;
+  }
+  const m = modal(it?t('editItem'):t('addItem'), body, [
+    {label:t('cancel')},
+    {label:t('save'), cls:'pri', onClick:(el)=>{
+      const name = el.querySelector('#fName').value.trim();
+      const due = el.querySelector('#fDue').value;
+      const err = el.querySelector('#fErr');
+      if(!name){ err.textContent=t('needName'); return true; }
+      if(!validDate(due)){ err.textContent=t('needDate'); return true; }
+      const data = {name, cat:el.querySelector('#fCat').value, due, repeat:el.querySelector('#fRep').value,
+        cost: num(el.querySelector('#fCost').value), notes: el.querySelector('#fNotes').value.trim(), updated:new Date().toISOString()};
+      if(it) Object.assign(it, data); else items.push(Object.assign({uid:uid(), done:false}, data));
+      save(); render(); toast(t('savedAuto'));
+    }}
+  ]);
+  const el = m.el;
+  if(!it){
+    let dueTouched=false; const fDue=el.querySelector('#fDue'), fRep=el.querySelector('#fRep');
+    const autoDue=()=>{ if(!dueTouched && fRep.value!=='none') fDue.value=addRepeat(todayStr(),fRep.value); };
+    fDue.addEventListener('input',()=>{dueTouched=true;});
+    fRep.addEventListener('change',autoDue); el.addEventListener('click',e=>{ if(e.target.closest('[data-tp]')) setTimeout(autoDue,0); });
+    autoDue();
+  }
+  el.querySelectorAll('[data-tp]').forEach(b=>b.addEventListener('click',()=>{
+    const tp = TEMPLATES[+b.dataset.tp];
+    el.querySelector('#fName').value = lang==='th'?tp.th:tp.en;
+    if(S.cats.some(c=>c.id===tp.cat)) el.querySelector('#fCat').value = tp.cat;
+    el.querySelector('#fRep').value = tp.rep;
+    el.querySelectorAll('.chip').forEach(c=>c.classList.remove('on')); b.classList.add('on');
+  }));
+  if(it){
+    el.querySelector('#fDel').addEventListener('click',()=>ask(t('delItemQ',it.name), t('del'), ()=>{
+      tomb('item', it.uid); pays.filter(p=>p.item===it.uid).forEach(p=>tomb('pay', p.uid)); items = items.filter(i=>i.uid!==it.uid); pays = pays.filter(p=>p.item!==it.uid);
+      save(); closeAllModals(); render(); toast(t('deleted'));
+    }, true));
+    el.querySelector('#fCal').addEventListener('click',()=>calendarDialog([it]));
+    const r = el.querySelector('#fReact'); if(r) r.addEventListener('click',()=>{ it.done=false; it.updated=new Date().toISOString(); save(); closeAllModals(); render(); toast(t('reactivated')); });
+    el.querySelectorAll('[data-delpay]').forEach(b=>b.addEventListener('click',()=>ask(t('delPayQ'), t('del'), ()=>{
+      tomb('pay', b.dataset.delpay); pays = pays.filter(p=>p.uid!==b.dataset.delpay); save(); closeAllModals(); render(); openForm(it.uid); toast(t('deleted'));
+    }, true)));
+  }
+}
+
+/* ========== renew ========== */
+function openRenew(id){
+  const it = items.find(i=>i.uid===id); if(!it) return;
+  const td = todayStr();
+  let next = '';
+  if(it.repeat!=='none') next = addRepeat(td, it.repeat);
+  const body = `<p><b>${esc(catOf(it.cat).icon)} ${esc(it.name)}</b><br><span class="mute small">${fmtDate(it.due)} · ${t('r_'+it.repeat)}</span></p>
+    <div class="f2"><div class="f"><label>${t('paidOn')}</label><input id="rDate" type="date" value="${td}"></div>
+    <div class="f"><label>${t('amountPaid')} (${esc(S.currency)})</label><input id="rAmt" type="number" inputmode="decimal" min="0" step="any" value="${num(it.cost)||''}"></div></div>
+    <div class="f"><label>${it.repeat==='none'?t('nextDueOnce'):t('nextDue')}</label><input id="rNext" type="date" value="${next}"></div>
+    <div class="f"><label style="font-weight:400"><input type="checkbox" id="rUpd" checked style="width:auto"> ${t('updEst')}</label></div>
+    <div id="rErr" class="errtxt"></div>`;
+  const rm = modal(t('renewTitle'), body, [{label:t('cancel')}, {label:t('saveRenew'), cls:'grn', onClick:(el)=>{
+    const d = el.querySelector('#rDate').value, nx = el.querySelector('#rNext').value, amt = num(el.querySelector('#rAmt').value);
+    if(!validDate(d)){ el.querySelector('#rErr').textContent=t('needDate'); return true; }
+    if(nx && !validDate(nx)){ el.querySelector('#rErr').textContent=t('needDate'); return true; }
+    if(it.repeat!=='none' && !nx){ el.querySelector('#rErr').textContent=t('needDate'); return true; }
+    pays.push({uid:uid(), item:it.uid, itemName:it.name, date:d, amount:amt, period:it.due, updated:new Date().toISOString()});
+    if(el.querySelector('#rUpd').checked && amt) it.cost = amt;
+    if(nx){ it.due = nx; it.done=false; toast(t('renewedToast')); } else { it.done = true; toast(t('finishedToast')); }
+    it.updated = new Date().toISOString();
+    save(); render();
+  }}]);
+  if(it.repeat!=='none'){
+    const rD=rm.el.querySelector('#rDate'), rN=rm.el.querySelector('#rNext'); let touched=false;
+    rN.addEventListener('input',()=>{touched=true;});
+    rD.addEventListener('input',()=>{ if(!touched && validDate(rD.value)) rN.value=addRepeat(rD.value,it.repeat); });
+  }
+}
+
+/* ========== occurrences & costs ========== */
+function occ(it, from, to){
+  const out=[]; if(it.done || !validDate(it.due)) return out;
+  let d = it.due, g=0;
+  while(d<=to && g<800){ if(d>=from) out.push(d); if(it.repeat==='none') break; const n=addRepeat(d,it.repeat); if(n===d) break; d=n; g++; }
+  return out;
+}
+function barsHTML(rows){
+  const mx = Math.max(...rows.map(r=>r.v), 0);
+  if(!mx) return `<p class="mute">${t('cNone')}</p>`;
+  return `<div class="bars">${rows.map(r=>`<div class="b"><span>${r.l}</span><div class="tr"><div class="fl" style="width:${(r.v/mx*100).toFixed(1)}%"></div></div><span class="v">${money(r.v)}</span></div>`).join('')}</div>`;
+}
+function costsHTML(){
+  const act = active(), td = todayStr(), to30 = addDays(td,30), now = new Date(), yr = now.getFullYear();
+  const perYear = act.reduce((s,i)=>s+num(i.cost)*(PER_YEAR[i.repeat]||0),0);
+  let sum30=0, overSum=0;
+  act.forEach(i=>{ sum30 += occ(i,td,to30).length*num(i.cost); if(i.due<td) overSum += num(i.cost); });
+  const paidYear = pays.filter(p=>String(p.date).startsWith(yr+'-')).reduce((s,p)=>s+num(p.amount),0);
+  const months=[];
+  for(let k=0;k<12;k++){
+    const a = new Date(now.getFullYear(), now.getMonth()+k, 1), b = new Date(a.getFullYear(), a.getMonth()+1, 0);
+    const from = k===0 ? td : ymd(a), to = ymd(b);
+    let v=0; act.forEach(i=>{ v += occ(i,from,to).length*num(i.cost); });
+    months.push({l:fmtMonth(a.getFullYear(),a.getMonth()), v});
+  }
+  const byCat = S.cats.map(c=>({l:`${esc(c.icon)} ${esc(catName(c))}`, v:act.filter(i=>i.cat===c.id).reduce((s,i)=>s+num(i.cost)*(PER_YEAR[i.repeat]||0),0)})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
+  const recent = [...pays].sort((a,b)=>a.date<b.date?1:-1).slice(0,15);
+  return `<div class="stats">
+    <div class="stat"><div class="n">${money(perYear)}</div><div class="l">${t('cYear')}</div></div>
+    <div class="stat"><div class="n">${money(perYear/12)}</div><div class="l">${t('cMonth')}</div></div>
+    <div class="stat o"><div class="n">${money(sum30)}</div><div class="l">${t('c30')}</div></div>
+    <div class="stat r"><div class="n">${money(overSum)}</div><div class="l">${t('cOver')}</div></div>
+    <div class="stat"><div class="n">${money(paidYear)}</div><div class="l">${t('cPaid',yr)}</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>${t('cByMonth')}</h2>${barsHTML(months)}</div>
+    <div class="card"><h2>${t('cByCat')}</h2>${barsHTML(byCat)}</div>
+  </div>
+  <div class="card"><h2>${t('cRecent')}</h2><div class="hist">${recent.length?recent.map(p=>{const it=items.find(i=>i.uid===p.item); return `<div class="h"><span>${fmtDate(p.date)}</span><span style="flex:1">${esc(it?it.name:p.itemName||'')}</span><b>${money(p.amount)}</b></div>`;}).join(''):`<span class="mute">${t('cNone')}</span>`}</div></div>
+  <p class="small mute">${t('cNote')}</p>`;
+}
+
+/* ========== CSV / backup ========== */
+const COLS = ['record_type','uid','item_uid','name','category_id','category_en','category_th','due_date','repeat','est_cost','notes','done','pay_date','amount','updated_at'];
+function csvEsc(v){ v = v==null ? '' : String(v); return /[",\n\r]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+function buildCSV(){
+  const rows=[COLS.join(',')];
+  items.forEach(i=>{ const c=catOf(i.cat); rows.push(['item',i.uid,'',i.name,i.cat,c.en,c.th,i.due,i.repeat,num(i.cost),i.notes||'',i.done?'yes':'no','','',i.updated||''].map(csvEsc).join(',')); });
+  pays.forEach(p=>{ const it=items.find(i=>i.uid===p.item); rows.push(['payment',p.uid,p.item,it?it.name:(p.itemName||''),it?it.cat:'','','',p.period||'','','','','',p.date,num(p.amount),p.updated||''].map(csvEsc).join(',')); });
+  return '\uFEFF'+rows.join('\r\n');
+}
+function buildSettings(){ return JSON.stringify({app:APP, kind:'settings', version:1, saved:todayStr(), settings:S}, null, 2); }
+function backupFiles(){
+  const d = todayStr();
+  return [new File([buildCSV()], `${APP}_data_${d}.csv`, {type:'text/csv'}),
+          new File([buildSettings()], `${APP}_settings_${d}.json`, {type:'application/json'})];
+}
+function downloadFiles(files){
+  files.forEach((f,ix)=>setTimeout(()=>{
+    const a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=f.name;
+    document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1500);
+  }, ix*400));
+}
+function markBackup(){ setLS(K.last, todayStr()); }
+async function shareFiles(files, title, text){
+  // returns 'ok' | 'cancel' | 'unsupported' | 'error'
+  if(!(navigator.canShare && navigator.share)) return 'unsupported';
+  try{ if(!navigator.canShare({files})) return 'unsupported'; }catch(e){ return 'unsupported'; }
+  try{ await navigator.share({files, title, text}); return 'ok'; }
+  catch(e){ return e && e.name==='AbortError' ? 'cancel' : 'error'; }
+}
+async function doBackup(mode, after){
+  const files = backupFiles();
+  if(mode==='download'){ downloadFiles(files); markBackup(); toast(t('bkDone')); render(); if(after) after(); return; }
+  const r = await shareFiles(files, t('appTitle'), t('emailText'));
+  if(r==='ok'){ markBackup(); toast(t('bkDone')); render(); if(after) after(); }
+  else if(r==='unsupported'){ modal('📧', `<p>${t('bkNoShare')}</p>`, [{label:t('cancel')},{label:t('bkDownload'),cls:'pri',onClick:()=>{ doBackup('download', after); }}]); }
+  else if(r==='error'){ modal('⚠️', `<p>${t('bkFail')}</p>`, [{label:t('cancel')},{label:t('bkDownload'),cls:'pri',onClick:()=>{ doBackup('download', after); }}]); }
+}
+function backupMenu(after, title, txt){
+  modal(title||t('bkChoose'), `<p>${txt||t('bkChooseTxt')}</p>`, [
+    {label:t('cancel')},
+    {label:t('bkDownload'), onClick:()=>{ doBackup('download', after); }},
+    {label:t('bkEmail'), cls:'pri', onClick:()=>{ doBackup('share', after); }}
+  ]);
+}
+
+/* ========== restore ========== */
+function parseCSV(text){
+  const rows=[]; let row=[], f='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){ row.push(f); f=''; }
+    else if(c==='\n'){ row.push(f); rows.push(row); row=[]; f=''; }
+    else if(c==='\r'){ /* skip */ }
+    else f+=c;
+  }
+  if(f!=='' || row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+function itemKey(i){ return 'h_'+hash([i.name,i.due,i.cat].join('|')); }
+function payKey(p){ return 'h_'+hash([p.item,p.date,num(p.amount)].join('|')); }
+function readCSVData(text){
+  const rows = parseCSV(text.replace(/^\uFEFF/,''));
+  if(rows.length<1) return null;
+  const head = rows[0].map(h=>h.trim().toLowerCase());
+  const ix = n=>head.indexOf(n);
+  if(ix('name')<0 || (ix('due_date')<0 && ix('pay_date')<0)) return null;
+  const g = (r,n)=>{ const k=ix(n); return k<0 ? '' : (r[k]??'').trim(); };
+  const fi=[], fp=[], newCats=[]; let bad=0;
+  rows.slice(1).forEach(r=>{
+    const type = (g(r,'record_type')||'item').toLowerCase();
+    if(type==='payment'){
+      const p = {uid:g(r,'uid'), item:g(r,'item_uid'), itemName:g(r,'name'), date:g(r,'pay_date'), amount:num(g(r,'amount')), period:g(r,'due_date'), updated:g(r,'updated_at')};
+      if(!validDate(p.date)){ bad++; return; }
+      if(!p.uid) p.uid = payKey(p);
+      fp.push(p);
+    } else {
+      let cat = g(r,'category_id') || 'other';
+      const it = {uid:g(r,'uid'), name:g(r,'name'), cat, due:g(r,'due_date'), repeat:REPEAT_KEYS.includes(g(r,'repeat'))?g(r,'repeat'):'none',
+        cost:num(g(r,'est_cost')), notes:g(r,'notes'), done:/^(yes|true|1)$/i.test(g(r,'done')), updated:g(r,'updated_at')};
+      if(!it.name || !validDate(it.due)){ bad++; return; }
+      if(!it.uid) it.uid = itemKey(it);
+      if(!S.cats.some(c=>c.id===cat) && !newCats.some(c=>c.id===cat)) newCats.push({id:cat, icon:'📌', en:g(r,'category_en')||cat, th:g(r,'category_th')||g(r,'category_en')||cat});
+      fi.push(it);
+    }
+  });
+  if(!fi.length && !fp.length && !bad) return null;
+  return {fi, fp, bad, newCats};
+}
+function restoreCSV(text){
+  const d = readCSVData(text);
+  if(!d){ modal('⚠️', `<p>${t('rsBadFile')}</p>`); return; }
+  const haveI = new Set(items.map(i=>i.uid)), haveIK = new Set(items.map(itemKey));
+  const haveP = new Set(pays.map(p=>p.uid)), havePK = new Set(pays.map(payKey));
+  const seen = new Set();
+  const newI = d.fi.filter(i=>{ const k=itemKey(i); if(haveI.has(i.uid)||haveIK.has(k)||seen.has(i.uid)||seen.has(k)) return false; seen.add(i.uid); seen.add(k); return true; });
+  const newP = d.fp.filter(p=>{ const k=payKey(p); if(haveP.has(p.uid)||havePK.has(k)||seen.has(p.uid)||seen.has(k)) return false; seen.add(p.uid); seen.add(k); return true; });
+  const total = d.fi.length + d.fp.length, nNew = newI.length + newP.length;
+  const body = `<table class="sumtbl">
+    <tr><td>${t('rsInFile')}</td><td>${d.fi.length}</td></tr>
+    <tr><td>${t('rsPaysInFile')}</td><td>${d.fp.length}</td></tr>
+    <tr><td>${t('rsInApp')}</td><td>${items.length}</td></tr>
+    <tr><td>${t('rsNew')}</td><td style="color:var(--grn)">${nNew}</td></tr>
+    <tr><td>${t('rsDup')}</td><td>${total-nNew}</td></tr>
+    ${d.bad?`<tr><td>${t('rsBad')}</td><td style="color:var(--red)">${d.bad}</td></tr>`:''}
+  </table>`;
+  const addCats = ()=>{ d.newCats.forEach(c=>{ if(!S.cats.some(x=>x.id===c.id)) S.cats.push(c); }); };
+  modal(t('rsTitle'), body, [
+    {label:t('cancel')},
+    {label:t('rsReplace'), cls:'red', onClick:()=>{
+      ask(t('rsReplaceQ'), t('rsReplaceBtn'), ()=>{
+        downloadFiles(backupFiles()); markBackup();
+        addCats();
+        const si=new Set(), sp=new Set(), ts=nowISO();
+        const ni = d.fi.filter(i=>!si.has(i.uid) && si.add(i.uid)), np = d.fp.filter(p=>!sp.has(p.uid) && sp.add(p.uid));
+        items.forEach(i=>{ if(!si.has(i.uid)) tomb('item', i.uid); }); pays.forEach(p=>{ if(!sp.has(p.uid)) tomb('pay', p.uid); });
+        ni.forEach(i=>i.updated=ts); np.forEach(p=>p.updated=ts);
+        dels = dels.filter(x=>!(si.has(x.uid)||sp.has(x.uid)));
+        items = ni; pays = np;
+        save(); render(); toast(t('rsReplaced'));
+      }, true);
+    }},
+    {label:t('rsMerge'), cls:'pri', onClick:()=>{
+      if(!nNew){ toast(t('rsNothing')); return; }
+      addCats(); const ts=nowISO(), nu=new Set(); newI.forEach(i=>{i.updated=ts;nu.add(i.uid);}); newP.forEach(p=>{p.updated=ts;nu.add(p.uid);}); dels=dels.filter(x=>!nu.has(x.uid)); items.push(...newI); pays.push(...newP); save(); render(); toast(t('rsDone', nNew));
+    }}
+  ]);
+}
+function restoreSettings(text){
+  let o; try{ o = JSON.parse(text.replace(/^\uFEFF/,'')); }catch(e){ o=null; }
+  if(!o || o.app!==APP || !o.settings || !Array.isArray(o.settings.cats)){ modal('⚠️', `<p>${t('rsBadFile')}</p>`); return; }
+  const fs = o.settings;
+  const newCats = fs.cats.filter(c=>c && c.id && !S.cats.some(x=>x.id===c.id));
+  const days = Array.isArray(fs.reminderDays) ? fs.reminderDays.filter(n=>Number.isInteger(n)&&n>0&&n<=365) : S.reminderDays;
+  modal(t('rsSetTitle'), `<p>${esc(t('rsSetTxt', fs.cats.length, newCats.length, days.join(', ')||'-'))}</p>`, [
+    {label:t('cancel')},
+    {label:t('rsSetApply'), cls:'pri', onClick:()=>{
+      newCats.forEach(c=>S.cats.push({id:String(c.id), icon:String(c.icon||'📌'), en:String(c.en||c.id), th:String(c.th||c.en||c.id)}));
+      S.reminderDays = days; if(typeof fs.currency==='string' && fs.currency.trim()) S.currency = fs.currency.trim().slice(0,5);
+      save(); render(); toast(t('rsSetDone'));
+    }}
+  ]);
+}
+document.getElementById('fileIn').addEventListener('change', e=>{
+  const f = e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    const txt = String(rd.result||'');
+    if(/\.json$/i.test(f.name) || /^\uFEFF?\s*\{/.test(txt)) restoreSettings(txt); else restoreCSV(txt);
+  };
+  rd.onerror = ()=>modal('⚠️', `<p>${t('rsBadFile')}</p>`);
+  rd.readAsText(f);
+});
+
+/* ========== calendar (.ics) ========== */
+function icsEsc(s){ return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'); }
+function icsFold(line){
+  const enc = new TextEncoder(); let out='', cur='', bytes=0;
+  for(const ch of line){ const b = enc.encode(ch).length; if(bytes+b>73){ out+=cur+'\r\n '; cur=''; bytes=1; } cur+=ch; bytes+=b; }
+  return out+cur;
+}
+function buildICS(list){
+  const stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Renewal Reminder//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  list.forEach(i=>{
+    const c = catOf(i.cat);
+    const title = `${c.icon} ${i.name}${num(i.cost)?' ('+money(i.cost)+')':''}`;
+    const desc = [catName(c), t('r_'+i.repeat), i.notes||''].filter(Boolean).join('\n');
+    L.push('BEGIN:VEVENT', 'UID:'+i.uid+'@'+APP, 'DTSTAMP:'+stamp,
+      'DTSTART;VALUE=DATE:'+i.due.replace(/-/g,''), 'DTEND;VALUE=DATE:'+addDays(i.due,1).replace(/-/g,''),
+      'SUMMARY:'+icsEsc(title), 'DESCRIPTION:'+icsEsc(desc), 'TRANSP:TRANSPARENT');
+    if(RRULE[i.repeat]) L.push('RRULE:'+RRULE[i.repeat]);
+    remDays().forEach(d=>{ L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(`${i.name} — ${t('left',d)}`),'TRIGGER:-P'+(d-1)+'DT15H','END:VALARM'); });
+    L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(`${i.name} — ${t('dueToday')}`),'TRIGGER:PT9H','END:VALARM','END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.map(icsFold).join('\r\n');
+}
+function calendarDialog(list){
+  list = list.filter(i=>!i.done && validDate(i.due));
+  if(!list.length){ modal('📅', `<p>${t('calNone')}</p>`); return; }
+  const name = list.length===1 ? `${APP}_${list[0].due}.ics` : `${APP}_all_${todayStr()}.ics`;
+  const mk = ()=>new File([buildICS(list)], name, {type:'text/calendar'});
+  modal(t('calTitle'), `<p>${t('calTxt')}</p><p class="small mute">${t('calNote')}</p><p class="small"><b>${list.length}</b> × ${list.slice(0,4).map(i=>esc(i.name)).join(', ')}${list.length>4?' …':''}</p>`, [
+    {label:t('cancel')},
+    {label:t('calDl'), onClick:()=>{ downloadFiles([mk()]); }},
+    {label:t('calShare'), cls:'pri', onClick:async ()=>{
+      const r = await shareFiles([mk()], t('calTitle'), '');
+      if(r==='unsupported' || r==='error') downloadFiles([mk()]);
+    }}
+  ]);
+}
+
+/* ========== SETTINGS ========== */
+function settingsHTML(){
+  let h = `<div class="subtabs"><button data-act="sub" data-sub="backup" class="${state.sub==='backup'?'on':''}">${t('sBackup')}</button><button data-act="sub" data-sub="app" class="${state.sub==='app'?'on':''}">${t('sApp')}</button></div>`;
+  if(state.sub==='backup'){
+    h += backupBarHTML() + sheetCardHTML() + `
+    <div class="card"><h2>${t('sBkTitle')}</h2><p class="small mute">${t('sBkTxt')}</p>
+      <div class="row"><button class="btn pri" data-act="bkShare">${t('bkEmail')}</button><button class="btn" data-act="bkDl">${t('bkDownload')}</button></div></div>
+    <div class="card"><h2>${t('sRsTitle')}</h2><p class="small mute">${t('sRsTxt')}</p>
+      <button class="btn" data-act="upload">${t('sUpload')}</button></div>
+    <div class="card"><h2>${t('sCalTitle')}</h2><p class="small mute">${t('sCalTxt')}</p>
+      <button class="btn" data-act="calAll">${t('calAll')}</button></div>
+    <p class="small mute">📱 ${t('sTip')}</p>`;
+  } else {
+    h += `<div class="card"><h2>${t('sRemTitle')}</h2><p class="small mute">${t('sRemHint')}</p>
+      <div class="chips">${DAY_CHOICES.map(d=>`<button class="chip ${S.reminderDays.includes(d)?'on':''}" data-act="remDay" data-d="${d}">${d}</button>`).join('')}</div></div>
+    <div class="card"><h2>${t('sCurTitle')}</h2><input id="curIn" value="${esc(S.currency)}" maxlength="5" style="width:100px;border:1px solid #cdd5de;border-radius:8px;padding:8px"></div>
+    <div class="card"><h2>${t('sCatTitle')}</h2><p class="small mute">${t('sCatHint')}</p>
+      <table class="cattbl">${S.cats.map((c,ix)=>`<tr><td class="icn"><input data-cat="${ix}" data-f="icon" value="${esc(c.icon)}" maxlength="4" style="text-align:center"></td><td><input data-cat="${ix}" data-f="en" value="${esc(c.en)}"></td><td><input data-cat="${ix}" data-f="th" value="${esc(c.th)}"></td><td class="del"><button class="btn sm ghost" data-act="delCat" data-ix="${ix}">🗑️</button></td></tr>`).join('')}</table>
+      <button class="btn sm" data-act="addCat" style="margin-top:8px">${t('addCat')}</button></div>
+    <div style="margin-top:24px"><button class="btn red" data-act="reset">${t('reset')}</button></div>`;
+  }
+  return h;
+}
+function enterAppSettings(){
+  const si=syncInfo(); if(state.gateOK || load(K.last,null)===todayStr() || (sheetUrl() && si.ok && si.at && ymd(new Date(si.at))===todayStr())){ state.gateOK=true; go('settings','app'); return; }
+  backupMenu(()=>{ state.gateOK=true; go('settings','app'); }, t('gateTitle'), t('gateTxt'));
+}
+
+/* ========== HELP ========== */
+const HELP = {
+en:[
+ ['h1','1. Add something to remember','home',`<ol>
+  <li>On <b>Home</b>, tap <b>+ Add</b> (bottom-right).</li>
+  <li>Tap a <b>Quick pick</b> (e.g. “Car tax”) to fill the form, or type your own name.</li>
+  <li>Choose how often it <b>repeats</b> — the due date fills in as today + that period (change it if you already know the real date) — and check the <b>due / expiry date</b> (week, month, 3 or 6 months, year, 2/5/10 years, or one time).</li>
+  <li>Type the <b>estimated cost</b> (can be 0) and notes, then tap <b>Save</b>.</li></ol>
+  <p>➜ The item appears on Home, sorted by the nearest date.</p>`],
+ ['h2','2. Read the Home page','home',`<ul>
+  <li><b>🔔 Reminder box</b> at the top lists items within your reminder days (default 7, 5, 3 days) and overdue ones.</li>
+  <li>Colours: <span class="badge over">red</span> overdue/today, <span class="badge soon3">orange</span> 3 days or less, <span class="badge soon">yellow</span> within the reminder window.</li>
+  <li><b>Search</b> box and the list filter (all / needs attention / finished).</li>
+  <li><b>⌂</b> (top left, only if you use the All-apps page) goes back to all your apps.</li>
+  <li>Tap an item to <b>edit</b> it, see its payment history, add it to the calendar, or delete it.</li></ul>`],
+ ['h3','3. When you have renewed or paid','home',`<ol>
+  <li>Tap the green <b>✓ Renewed</b> button on the item.</li>
+  <li>Check the date paid and the amount. The <b>next due date</b> is counted from the day you paid (e.g. paid today + 1 year). Change the paid date and it follows; you can also type your own date.</li>
+  <li>Tap <b>Save</b>.</li></ol>
+  <p>➜ The payment is recorded on the Costs page and the item moves to its next date. For one-time items (passport, ID card) type the new expiry date, or leave it blank to finish the item.</p>`],
+ ['h4','4. Getting alerts on your phone (important)','settings',`<p><b>Why:</b> this app is a web page — like a paper notebook, it can show warnings when you open it, but it cannot ring your phone when it is closed.</p>
+  <p><b>Fix:</b> put your items into your phone’s calendar. The calendar <i>can</i> ring.</p><ol>
+  <li>Tap <b>📅 Add all to calendar</b> (Home or Settings → Backup), or <b>📅 Add to calendar</b> inside one item.</li>
+  <li>Tap <b>📤 Open / share</b> → choose <b>Calendar</b> (or open the downloaded .ics file).</li>
+  <li>Tap <b>Add</b>.</li></ol>
+  <p>➜ Your calendar will alert you at 9:00 am, 7, 5 and 3 days before (your reminder days) and on the due day. Repeating items repeat in the calendar too.</p>
+  <p class="small mute">If you change a date later, delete the old event in the calendar and add it again.</p>`],
+ ['h5','5. Costs page','costs',`<ul>
+  <li><b>Estimated per year</b> and <b>average per month</b> — how much to set aside.</li>
+  <li><b>Next 30 days</b>, <b>overdue</b>, and what you <b>actually paid</b> this year.</li>
+  <li>Bars show which months will be expensive, and which categories cost the most.</li></ul>`],
+ ['h6','6. Back up and restore','settings',`<ul>
+  <li><b>📧 Send to email</b>: opens the share menu with the files attached — choose Gmail/Mail, type your own email, send. Best on iPhone/iPad.</li>
+  <li><b>⬇ Download</b>: saves the 2 files to the device.</li>
+  <li>Back up about <b>once a week</b>. The bar on Home turns orange after 7 days.</li>
+  <li><b>📂 Upload backup file</b>: you see a summary first. <b>Merge</b> adds only new records — nothing you have is deleted, and uploading the same file twice adds nothing.</li>
+  <li>Restore on iPad from email: press and hold the attachment → Save to Files → back in the app tap Upload → pick the file in Files.</li>
+  <li>New phone: upload the settings file (.json) first, then the CSV.</li></ul>`],
+ ['h6b','6b. Google Sheet (automatic backup, recommended)','settings',`<ul>
+  <li>Settings → Backup → <b>☁️ Keep your data in Google Sheet</b>: follow the 7 steps once. Each person uses their own Google account and Sheet.</li>
+  <li>After that, every change is sent by itself. The bar on Home shows “Synced with Google Sheet: today 09:15”.</li>
+  <li>Another device: tap <b>📋 Copy link for another device</b>, open the app there and paste it in step 7 — both devices then show the same list.</li>
+  <li>Never share the /exec link. If something goes wrong, see “Not working? Try this” on the same page.</li></ul>`],
+ ['h7','7. App settings','settings',`<ul>
+  <li>You will be asked to back up first (once per day).</li>
+  <li><b>Remind me</b>: tap the day numbers to choose when to be reminded (e.g. 30, 7, 5, 3).</li>
+  <li><b>Currency</b> and <b>categories</b> (icon, English, Thai) — changes save by themselves.</li>
+  <li><b>↺ Reset to default</b>: brings back the original settings; your items stay.</li></ul>`],
+ ['h8','8. Questions','help',`<ul>
+  <li><b>Where is my data?</b> In this browser on this device — and in your own Google Sheet if you connected one. Nobody else can see it.</li>
+  <li><b>iPhone/iPad:</b> in Safari tap Share → “Add to Home Screen”, then always open from that icon. Safari may delete data of websites you rarely visit.</li>
+  <li><b>Will restoring delete my list?</b> No. Merge only adds new items. “Replace everything” is a separate choice and downloads a backup first.</li>
+  <li><b>Monthly bill on the 31st?</b> In short months it moves to the last day; check the next date when you tap ✓ Renewed.</li></ul>`]
+],
+th:[
+ ['h1','1. เพิ่มเรื่องที่ต้องจำ','home',`<ol>
+  <li>ที่ <b>หน้าแรก</b> กดปุ่ม <b>+ เพิ่ม</b> (มุมขวาล่าง)</li>
+  <li>กด <b>เลือกด่วน</b> (เช่น “ต่อภาษีรถ”) แอพจะกรอกให้ หรือพิมพ์ชื่อเอง</li>
+  <li>เลือก <b>ทำซ้ำทุก</b> (สัปดาห์ เดือน 3 เดือน 6 เดือน ปี 2/5/10 ปี หรือครั้งเดียว) แอพจะใส่ <b>วันครบกำหนด</b> = วันนี้ + ช่วงเวลานั้นให้ ถ้ารู้วันจริงอยู่แล้วก็แก้ได้</li>
+  <li>ใส่ <b>ค่าใช้จ่ายโดยประมาณ</b> (ใส่ 0 ได้) และหมายเหตุ แล้วกด <b>บันทึก</b></li></ol>
+  <p>➜ รายการจะขึ้นที่หน้าแรก เรียงจากวันที่ใกล้ที่สุด</p>`],
+ ['h2','2. อ่านหน้าแรก','home',`<ul>
+  <li><b>กล่อง 🔔</b> ด้านบน แสดงรายการที่อยู่ในช่วงเตือน (ค่าเริ่มต้น 7, 5, 3 วัน) และที่เลยกำหนด</li>
+  <li>สี: <span class="badge over">แดง</span> เลยกำหนด/วันนี้ <span class="badge soon3">ส้ม</span> เหลือไม่เกิน 3 วัน <span class="badge soon">เหลือง</span> อยู่ในช่วงเตือน</li>
+  <li>มี <b>ช่องค้นหา</b> และตัวกรอง (ทั้งหมด / ต้องรีบจัดการ / จบแล้ว)</li>
+  <li><b>⌂</b> (มุมซ้ายบน ขึ้นเฉพาะเมื่อใช้หน้ารวมแอพ) กลับไปหน้ารวมแอพ</li>
+  <li>แตะที่รายการเพื่อ <b>แก้ไข</b> ดูประวัติการจ่าย ใส่ปฏิทิน หรือลบ</li></ul>`],
+ ['h3','3. เมื่อไปต่ออายุ / จ่ายแล้ว','home',`<ol>
+  <li>กดปุ่มเขียว <b>✓ ต่อแล้ว</b> ที่รายการ</li>
+  <li>ตรวจวันที่จ่ายและยอดเงิน <b>วันครบกำหนดครั้งถัดไป</b> นับจากวันที่จ่าย (เช่น จ่ายวันนี้ + 1 ปี) เปลี่ยนวันที่จ่ายแล้ววันถัดไปเปลี่ยนตาม หรือพิมพ์วันที่เองก็ได้</li>
+  <li>กด <b>บันทึก</b></li></ol>
+  <p>➜ ยอดที่จ่ายไปจะไปอยู่ในหน้าค่าใช้จ่าย และรายการเลื่อนไปวันครบกำหนดถัดไป ถ้าเป็นรายการครั้งเดียว (พาสปอร์ต บัตรประชาชน) ให้ใส่วันหมดอายุใหม่ หรือเว้นว่างเพื่อจบรายการ</p>`],
+ ['h4','4. ให้มือถือเด้งเตือน (สำคัญ)','settings',`<p><b>ทำไม:</b> แอพนี้เป็นหน้าเว็บ เหมือนสมุดจด — เปิดดูแล้วเห็นคำเตือน แต่ถ้าปิดอยู่จะส่งเสียงเตือนเองไม่ได้</p>
+  <p><b>วิธีแก้:</b> ส่งรายการเข้าปฏิทินในมือถือ ปฏิทิน <i>เด้งเตือนได้</i></p><ol>
+  <li>กด <b>📅 ใส่ปฏิทินทั้งหมด</b> (หน้าแรก หรือ ตั้งค่า → สำรองข้อมูล) หรือ <b>📅 ใส่ปฏิทิน</b> ในแต่ละรายการ</li>
+  <li>กด <b>📤 เปิด / แชร์</b> → เลือก <b>ปฏิทิน</b> (หรือเปิดไฟล์ .ics ที่ดาวน์โหลดมา)</li>
+  <li>กด <b>เพิ่ม</b></li></ol>
+  <p>➜ ปฏิทินจะเตือนตอน 9 โมงเช้า ก่อน 7, 5, 3 วัน (ตามวันเตือนที่ตั้ง) และในวันครบกำหนด รายการที่วนซ้ำจะวนซ้ำในปฏิทินด้วย</p>
+  <p class="small mute">ถ้าเปลี่ยนวันทีหลัง ให้ลบนัดเดิมในปฏิทินแล้วใส่ใหม่</p>`],
+ ['h5','5. หน้าค่าใช้จ่าย','costs',`<ul>
+  <li><b>ประมาณการต่อปี</b> และ <b>ควรกันเงินไว้เดือนละ</b> — รู้ว่าต้องเก็บเงินเท่าไร</li>
+  <li><b>ต้องจ่ายใน 30 วันนี้</b>, <b>เลยกำหนด</b>, และ <b>จ่ายจริง</b> ในปีนี้</li>
+  <li>แถบกราฟบอกว่าเดือนไหนต้องจ่ายเยอะ และหมวดไหนแพงสุด</li></ul>`],
+ ['h6','6. สำรองและกู้คืนข้อมูล','settings',`<ul>
+  <li><b>📧 ส่งเข้าอีเมล</b>: เปิดเมนูแชร์พร้อมแนบไฟล์ให้ เลือก Gmail/Mail ใส่อีเมลตัวเอง กดส่ง (เหมาะกับ iPhone/iPad)</li>
+  <li><b>⬇ ดาวน์โหลดลงเครื่อง</b>: บันทึก 2 ไฟล์ลงเครื่อง</li>
+  <li>ควรสำรอง <b>สัปดาห์ละครั้ง</b> แถบที่หน้าแรกจะเป็นสีส้มเมื่อเกิน 7 วัน</li>
+  <li><b>📂 อัปโหลดไฟล์สำรอง</b>: แอพสรุปให้ดูก่อน กด <b>รวม</b> = เพิ่มเฉพาะรายการใหม่ ข้อมูลเดิมไม่หาย อัปโหลดไฟล์เดิมซ้ำก็ไม่เบิ้ล</li>
+  <li>กู้คืนจากอีเมลบน iPad: กดค้างที่ไฟล์แนบ → บันทึกไปยังไฟล์ → กลับมาที่แอพ กดอัปโหลด → เลือกไฟล์ในแอพ Files</li>
+  <li>ย้ายเครื่อง: อัปโหลดไฟล์ตั้งค่า (.json) ก่อน แล้วค่อยอัปโหลด CSV</li></ul>`],
+ ['h6b','6ก. Google Sheet (สำรองอัตโนมัติ แนะนำ)','settings',`<ul>
+  <li>ตั้งค่า → สำรองข้อมูล → <b>☁️ เก็บข้อมูลไว้ใน Google Sheet</b>: ทำตาม 7 ขั้นครั้งเดียว แต่ละคนใช้บัญชี Google และ Sheet ของตัวเอง</li>
+  <li>หลังจากนั้นทุกการแก้ไขจะส่งไปเอง แถบที่หน้าแรกจะบอก “ซิงก์กับ Google Sheet: วันนี้ 09:15”</li>
+  <li>ใช้อีกเครื่อง: กด <b>📋 คัดลอกลิงก์ไปใช้เครื่องอื่น</b> แล้วเปิดแอพในเครื่องนั้น วางลิงก์ในขั้นที่ 7 ทั้งสองเครื่องจะเห็นรายการเดียวกัน</li>
+  <li>อย่าแชร์ลิงก์ /exec ให้ใคร ถ้ามีปัญหา ดู “ทำไม่ผ่าน ทำยังไง?” ในหน้าเดียวกัน</li></ul>`],
+ ['h7','7. ตั้งค่าแอพ','settings',`<ul>
+  <li>แอพจะให้สำรองข้อมูลก่อนเข้า (วันละครั้ง)</li>
+  <li><b>เตือนล่วงหน้ากี่วัน</b>: แตะตัวเลขเพื่อเลือก (เช่น 30, 7, 5, 3)</li>
+  <li><b>สัญลักษณ์เงิน</b> และ <b>หมวด</b> (ไอคอน ชื่ออังกฤษ ชื่อไทย) แก้แล้วบันทึกเอง</li>
+  <li><b>↺ กลับเป็นค่าเริ่มต้น</b>: คืนค่าตั้งค่าเดิม รายการของคุณยังอยู่ครบ</li></ul>`],
+ ['h8','8. คำถามที่พบบ่อย','help',`<ul>
+  <li><b>ข้อมูลเก็บที่ไหน?</b> ในเบราว์เซอร์ของเครื่องนี้ และใน Google Sheet ของคุณเองถ้าเชื่อมไว้ คนอื่นมองไม่เห็น</li>
+  <li><b>iPhone/iPad:</b> ใน Safari กดแชร์ → “เพิ่มไปยังหน้าจอโฮม” แล้วเปิดจากไอคอนเสมอ เพราะ Safari อาจลบข้อมูลเว็บที่ไม่ได้เปิดนาน</li>
+  <li><b>กู้คืนแล้วรายการเดิมหายไหม?</b> ไม่หาย “รวม” เพิ่มเฉพาะของใหม่ ส่วน “แทนที่ทั้งหมด” เป็นปุ่มแยก และดาวน์โหลดสำรองให้ก่อน</li>
+  <li><b>บิลรายเดือนวันที่ 31?</b> เดือนที่สั้นกว่าจะเลื่อนเป็นวันสุดท้ายของเดือน ตรวจวันถัดไปได้ตอนกด ✓ ต่อแล้ว</li></ul>`]
+]};
+function helpHTML(){
+  return HELP[lang].map(([id,title,tab,body],ix)=>`<details class="hp" ${ix===0?'open':''}><summary>${title}</summary><div class="c">${body}${tab!=='help'?`<button class="btn sm" data-act="tab" data-tab="${tab}">${t('goto')}</button>`:''}</div></details>`).join('');
+}
+
+/* ========== events ========== */
+document.addEventListener('click', e=>{
+  const el = e.target.closest('[data-act]'); if(!el || el.closest('.mback')) return;
+  const a = el.dataset.act, id = el.dataset.id;
+  if(a==='tab'){ if(el.dataset.tab==='settings') state.sub='backup'; go(el.dataset.tab); }
+  else if(a==='lang'){ lang = lang==='en'?'th':'en'; setLS(K.lang, lang); render(); }
+  else if(a==='add') openForm(null);
+  else if(a==='edit') openForm(id);
+  else if(a==='renew') openRenew(id);
+  else if(a==='backupMenu') backupMenu();
+  else if(a==='bkShare') doBackup('share');
+  else if(a==='bkDl') doBackup('download');
+  else if(a==='upload') document.getElementById('fileIn').click();
+  else if(a==='gsCopyCode') copyText(gsCode(), t('codeCopied'));
+  else if(a==='gsConnect') connectSheet((document.getElementById('gsUrl')||{}).value);
+  else if(a==='gsSync'){ syncNow().then(ok=>toast(ok?t('gsSynced'):errText(syncInfo().err))); }
+  else if(a==='gsCopyLink') copyText(sheetUrl(), t('linkCopied'));
+  else if(a==='goSheet') go('settings','backup');
+  else if(a==='gsOff') ask(t('gsOffQ'), t('gsDisconnect'), ()=>{ localStorage.removeItem(K.sheet); localStorage.removeItem(K.sync); localStorage.removeItem(K.sheetLink); render(); toast(t('gsOffDone')); }, true);
+  else if(a==='calAll') calendarDialog(active().sort((x,y)=>x.due<y.due?-1:1));
+  else if(a==='sub'){ if(el.dataset.sub==='app') enterAppSettings(); else go('settings','backup'); }
+  else if(a==='remDay'){
+    const d=+el.dataset.d; S.reminderDays = S.reminderDays.includes(d) ? S.reminderDays.filter(x=>x!==d) : [...S.reminderDays,d];
+    save(); render(); toast(t('savedAuto'));
+  }
+  else if(a==='addCat'){ S.cats.push({id:'c_'+uid(), icon:'📌', en:'New category', th:'หมวดใหม่'}); save(); render(); }
+  else if(a==='delCat'){
+    const ix=+el.dataset.ix, c=S.cats[ix]; if(!c) return;
+    if(S.cats.length<=1){ modal('⚠️',`<p>${t('catLast')}</p>`); return; }
+    const used = items.filter(i=>i.cat===c.id).length;
+    if(used){ modal('⚠️',`<p>${esc(t('catInUse',used))}</p>`); return; }
+    ask(t('delCatQ', catName(c)), t('del'), ()=>{ S.cats.splice(ix,1); save(); render(); toast(t('deleted')); }, true);
+  }
+  else if(a==='reset'){
+    ask(t('resetQ'), t('ok'), ()=>{
+      downloadFiles([backupFiles()[1]]);
+      const used = new Set(items.map(i=>i.cat));
+      const keep = S.cats.filter(c=>used.has(c.id) && !DEFAULT_CATS.some(d=>d.id===c.id));
+      S = defaultSettings(); S.cats.push(...keep);
+      save(); render(); toast(t('resetDone'));
+    }, true);
+  }
+});
+document.addEventListener('input', e=>{
+  if(e.target.id==='q'){ state.q = e.target.value; renderList(); }
+});
+document.addEventListener('change', e=>{
+  const el = e.target;
+  if(el.id==='flt'){ state.filter = el.value; renderList(); }
+  else if(el.id==='curIn'){ S.currency = el.value.trim().slice(0,5) || '฿'; save(); toast(t('savedAuto')); }
+  else if(el.dataset && el.dataset.cat!=null){
+    const c = S.cats[+el.dataset.cat]; if(!c) return;
+    const v = el.value.trim(); if(!v) { el.value = c[el.dataset.f]; return; }
+    c[el.dataset.f] = v; save(); toast(t('savedAuto'));
+  }
+});
+// refresh day counts when coming back to the app (e.g. next morning)
+let lastDay = todayStr();
+function dayCheck(){ if(todayStr()!==lastDay){ lastDay=todayStr(); if(!document.querySelector('.mback')) render(); } }
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ dayCheck(); scheduleSync(300); } });
+window.addEventListener('online', ()=>scheduleSync(300));
+setInterval(()=>{ if(!document.hidden) scheduleSync(0); }, 5*60*1000);
+setInterval(dayCheck, 60000);
+
+/* ⌂ back to the All-apps page (shown only when this browser has opened that page) */
+function hubUrl(){ try{ const h = JSON.parse(localStorage.getItem('my_hub_v1')||'null'); return h && /^(https?|file):/.test(h.url||'') ? h.url : ''; }catch(e){ return ''; } }
+function paintHub(){ const a=document.getElementById('hubBtn'), u=hubUrl(); a.classList.toggle('hidden', !u); if(u) a.href=u; const n=lang==='th'?'กลับหน้ารวมแอพ':'All apps'; a.title=n; a.setAttribute('aria-label', n); }
+render();
+if(sheetUrl()) scheduleSync(500);
+</script>
+</body>
+</html>

@@ -771,7 +771,7 @@ document.addEventListener('focusout',e=>{ const el=e.target; if(el&&el.tagName==
 
 /* ---------- start ---------- */
 applyLang(); applyTheme(); render();
-(function(){ try{ const h=JSON.parse(localStorage.getItem('my_hub_v1')||'null'); if(h&&h.url){ const a=$('hub-btn'); a.href=h.url; a.style.display=''; a.title=L('All apps','หน้ารวม'); } }catch(e){} })();
+(function(){ var a=document.getElementById('hub-btn');if(!a)return;function set(u){a.href=u;a.style.display='';a.style.cursor='pointer';a.title='All apps / หน้ารวม';}try{var h=JSON.parse(localStorage.getItem('my_hub_v1')||'null');if(h&&h.url){set(h.url);return;}}catch(e){}set('hub.html');try{fetch('hub.html',{method:'HEAD'}).then(function(r){if(!r.ok)set('./');}).catch(function(){set('./');});}catch(e){} })();
 </script>
 </body>
 </html>
